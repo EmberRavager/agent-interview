@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 
-const {rows,cats,sources,groups,references,layers} = JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
+const {rows,cats,sources,groups,references,layers,tracks,quick} = JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
 const slugs='architecture retrieval context tools runtime evaluation harness coordination scenarios engineering models storage java systems coding projects inference security prompts ranking frameworks multimodal tuning python frontend deployment recommendation'.split(' ');
 const all=Object.entries(sources);
 assert.equal(cats.length,slugs.length);
@@ -58,14 +58,71 @@ for (const kind of ['社区帖子','面经整理']){
     links+='- ['+x.title+']('+x.url+') · '+group.length+' 题 · '+group.map(r=>'#'+r.id).join('、')+'\n';
   }
 }
-let intro='# Agent Atlas · 国内 Agent 工程师面试题库\n\n[在线刷题与自测](https://emberravager.github.io/agent-interview/guide/) · [查看面经来源](guide/sources.md) · [纠错与投稿](https://github.com/EmberRavager/agent-interview/issues/new)\n\n';
-intro+='定期从国内公开面经中整理 Agent 工程师面试问题。保留影响解法的条件，附简短 AI 参考回答和题源链接。\n\n';
-intro+='**第 03 期 · '+rows.length+' 题，'+cats.length+' 个专题，'+all.length+' 篇来源**\n\n'+summary;
-intro+='\n题源包括个人自述及第三方复盘，未独立验证面试经历。题干为转述，部分原帖只开放节选。模型回答可用于自测，欢迎补充不同解法。\n\n';
-intro+='## 回答依据\n\n[四层调研题集](https://emberravager.github.io/agent-interview/guide/?review=1) · '+reviewed.length+' / '+rows.length+' 题已按四层资料重写，'+(rows.length-reviewed.length)+' 题待复核。共引用 '+refs.length+' 份技术资料。\n\n面经链接说明题目出处。回答另列官方文档、开源实现、论文或评测和国内开发实践。资料支持相应机制或提供对照案例，具体选型和排查步骤由编辑综合。论文标注阅读范围，工程示例包含国内开源团队的文档与实践，未独立复现实验或验证企业生产效果。源码链接可能随分支更新，[资料索引](guide/research.md) 记录了阅读时的文件指纹。\n\n';
-intro+='## 按考点复习\n\n在线版可按公司、专题、本期新增或来源类型筛题，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。\n';
+const picked=tracks.flatMap(t=>t[2]);
+assert.equal(new Set(picked).size,65);
+assert.equal(new Set(quick).size,15);
+assert(quick.every(id=>picked.includes(id)));
+assert(tracks.every(t=>t[2].some(id=>quick.includes(id))));
+assert.equal(new Set(picked.map(id=>rows[id-1].s)).size,20);
+const sample = rows.find(r => r.id === 41);
+const followUp = rows.find(r => r.id === 44);
+const sourceCount = new Set(picked.map(id => rows[id - 1].s)).size;
+const site = 'https://emberravager.github.io/agent-interview/guide/';
+let intro = `# Agent Atlas
+
+**国内 Agent 工程师面试题库** · ${rows.length} 道题 · ${cats.length} 个专题 · ${all.length} 篇公开面经
+
+[在线练习](${site}) · [考前速刷 ${quick.length} 题](guide/selected.md) · [只看四层调研题](${site}?review=1) · [面经来源](guide/sources.md) · [纠错与投稿](https://github.com/EmberRavager/agent-interview/issues/new)
+
+## 先答一道题
+
+> **[第 ${sample.id} 题](guide/selected.md#pick${sample.id})**　${sample.q}
+
+如果第一个请求已经创建了工单，第二次请求又会发生什么？先给出你的判断，再展开参考答案。
+
+<details>
+<summary>看参考回答和一个追问</summary>
+
+${sample.a}
+
+对照[原题与依据](guide/selected.md#pick${sample.id})，检查你的方案依赖下游提供哪些能力。
+
+**追问**　同一项任务先后交给了两个 Worker。[${followUp.q}](guide/selected.md#pick${followUp.id})
+
+</details>
+
+## 三种练法
+
+| 今天的目标 | 建议入口 | 怎么练 |
+| --- | --- | --- |
+| 临近面试，快速找盲点 | [速刷 ${quick.length} 题](guide/selected.md) | 每题用一分钟讲清判断、理由和边界，再对照答案。 |
+| 把零散知识串成项目经验 | [${tracks.length} 组场景 · 精选 ${new Set(picked).size} 题](guide/selected.md) | 从 ${sourceCount} 篇社区帖子选题，围绕同一场景连续追问。 |
+| 核对一个技术结论 | [四层调研题集](${site}?review=1) | 从答案追到文档、源码、研究和工程实践，找出适用条件。 |
+
+[在线版](${site})支持按公司、专题、来源和本期新增筛选，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。
+
+## 题目和答案分别从哪里来
+
+题干根据公开面经转述，保留会影响解法的条件。题源说明问题的出处，**参考回答由 AI 撰写**，可用于自测。面试经历未逐一独立核实，部分原帖只开放节选。
+
+${summary}
+**第 03 期回答进度**　${reviewed.length} / ${rows.length} 题完成四层资料对照，${rows.length - reviewed.length} 题待复核。可查阅 [${refs.length} 份技术资料](guide/research.md)。
+
+| 查阅顺序 | 要核对的事 |
+| --- | --- |
+| P0 · 官方文档与工程博客 | 接口或框架承诺了什么，在哪些版本成立？ |
+| P1 · 开源实现与测试 | 代码如何处理失败和边界条件？ |
+| P2 · 论文、技术报告与评测 | 实验设置能否支持这个结论？ |
+| P3 · 国内工程实践 | 真实部署时做了哪些取舍，前提能否迁移？ |
+
+同一团队的多份材料可能共享证据。工程选型包含编辑判断，论文阅读范围和源码文件指纹见资料索引。本库没有逐一复现实验或验证企业生产效果。
+
+## 按考点复习
+
+点击专题可直接阅读 Markdown 版。最后一列给出一道真实收录的题目。
+`;
 for(const [name,topics] of groups){
-intro+='\n### '+name+' · '+rows.filter(r=>topics.includes(r.c)).length+' 题\n\n| 专题 | 题数 | 已完成四层调研 | 面试问题举例 |\n| --- | ---: | ---: | --- |\n';
+intro+='\n### '+name+' · '+rows.filter(r=>topics.includes(r.c)).length+' 题\n\n| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |\n| --- | ---: | ---: | --- |\n';
 topics.forEach(i=>{
   const c=cats[i];
   const group=rows.filter(r=>r.c===i), path=topicPath(i);
@@ -78,7 +135,32 @@ topics.forEach(i=>{
   writeFileSync(path,content);
 });
 }
-intro+='\n## 更新记录与收录规则\n\n- 第 03 期新增 500 道（501–1000），全库按 6 个方向、27 个专题重新编排，原题号及收藏记录保留。\n- 第 02 期新增 400 道（101–500），新增模型与训练、数据库与中间件、Java 与并发、网络与操作系统、算法与手写题、项目复盘。工程基础题来自涉及 Agent 的开发、全栈及算法等岗位面经。\n- 第 01 期收录 100 道（001–100），原有题号保持不变。\n\n计划每两周检索一次公开面经，优先更新过时答案、补充新考点和核对原帖。合并同类问题，保留改变解法的追问，不收录自拟预测题。投稿请提供公开出处和问题位置，隐去个人隐私和保密内容。\n\n新增或改写时先查阅四层材料，区分资料结论与自己的工程建议。在 references 记录资料名、URL 与层级，源码注明 Git blob，研究注明阅读范围及结论。每题按顺序填写四个 evidence 引用及 reviewed 日期。legacy-answers.json 仅记录本期尚未复核的原始问答指纹，不能用更新指纹跳过调研。构建校验检查字段和指纹，资料是否切题仍需逐条审核。\n\n维护时在 [bank.js](guide/bank.js) 末尾追加题目，保留历史 ID。运行 node build.mjs 校验数据并同步 Markdown，再核对网页页头的期次和统计。\n';
+intro += `
+## 纠错与贡献
+
+[提交问题](https://github.com/EmberRavager/agent-interview/issues/new)时，请附题号、具体争议和可公开查阅的出处。投稿请标出原帖里的问题位置，去除隐私和保密内容。收录时合并同类题，保留改变解法的追问，不收录自拟预测题。
+
+<details>
+<summary>维护题库和重新生成文档</summary>
+
+1. 在 [bank.js](guide/bank.js) 的题目数组末尾追加条目，保留历史 ID，以免读者的收藏失效。
+2. 新增或修改答案时，分别核对四层资料。在 \`references\` 记录名称、网址与层级，源码补充 Git blob，研究补充阅读范围和发现。按顺序填写四个 \`evidence\` 引用及 \`reviewed\` 日期。
+3. 在仓库根目录运行 \`node build.mjs\`。检查生成的主页、专题、精选和资料索引，并核对在线版的期次与统计。主页由脚本生成，调整结构请修改 \`build.mjs\`。
+4. \`legacy-answers.json\` 仅保留旧版待复核问答的指纹。请勿更新指纹绕过复核。自动校验会检查字段与指纹，引用是否切题仍需人工判断。
+
+</details>
+
+<details>
+<summary>收录历史</summary>
+
+- 第 03 期新增 500 道（501–1000），重排为 ${groups.length} 个方向、${cats.length} 个专题，保留题号和收藏。
+- 第 02 期新增 400 道（101–500），补充模型、数据库、并发、算法和项目复盘等内容。工程基础题来自涉及 Agent 的开发、全栈及算法岗位面经。
+- 第 01 期收录 100 道（001–100）。
+
+计划每两周检索一次公开面经，优先更新过时答案、补充新考点和核对原帖。
+
+</details>
+`;
 let log='# 回答的技术资料索引\n\n[专题目录](README.md) · [面经出处](sources.md)\n\n每题按四类资料分别核对技术机制、具体实现、研究边界和国内项目的应用方式。论文摘要只支持摘要明确给出的结论。开源实现记录 Git blob ID，可比对同一路径的文件是否已变更。各层资料可能来自同一团队，不能视为四次独立验证。\n';
 layers.forEach((name,i)=>{
  log+='\n## '+name+'\n\n';
@@ -95,13 +177,6 @@ writeFileSync('guide/README.md',intro.replaceAll('](guide/',']('));
 writeFileSync('guide/sources.md',links+'\n部分原帖检索线索来自 [Agent Interview Hub](https://github.com/Zchary1106/agent-interview-hub) 和 [Agent 岗位面试题解](https://github.com/yimengyisheng/agent-interview-qa)。\n');
 console.log(rows.length,all.length,cats.length);
 
-const {tracks,quick}=JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
-const picked=tracks.flatMap(t=>t[2]);
-assert.equal(new Set(picked).size,65);
-assert.equal(new Set(quick).size,15);
-assert(quick.every(id=>picked.includes(id)));
-assert(tracks.every(t=>t[2].some(id=>quick.includes(id))));
-assert.equal(new Set(picked.map(id=>rows[id-1].s)).size,20);
 let guide='# Agent 工程师面试精选\n\n从 20 篇社区帖子选出 65 道题，按工程场景串联。除注明同一篇的案例外，分组为编辑编排，不代表面试顺序或出现频率。回答由 AI 撰写。\n\n## 考前速刷 15 题\n\n';
 for(const id of quick)guide+='- ['+rows[id-1].q+'](#pick'+id+')\n';
 for(const [name,focus,ids] of tracks){
@@ -113,7 +188,3 @@ for(const [name,focus,ids] of tracks){
  }
 }
 writeFileSync('guide/selected.md',guide);
-for(const path of ['README.md','guide/README.md']){
- const prefix=path==='README.md'?'guide/':'';
- writeFileSync(path,readFileSync(path,'utf8').replace('## 按考点复习','## 从这里开始\n\n[考前速刷 15 题与精选 65 题]('+prefix+'selected.md) · 从 20 篇社区帖子中选取可追溯、有工程取舍的题，按 10 组场景练习。网页默认展示完整题库，新增题排在前面。\n\n## 按考点复习'));
-}
