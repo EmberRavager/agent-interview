@@ -70,36 +70,47 @@ const sourceCount = new Set(picked.map(id => rows[id - 1].s)).size;
 const site = 'https://emberravager.github.io/agent-interview/guide/';
 let intro = `# Agent Atlas
 
-**国内 Agent 工程师面试题库** · ${rows.length} 道题 · ${cats.length} 个专题 · ${all.length} 篇公开面经
+**用公开面经练习 Agent 工程面试，学会把自己做过的项目讲到经得起追问。**
 
-[在线练习](${site}) · [考前速刷 ${quick.length} 题](guide/selected.md) · [只看四层调研题](${site}?review=1) · [面经来源](guide/sources.md) · [纠错与投稿](https://github.com/EmberRavager/agent-interview/issues/new)
+说到「请求超时」，很多人第一反应是「加重试」。面试官接着问「万一上一次已经成功了呢」，你会怎么答？
 
-## 先答一道题
+Agent Atlas 把国内公开面经里的问题按场景串起来。每一组都可以拿来练同一件事，讲清你会怎么选、凭什么这么选，以及什么条件会让你改主意。
+
+[在线练习](${site}) · [考前速刷 ${quick.length} 题](guide/selected.md) · [按专题复习](#按考点复习) · [查回答依据](${site}?review=1) · [面经来源](guide/sources.md) · [纠错与投稿](https://github.com/EmberRavager/agent-interview/issues/new)
+
+## 先用一分钟，完整答一道题
 
 > **[第 ${sample.id} 题](guide/selected.md#pick${sample.id})**　${sample.q}
 
-如果第一个请求已经创建了工单，第二次请求又会发生什么？先给出你的判断，再展开参考答案。
+先别看答案。用自己的话说一遍，再检查这四点有没有遗漏。
+
+1. **结论**　我现在会先做什么？
+2. **理由**　从这次超时，我能确定什么，还有什么不知道？
+3. **例子**　如果工单已经建好，只是响应没回来，照我的方案往下走会怎样？
+4. **边界**　如果平台连查询工单的接口都没有，我还敢自动重试吗？
 
 <details>
-<summary>看参考回答和一个追问</summary>
+<summary>答完再展开，对照你的判断依据</summary>
 
 ${sample.a}
 
-对照[原题与依据](guide/selected.md#pick${sample.id})，检查你的方案依赖下游提供哪些能力。
-
-**追问**　同一项任务先后交给了两个 Worker。[${followUp.q}](guide/selected.md#pick${followUp.id})
+关键在于分清「我没收到结果」和「对方没执行」。你如果回答了「先查一下」，试着再说清楚用什么查、查到什么才可以继续。回到[原题与依据](guide/selected.md#pick${sample.id})，可以核对你的方案依赖了哪些接口约定。
 
 </details>
 
-## 三种练法
+**接着换一个条件。** 同一项任务先后交给了两个 Worker，之前那个又恢复了运行。[${followUp.q}](guide/selected.md#pick${followUp.id})
 
-| 今天的目标 | 建议入口 | 怎么练 |
+## 用这套题练什么
+
+全库共 ${rows.length} 道题，按 ${cats.length} 个专题整理，题目来自 ${all.length} 篇公开面经。选一个适合今天的入口即可。
+
+| 如果你卡在这里 | 从这里开始 | 怎样知道有进步 |
 | --- | --- | --- |
-| 临近面试，快速找盲点 | [速刷 ${quick.length} 题](guide/selected.md) | 每题用一分钟讲清判断、理由和边界，再对照答案。 |
-| 把零散知识串成项目经验 | [${tracks.length} 组场景 · 精选 ${new Set(picked).size} 题](guide/selected.md) | 从 ${sourceCount} 篇社区帖子选题，围绕同一场景连续追问。 |
-| 核对一个技术结论 | [四层调研题集](${site}?review=1) | 从答案追到文档、源码、研究和工程实践，找出适用条件。 |
+| 看着答案都懂，合上就说不出 | [速刷 ${quick.length} 题](guide/selected.md) | 不看提示，用一分钟独立讲完一道题。 |
+| 做过项目，追问两句就卡住 | [${tracks.length} 组场景 · 精选 ${new Set(picked).size} 题](guide/selected.md) | 把同一场景下的题连起来，说出新条件改变了哪一步。 |
+| 能说出结论，举不出依据 | [已对照四层资料的题目](${site}?review=1) | 找到一条支持判断的原始资料，再说清它的适用范围。 |
 
-[在线版](${site})支持按公司、专题、来源和本期新增筛选，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。
+精选题取自 ${sourceCount} 篇社区帖子，按练习场景重新编排。[在线版](${site})支持按公司、专题、来源和本期新增筛选，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。
 
 ## 题目和答案分别从哪里来
 
