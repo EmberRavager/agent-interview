@@ -1,12 +1,6 @@
-# Agent 架构与推理 · 36 题
+# Agent 架构与推理 · 38 题
 
 [专题目录](README.md) · [面经来源](sources.md)
-
-## 001　风控归因为什么拆成三级 Agent？单层做不到吗？
-
-**AI 参考回答**　先解释归因要协调哪些独立证据。只有编排、领域分析和复核各有清晰职责，且对照实验显示收益时才保留三级，否则合并。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post)
 
 ## 002　Agent 和一次普通的大模型调用有什么区别？
 
@@ -50,23 +44,11 @@
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938913714646929408?sourceSSR=post)
 
-## 009　项目为什么选 LangGraph？工作流如何组织？
-
-**AI 参考回答**　将检索、生成和验证建成节点，状态保存证据与进度，条件边负责分支和回退。需要循环和恢复时图结构更清晰。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
-
 ## 010　LLM Runtime 与 Tool Runtime 各负责哪部分？
 
 **AI 参考回答**　前者处理模型请求、路由、流式输出和用量。后者负责参数校验、鉴权、实际执行和异常处理，两者通过调用 ID 关联。
 
 [百度 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541608092303360?sourceSSR=post)
-
-## 128　LangChain、LangGraph、LlamaIndex 各擅长什么？
-
-**AI 参考回答**　LangChain 提供模型与工具集成，LangGraph 组织有状态流程，LlamaIndex 偏数据接入与检索，可组合使用。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
 
 ## 129　工作流和 Agent 循环怎么分工？
 
@@ -86,29 +68,11 @@
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
 
-## 168　LangGraph 的 checkpoint 起什么作用？
-
-**AI 参考回答**　在执行边界保存线程状态和下一步信息，支持暂停、恢复和检查历史。外部写入仍需幂等。
-
-[携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-agent-dev-first-round-2916102/)
-
-## 182　LangGraph 的图执行原理是什么？
-
-**AI 参考回答**　节点读取状态并返回更新，边决定下一批节点，并发写入由归并规则处理，直到没有待执行节点。
-
-[科大讯飞 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/iflytek-agent-development-first-round-2917127/)
-
 ## 203　为什么在 Plan 与 Execute 后再加 Replan？
 
 **AI 参考回答**　新证据可能让原计划失效。重规划只调整剩余步骤，复用已验证结果并设置重规划上限。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-backend-intern-group-information-system-first-round-00e3488329c041c5a5a357c14ce138b4/)
-
-## 214　Coze 可视化工作流与原生 Agent 模式有什么差别？
-
-**AI 参考回答**　前者预设节点和分支，后者按任务动态选工具。可预测步骤适合前者，开放探索适合后者。
-
-[网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
 
 ## 215　Agentic Loop 中感知、规划、行动和记忆怎样连接？
 
@@ -119,12 +83,6 @@
 ## 241　为什么要自研 Runtime 而不直接用框架？
 
 **AI 参考回答**　先列出框架在恢复、权限、性能上的实际缺口。只有收益能覆盖适配与维护成本才自研。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-round-2929450/)
-
-## 242　LangGraph 中 reducer 负责什么？
-
-**AI 参考回答**　定义某个状态字段如何合并旧值和新增更新。多个并发节点写同一字段时需明确合并语义。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-round-2929450/)
 
@@ -182,18 +140,6 @@
 
 [长鑫存储 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/changxin-memory-agent-dev-2935188/)
 
-## 443　LangGraph 的多个子图怎样传递状态？
-
-**AI 参考回答**　共用字段可直接映射，私有状态由包装节点转换输入与输出。明确并发归并和命名空间。
-
-[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-dev-first-round-939625907017224192/)
-
-## 444　为什么把三个阶段拆成子图而非一条 Pipeline？
-
-**AI 参考回答**　需要独立循环、局部状态或复用时拆图便于测试与恢复。纯顺序步骤保留流水线更简单。
-
-[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-dev-first-round-939625907017224192/)
-
 ## 453　问题复杂度交给模型判断还是单独写模块？
 
 **AI 参考回答**　明确的长度、风险与权限条件先用规则筛选，语义复杂度再用分类模型估计，按错误成本校准。
@@ -217,3 +163,69 @@
 **AI 参考回答**　包含子目标、依赖、输入引用、允许工具、预算及验收标准。执行器返回状态、产物与失败原因。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-fullstack-958354620772855808/)
+
+## 509　层级路由怎么防止第一层选错后越走越偏？
+
+**AI 参考回答**　保留上层候选和置信度，子节点前提不满足时允许回退，分别监控各层和端到端命中率。
+
+[BOSS 直聘 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/boss-zhipin-agent-dev-944246887245271040/)
+
+## 510　能把意图识别做成 Skill 吗？
+
+**AI 参考回答**　可以把识别规则、例子和输出契约封装起来，但入口仍需可靠触发，避免依赖待识别的意图来选它。
+
+[BOSS 直聘 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/boss-zhipin-agent-dev-944246887245271040/)
+
+## 567　直接回答、普通 RAG 和 ReAct 怎样分流？
+
+**AI 参考回答**　无需外部事实的简单任务直答，单次查资料足够时走 RAG，后续动作依赖前一步结果才启动循环。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ecommerce-ai-agent-rag-965561258944503808/)
+
+## 602　假如模型能力强十倍，原有 Agent 架构还能保留什么？
+
+**AI 参考回答**　先消融为弥补模型弱点添加的步骤。权限、真实执行、状态持久化和验收仍由系统保证。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/%E9%80%9A%E7%94%A8-agent-three-rounds-963452523304456192/)
+
+## 661　输入数据都是真实的，模型为什么仍会总结错？
+
+**AI 参考回答**　模型可能混淆主体、口径或时间，也可能算错。由程序先完成关联与计算，模型只组织可核对的事实。
+
+[华为 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huawei-ai-application-2942999/)
+
+## 662　约束 Agent 一次只执行一步，为什么能减少错误传播？
+
+**AI 参考回答**　每步后核实环境状态再推进，能及时阻断错误假设。它不能保证单步判断正确。
+
+[华为 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huawei-ai-application-2942999/)
+
+## 733　RAG 和工具调用应该放在 Agent 哪一层？
+
+**AI 参考回答**　固定依赖的知识可在推理前注入，按需查询可注册成工具。执行层负责检索和调用，模型只决定动作。
+
+[实在智能 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shizai-agent-first-round-2945407/)
+
+## 741　故障排查分三层是否意味着每层都要调用模型？
+
+**AI 参考回答**　可按规划、执行、验证划分职责。日志查询与阈值检查能用确定性代码完成，只有歧义决策交给模型。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 742　Planner 如何在看不到执行细节时制定可行计划？
+
+**AI 参考回答**　提供能力目录、输入输出和前置条件，先校验依赖，执行器缺少能力时返回缺口触发重规划。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 976　重规划时怎样避免计划来回抖动？
+
+**AI 参考回答**　冻结已验证且仍有效的结果，只替换受影响的依赖分支。比较新旧计划差异，重复失败时停止。
+
+[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-ai-application-developer-first-round-931898194231820288/)
+
+## 977　最大重规划次数如何设定？
+
+**AI 参考回答**　统计每多一次重规划带来的成功增量和延迟，按任务风险设置次数上限，并受总时间与费用共同约束。
+
+[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-ai-application-developer-first-round-931898194231820288/)

@@ -45,3 +45,11 @@ dialog{width:min(560px,94vw);padding:24px;color:inherit;max-height:90dvh;overflo
 .group div{margin-top:4px}
 [hidden]{display:none!important}
 @media(max-width:680px){.routes{gap:0;justify-content:space-between;font-size:13px}#trackbar:not([hidden]){gap:6px}#track{width:100%}.group{padding:12px}.group strong{font-size:15px}}
+#topics .area{font-size:13px;color:#3159ac;font-weight:700;margin-top:10px;border-top:1px solid var(--line);border-radius:0;padding:13px 8px 7px}
+#topics button:not(.area){font-size:13px;gap:7px;padding:7px 8px}
+#topics .area em{font-weight:600}
+#more{display:block;color:var(--blue);margin:16px auto;padding:10px 24px;border:1px solid #d3def9;border-radius:10px;background:white}
+.t17,.t22,.t25{background:#ffefde;color:#98550e}
+.t19,.t20,.t23,.t26{background:#e5f7f3;color:#147766}
+.t16,.t18,.t21,.t24{background:#f0ecff;color:#6742bc}
+@media(max-width:480px){.routes button{font-size:12px}#hero p{font-size:11px}.art{right:-2%}}

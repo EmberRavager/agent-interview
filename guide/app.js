@@ -4,19 +4,25 @@ const picks=tracks.flatMap(t=>t[2]);
 const byId=new Map(rows.map(r=>[r.id,r]));
 const track=$('track');
 tracks.forEach(([name],i)=>track.add(new Option((i+1)+' · '+name,i)));
-let route='pick';
+const {groups}=bank;
+const newest=rows.filter(r=>r.id>500);
+const full=[...newest,...rows.filter(r=>r.id<=500)];
+let route='',limit=50,previous='';
+const chosen=()=>cat<=-2?groups[-2-cat]:null;
+const fits=r=>chosen()?chosen()[1].includes(r.c):cat===-1||cat===r.c;
 function setRoute(value){
  route=value;track.value='';scope.value='';company.value='';topic.value=-1;
  cat=-1;view=0;post='';query.value='';opened.clear();page(false);render();
 }
 function routeRows(){
  document.querySelectorAll('[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.route===route)));
- $('trackbar').hidden=!route;
+ $('trackbar').hidden=!route||route==='new';
  track.hidden=route!=='pick';
- scope.hidden=!!route;
+ scope.hidden=route==='pick'||route==='quick';
+ if(route==='new')return newest;
  $('hint').textContent=route==='quick'?'覆盖 10 组的关键问题。每题先口述，再展开核对。':'来自 20 篇社区帖子，按考点串联追问。';
  const active=track.value===''?picks:tracks[+track.value][2];
- return route?(route==='quick'?quick:active).map(n=>byId.get(n)):rows;
+ return route?(route==='quick'?quick:active).map(n=>byId.get(n)):full;
 }
 track.onchange=()=>{opened.clear();company.value=query.value='';topic.value=cat=-1;render()};
 
@@ -50,14 +56,22 @@ const scope=$('scope'),company=$('company'),topic=$('topic'),query=$('query');
 company.add(new Option('全部公司',''));
 for(const name of new Set(rows.map(r=>sources[r.s].name)))company.add(new Option(name,name));
 topic.add(new Option('全部专题',-1));
-cats.forEach((c,i)=>topic.add(new Option(c,i)));
+groups.forEach(([name,ids],j)=>{
+ const menu=document.createElement('optgroup');
+ menu.label=name;
+ menu.append(new Option(name+' · 全部',-2-j));
+ ids.forEach(i=>menu.append(new Option(cats[i],i)));
+ topic.append(menu);
+});
 function sidebar(){
  const total=count(3), pct=Math.floor(total*100/rows.length);
  $('stats').textContent='已掌握 '+total+' / '+rows.length;
  $('pct').textContent=pct+'%';
  document.querySelector('.ring').style.setProperty('--pct',pct+'%');
- $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(!route&&view===i&&!post&&cat<0&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
- $('topics').innerHTML=cats.map((s,i)=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+s+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('');
+ $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(!route&&view===i&&!post&&cat===-1&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
+ $('topics').innerHTML=groups.map(([name,ids],j)=>
+ '<button class="area '+(cat===-2-j?'selected':'')+'" data-cat="'+(-2-j)+'">'+name+'<em>'+rows.filter(r=>ids.includes(r.c)).length+'</em></button>'+
+ ids.map(i=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+cats[i]+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('')).join('');
 }
 function answer(r){
  const state=data[r.id]?.state;
@@ -65,14 +79,18 @@ function answer(r){
 }
 function render(){
  const term=query.value.trim().toLowerCase();
- filtered=routeRows().filter(r=>match(r,view)&&(!scope.value||(scope.value==='new'?r.id>100:sources[r.s].kind===scope.value))&&(!post||post===r.s)&&(cat<0||cat===r.c)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ filtered=routeRows().filter(r=>match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&fits(r)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ const signature=JSON.stringify([route,track.value,view,cat,post,term,scope.value,company.value]);
+ if(previous!==signature){limit=route==='pick'?65:50;previous=signature}
+ $('more').hidden=filtered.length<=limit;
+ $('more').textContent='再看 '+Math.min(50,filtered.length-limit)+' 题 · 余 '+(filtered.length-limit)+' 题';
  sidebar();
- $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':cat>=0?cats[cat]:route==='pick'?'精选面试题':route==='quick'?'考前速刷':views[view])+'<span>'+filtered.length+' 题</span>';
+ $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':chosen()?chosen()[0]:cat>=0?cats[cat]:route==='new'?'本期新增':route==='pick'?'精选面试题':route==='quick'?'考前速刷':views[view])+'<span>'+filtered.length+' 题</span>';
  $('expand').hidden=!filtered.length;
  $('expand').textContent=filtered.every(r=>opened.has(r.id))?'收起全部答案':'展开全部答案';
  $('practice').disabled=!filtered.length;
  $('practice').textContent=filtered.length?'随机练习 '+Math.min(filtered.length,10)+' 题　→':'暂无可练题目';
- $('list').innerHTML=filtered.map((r,i)=>{
+ $('list').innerHTML=filtered.slice(0,limit).map((r,i)=>{
   const show=opened.has(r.id),d=data[r.id]||{};
   const group=route==='pick'&&tracks.find(t=>t[2].includes(r.id));
   const banner=group&&(!i||!group[2].includes(filtered[i-1].id))?'<div class="group"><strong>'+String(tracks.indexOf(group)+1).padStart(2,'0')+'　'+group[0]+'</strong><div>'+group[1]+'</div></div>':'';
@@ -89,13 +107,14 @@ function reset(v=0,c=-1,s='',feed=false){
  route='';track.value='';view=v;cat=c;post=s;topic.value=cat;scope.value=company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
 }
 $('links').innerHTML=Object.entries(sources).sort((a,b)=>Number(a[1].kind==='面经整理')-Number(b[1].kind==='面经整理')).map(([s,x])=>'<div class="source"><a target="_blank" rel="noopener" href="'+x.url+'"><small>'+label(s)+' · '+x.name+'</small>'+x.title+' ↗</a><button data-source="'+s+'">'+rows.filter(r=>r.s===s).length+' 题 →</button></div>').join('');
-$('library').onclick=()=>setRoute('pick');
+$('library').onclick=()=>reset();
+$('more').onclick=()=>{limit+=50;render()};
 $('posts').onclick=()=>reset(0,-1,'',true);
 scope.onchange=()=>{post='';render()};
 company.onchange=()=>{post='';render()};
 topic.onchange=()=>{cat=+topic.value;post='';render()};
 query.oninput=render;
-$('expand').onclick=()=>{opened=new Set(filtered.every(r=>opened.has(r.id))?[]:filtered.map(r=>r.id));render()};
+$('expand').onclick=()=>{limit=Math.max(limit,filtered.length);opened=new Set(filtered.every(r=>opened.has(r.id))?[]:filtered.map(r=>r.id));render()};
 const dialog=document.querySelector('dialog');
 function step(reveal=false){
  const r=queue[at];
@@ -111,7 +130,10 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if('route'in d)setRoute(d.route);
  if('view'in d)reset(+d.view);
- if('cat'in d)reset(0,+d.cat);
+ if('cat'in d){
+  if(!$('feed').hidden)reset(0,+d.cat);
+  else{topic.value=cat=+d.cat;post='';render();window.scrollTo(0,0)}
+ }
  if(d.source)reset(0,-1,d.source);
  if(d.open){const n=+d.open;opened.has(n)?opened.delete(n):opened.add(n);render()}
  if(d.star){const a=data[d.star]??={};a.star=!a.star;save();render()}

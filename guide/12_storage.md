@@ -1,4 +1,4 @@
-# 数据库与中间件 · 37 题
+# 数据库与中间件 · 71 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -223,3 +223,207 @@
 **AI 参考回答**　生产侧用事务发件箱防丢，消费侧把去重和业务写入放在同一事务。外部操作还需要幂等接口。
 
 [腾讯 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tencent-wxg-agent-2945970/)
+
+## 545　分库分表后如何避免读扩散？
+
+**AI 参考回答**　选择贴近主查询的分片键。非分片键查询可用映射表定位，避免每次广播到全部分片。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
+
+## 546　短链访问集中导致分片倾斜怎么办？
+
+**AI 参考回答**　区分存储倾斜和访问热点。散列分布短码，热点读由多级缓存承担，持续监控各分片负载。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
+
+## 557　Redis 为什么使用混合持久化？
+
+**AI 参考回答**　以快照作为加载基线，再重放较少的增量日志，兼顾恢复时间与写入持久性。
+
+[欢乐互娱 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huanle-huyu-ai-backend-2946454/)
+
+## 558　RDB 后台保存为什么要 fork？
+
+**AI 参考回答**　子进程利用写时复制读取一致视图，父进程继续服务。要评估 fork 停顿和高写入时的额外内存。
+
+[欢乐互娱 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huanle-huyu-ai-backend-2946454/)
+
+## 559　Redis 大 Key 与热 Key 有何不同？
+
+**AI 参考回答**　大 Key 的单次读写或删除成本高，热 Key 的访问量集中。分别从拆分数据和分散访问入手。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-app-dev-first-2948485/)
+
+## 560　如何找到 Redis 里的热 Key？
+
+**AI 参考回答**　在客户端或代理采样按键统计请求量，结合分片负载和 LFU 频率信息核实，避免全量日志拖慢服务。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-app-dev-first-2948485/)
+
+## 561　发现热点数据后如何减少打到同一分片的请求？
+
+**AI 参考回答**　用进程内短时缓存、合并并发回源，读多写少时分散副本读取，并明确可接受的陈旧时间。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-app-dev-first-2948485/)
+
+## 562　Sentinel 和 Cluster 的主要差别是什么？
+
+**AI 参考回答**　Sentinel 管理主从故障转移，不自动分片。Cluster 用哈希槽分布数据，能横向扩展但有跨槽限制。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-app-dev-first-2948485/)
+
+## 563　Redis 主节点故障时两种模式怎样恢复？
+
+**AI 参考回答**　Sentinel 协调选举并提升副本，客户端重查地址。Cluster 中相应分片副本争取投票后接管槽位。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-app-dev-first-2948485/)
+
+## 577　Redisson Watchdog 如何防止锁提前失效？
+
+**AI 参考回答**　启用看门狗时，客户端在仍持锁期间定期续期。长停顿可能错过续租，写入端仍需校验所有权。
+
+[蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/)
+
+## 588　Flink 算子出现瓶颈怎么优化？
+
+**AI 参考回答**　沿反压方向找最慢节点，检查数据倾斜、状态大小和外部 I/O，再调整并行度、分区与批处理。
+
+[众安信科 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/zhongan-xinke-flink-agent-2945976/)
+
+## 589　Flink 故障恢复怎样避免重复写入？
+
+**AI 参考回答**　从一致检查点恢复状态和源位点，接收端使用事务提交或业务键去重，单靠检查点无法约束外部系统。
+
+[众安信科 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/zhongan-xinke-flink-agent-2945976/)
+
+## 590　Elasticsearch 索引映射如何设计？
+
+**AI 参考回答**　先按查询形态选择分词文本、精确关键词、数值和向量字段，再结合分片规模和更新频率压测。
+
+[众安信科 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/zhongan-xinke-flink-agent-2945976/)
+
+## 591　Redis 分片后怎样避免多键操作跨槽失败？
+
+**AI 参考回答**　需要原子访问的相关键使用相同哈希标签，其他操作按槽拆开。避免把所有业务压到一个槽。
+
+[众安信科 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/zhongan-xinke-flink-agent-2945976/)
+
+## 612　RabbitMQ 从生产到消费如何降低丢消息风险？
+
+**AI 参考回答**　启用发布确认与不可路由处理，配置持久化或复制队列，消费者提交业务后手动确认并支持重复投递。
+
+[阿里国际 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-international-ai-app-947565026150211584/)
+
+## 634　PostgreSQL 常见索引各适合什么数据？
+
+**AI 参考回答**　B-tree 适合等值与范围，GIN 适合多值包含，GiST 支持空间等扩展类型，BRIN 适合物理有序的大表。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
+
+## 643　索引为 (a,b)，查询写成 b 等值再 a 等值会失效吗？
+
+**AI 参考回答**　通常不会。优化器可以重排 AND 条件，关键是索引列和比较方式能否形成有效范围。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-fullstack-956307223804682240/)
+
+## 644　怎样实现可重入分布式锁？
+
+**AI 参考回答**　保存所有者和重入计数，同一所有者加锁递增，解锁递减至零才释放。操作原子化并处理租约失效。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-fullstack-956307223804682240/)
+
+## 645　MVCC 和乐观锁分别解决什么并发问题？
+
+**AI 参考回答**　MVCC 让读操作看到符合快照的版本，乐观锁检测提交时的写冲突，不能靠快照自动保护业务更新。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/chengdu-startup-agent-2937570/)
+
+## 646　RocketMQ 和 Kafka 选型时看什么？
+
+**AI 参考回答**　按有序范围、延迟投递、流式消费、回放、事务语义和团队运维经验对照目标版本，使用真实流量压测。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/chengdu-startup-agent-2937570/)
+
+## 668　Outbox 的消息能保证只发送一次吗？
+
+**AI 参考回答**　数据库提交和消息确认之间仍有崩溃窗口。用稳定事件 ID、幂等消费与失败补偿实现业务去重。
+
+[汇川技术 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huichuan-ai-fullstack-954451244314042368/)
+
+## 710　ES 写入后，为什么可搜索和持久化是两件事？
+
+**AI 参考回答**　refresh 打开新段供搜索，translog 帮助崩溃恢复，flush 提交 Lucene 数据并切换日志代。
+
+[记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
+
+## 711　聊天消息的 seq 为什么可以只在会话内递增？
+
+**AI 参考回答**　客户端通常只需会话内排序和补洞。以会话 ID 与序号建唯一索引，避免全局发号热点。
+
+[记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
+
+## 712　revision 字段怎样防止并发覆盖？
+
+**AI 参考回答**　更新条件带旧版本并原子递增，影响零行表示版本过期，重新读取后合并或拒绝。
+
+[记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
+
+## 713　Redis Lua 用于抢红包有什么局限？
+
+**AI 参考回答**　检查与扣减可原子执行，但长脚本阻塞其他命令，跨槽键受限，脚本报错也不会自动回滚已执行的写入。
+
+[记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
+
+## 718　百万用户的记忆表如何设计，什么时候分片？
+
+**AI 参考回答**　用租户、用户、时间建组合索引，向量关联记忆 ID。依据容量增长和单节点压测决定分片时机。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/moubandaoti-ai-agent-first-952128712667901952/)
+
+## 762　低基数字段在什么条件下值得建索引？
+
+**AI 参考回答**　少数值只匹配极小比例记录，或可和其他列形成覆盖索引时可能有效，用实际执行计划验证。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-pe-ai-fullstack-first-round-2936121/)
+
+## 768　数据库更新成功但缓存删除失败如何补救？
+
+**AI 参考回答**　把失效事件和业务更新写入同一事务，异步重试删除，监控积压并设置过期时间。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-938174747332956160/)
+
+## 769　删缓存重试成功后，旧查询又把过期值写回怎么办？
+
+**AI 参考回答**　保留独立版本水位，回填时原子检查版本，拒绝旧值。严格一致的读直接查主库。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-938174747332956160/)
+
+## 815　InnoDB 的 UPDATE 命中不同索引时如何加锁？
+
+**AI 参考回答**　可重复读下唯一键等值命中常用记录锁，非唯一范围扫描可能加临键锁。缺少合适索引会扩大锁定范围。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 816　B+ 树叶子页双向连接对范围查询有什么好处？
+
+**AI 参考回答**　首次定位后能沿相邻页正向或反向扫描，避免每取下一页都从根节点重新查找。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 817　AOF 开启后哪些情况下仍可能丢数据？
+
+**AI 参考回答**　写入操作系统缓存后尚未刷盘就断电，最近写入可能丢失。风险窗口受刷盘策略和磁盘状态影响。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 842　MVCC 如何把同一行的多个历史版本连起来？
+
+**AI 参考回答**　InnoDB 记录带事务 ID 和回滚指针，通过 undo 日志重建旧版本，按 Read View 判断可见性。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-application-second-round-944286343738257408/)
+
+## 930　百亿级商品的增删改查如何设计表与索引？
+
+**AI 参考回答**　按商品 ID 分片，主表存通用字段，扩展属性分离。搜索用异步索引，删除通过版本标记同步。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-cloud-ai-application-first-round-2913841/)

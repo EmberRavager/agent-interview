@@ -1,4 +1,4 @@
-# 算法与手写题 · 24 题
+# 算法与手写题 · 51 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -145,3 +145,165 @@
 **AI 参考回答**　第一遍建 ID 到节点的映射，第二遍将节点挂到父节点或根列表。另行检查重复 ID、孤儿节点和环。
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
+
+## 516　每次走 3、5、7 阶，走 7 后必须走 3，怎样统计方案？
+
+**AI 参考回答**　按当前位置和上步是否为 7 做动态规划。从零阶非受限状态出发，受限时只转移 3，终点两状态求和。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-development-first-round-2927213/)
+
+## 570　最长公共子序列如何做动态规划？
+
+**AI 参考回答**　两个前缀末字符相同取左上角加一，否则取上方和左方最大值。边界为零，求长度可用滚动数组。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ecommerce-ai-agent-rag-965561258944503808/)
+
+## 578　单调队列存下标比存值好在哪里？
+
+**AI 参考回答**　下标能判断元素何时过期并区分重复值。只存值时需另外维护出现顺序或次数。
+
+[蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/)
+
+## 585　如何原地反转链表中的指定区间？
+
+**AI 参考回答**　用哑节点找到区间前驱，固定区间原首节点，重复把它的下一节点移到区间最前面。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-ai-fullstack-first-2949892/)
+
+## 611　多路排名做 RRF 时重复 ID 和并列怎么处理？
+
+**AI 参考回答**　每路只计同一 ID 的最佳名次，跨路累加倒数得分，同分按稳定键排序。总条目 N、唯一项 U 时耗时 O(N+U log U)。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-first-round-948634862812946432/)
+
+## 613　怎样合并重叠区间？
+
+**AI 参考回答**　按左端点排序，当前段与末段重叠就更新右端点，否则追加新区间。先约定相邻边界是否重叠。
+
+[阿里国际 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-international-ai-app-947565026150211584/)
+
+## 633　两个递增数组如何原地合并到有预留空间的第一个数组？
+
+**AI 参考回答**　从最后一个有效元素向前比较，把较大值写到末尾空位，最后补齐第二个数组的剩余项。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-second-round-946729562656772096/)
+
+## 642　如何求最长无重复字符子串？
+
+**AI 参考回答**　维护字符最后出现位置，右端扩展时将左端移到重复位置之后且不回退，逐步更新最大长度。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
+
+## 652　怎样不用递归完成二叉树中序遍历？
+
+**AI 参考回答**　沿左孩子不断入栈，弹出节点并访问，再转向右子树，直到当前节点为空且栈空。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/chengdu-startup-agent-2937570/)
+
+## 659　如何计算两个单词的编辑距离？
+
+**AI 参考回答**　按前缀长度建表，边界为另一串长度。每格取删除、插入、替换三种代价的最小值，相同字符替换费为零。
+
+[华为 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huawei-ai-application-1120-2943094/)
+
+## 663　怎样统计只按上下左右连通的岛屿数量？
+
+**AI 参考回答**　扫描网格，每遇未访问陆地就计数并用队列遍历整片连通区域。标记后不再访问，总时间与格子数成正比。
+
+[华为 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huawei-ai-application-2942999/)
+
+## 706　电话号码对应的字母组合怎么枚举？
+
+**AI 参考回答**　按数字位置回溯，每次选一个对应字母，到末尾输出路径。空输入单独返回空列表。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
+
+## 764　怎样在线性时间求最长有效括号子串？
+
+**AI 参考回答**　栈底放最近无效边界，左括号入索引，右括号弹栈。空栈更新边界，否则用当前位置减栈顶。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-938174747332956160/)
+
+## 765　大矩阵统计岛屿数量时如何避免 DFS 栈溢出？
+
+**AI 参考回答**　扫描到新陆地时计数，用显式栈或队列淹没连通区域，入队时标记，时间与格子数成正比。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-938174747332956160/)
+
+## 782　怎样实时维护商品销量前十榜单？
+
+**AI 参考回答**　用有序集合按商品累计销量，逆序取前十，订单事件先去重，退款以反向增量修正。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-interview-06-931372614759481344/)
+
+## 787　怎样实现相同 key 串行、不同 key 并行的执行器？
+
+**AI 参考回答**　每个键维护独立队列，同一键只允许一个消费者在共享线程池运行。队列变空时原子解除占用并检查新任务。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/aliyun-ai-agent-algorithm-933731739082510336/)
+
+## 793　单遍读工具日志，如何统计成功率并找出失败最多的工具？
+
+**AI 参考回答**　哈希表按工具累计总数和失败数，遍历表求最大值及各自成功率。时间 O(n)，空间 O(工具数)。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-938174888861253632/)
+
+## 812　乘积最大子数组为什么要同时维护最大值和最小值？
+
+**AI 参考回答**　负数会翻转大小关系。用当前数、它乘上一步最大值和最小值更新两端，同时维护全局最大值。
+
+[滴滴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/didi-llm-algorithm-2935185/)
+
+## 831　百万对 4096 维向量如何高效计算余弦相似度？
+
+**AI 参考回答**　分批归一化再逐行点积，处理零向量。用向量化算子，避免生成百万乘百万的全量矩阵。
+
+[影石 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/insta360-ai-agent-third-round-940356897104740352/)
+
+## 838　链表可能有环，反转前怎样处理？
+
+**AI 参考回答**　先用快慢指针判环，按题意拒绝或定位入口并断开环尾，再用三个指针迭代反转。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-application-first-round-939624758226833408/)
+
+## 839　每 k 个节点一组反转链表怎样保留不足一组的尾部？
+
+**AI 参考回答**　先探测第 k 个节点，凑齐才反转半开区间，再接回前一组尾部和后继。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-application-first-round-939624758226833408/)
+
+## 840　十亿节点无法装入内存，如何反转链表？
+
+**AI 参考回答**　若节点可随机访问，逐个读取并改写下一节点地址。顺序文件可分块落盘，再按逆块序倒序输出。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-application-first-round-939624758226833408/)
+
+## 843　怎样求最接近目标值的三数之和？
+
+**AI 参考回答**　排序后固定一个数，其余区间双指针按和的大小移动，持续更新最小差值，时间 O(n²)。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-application-second-round-944286343738257408/)
+
+## 865　只有均匀 rand7，如何得到均匀 rand10？
+
+**AI 参考回答**　两次独立采样构成 1 到 49 的均匀整数，拒绝大于 40 的值，其余减一模十再加一。
+
+[米哈游 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/mihoyo-llm-algorithm-938917990588760064/)
+
+## 866　怎样用内置排序验证手写冒泡排序？
+
+**AI 参考回答**　复制输入作为对照，相邻逆序就交换，每轮缩短右边界。对空数组、重复值和逆序样本断言结果相同。
+
+[米哈游 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/mihoyo-llm-algorithm-938917990588760064/)
+
+## 880　支持泛型与过期时间的 LRU 要怎么改？
+
+**AI 参考回答**　节点保存键、值和过期时间，读取时惰性删除，写入时更新期限。若需主动回收可另加最小堆。
+
+[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-ai-agent-dev-third-round-939625464342003712/)
+
+## 929　100 元分给 10 人且每人不超过 90 元，如何随机分配？
+
+**AI 参考回答**　按分计算，每轮下界为剩余金额减其余人容量且至少一分，上界为九千分与预留其余人最低额后的较小值。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-cloud-ai-application-first-round-2913841/)

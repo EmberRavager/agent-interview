@@ -1,30 +1,6 @@
-# RAG 与检索 · 62 题
+# RAG 与知识库 · 62 题
 
 [专题目录](README.md) · [面经来源](sources.md)
-
-## 011　为什么同时保留 BM25 和向量检索？
-
-**AI 参考回答**　BM25 适合型号、术语等精确匹配，向量检索擅长同义表达。用两路候选的互补命中量检验是否值得同时保留。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
-
-## 012　两路召回用 RRF 融合，为什么不直接把分数相加？
-
-**AI 参考回答**　可以用 RRF，把同一文档在各列表的名次换成 1/(常数+名次) 后累加。它不依赖原始分数，但会丢失分差信息。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
-
-## 013　粗排后为什么还要用 Cross-Encoder？
-
-**AI 参考回答**　向量检索适合从大库快速找候选。交叉编码器让问题和段落的词元直接交互，更容易识别限定条件，但逐对计算更贵。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
-
-## 014　预训练重排模型的目标与业务不一致，如何验证效果？
-
-**AI 参考回答**　用业务查询标注相关段落，比较重排前后的 nDCG 和最终回答正确率。单看通用榜单无法说明领域效果。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
 
 ## 015　Markdown、TXT 和 PDF 的切块策略有什么差别？
 
@@ -110,107 +86,11 @@
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
-## 116　余弦相似度怎么算？
-
-**AI 参考回答**　将向量点积除以两个非零向量的模长乘积。归一化后点积就是余弦相似度。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
-
-## 117　除余弦相似度外，还能怎样比较向量？
-
-**AI 参考回答**　点积保留模长影响，欧氏距离衡量空间距离。选择应与模型训练目标和归一化方式一致。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
-
-## 118　向量规模涨到几十万后如何提速？
-
-**AI 参考回答**　先压测精确检索，再比较 HNSW、IVF 等近似索引，用召回损失换取延迟和吞吐改善。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
-
-## 119　ANN 为什么比精确近邻搜索快？
-
-**AI 参考回答**　利用图、分区等结构跳过大量候选，不保证找到全部真近邻。用精确结果测 Recall@K。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
-
-## 120　聚类在大规模向量检索中起什么作用？
-
-**AI 参考回答**　先按质心分桶，查询只扫描相近的桶。扩大探测桶数能降低边界漏召回，但增加计算量。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
-
-## 147　Embedding 模型怎样选型？
-
-**AI 参考回答**　用真实查询和标注证据比较召回、延迟、向量存储与语言覆盖，避免只参考通用排名。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
-
-## 148　选择向量数据库时主要看什么？
-
-**AI 参考回答**　比较过滤能力、索引内存、写入可见性、备份恢复和运维成本，按真实读写比例压测。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
-
 ## 149　不同分块方案如何横向比较？
 
 **AI 参考回答**　固定语料、查询、模型和上下文总预算，对比证据覆盖、回答正确率与检索成本。
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
-
-## 150　倒排索引同时命中两个词，能证明原话连续吗？
-
-**AI 参考回答**　只能说明共现。要查词项位置和间距，再回看带时间戳的原文。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 151　BM25 为什么不会一直奖励长片段的重复词？
-
-**AI 参考回答**　词频增益逐渐饱和，长度归一化也会削弱长文档的天然优势。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 152　怎样用一句话找视频中的对应画面？
-
-**AI 参考回答**　把文本和帧映射到对齐的跨模态空间，先找相似帧，再用连续片段验证动作。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 153　有音视频联合嵌入后还保留字幕检索吗？
-
-**AI 参考回答**　保留。人名、型号和原话可精确匹配，视觉信息则补足无对白动作。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 154　视频滑窗的长度和步长各控制什么？
-
-**AI 参考回答**　长度决定每段能覆盖多少语境，步长决定重叠程度、边界命中率和计算量。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 155　如何用时间 IoU 判断视频定位效果？
-
-**AI 参考回答**　预测区间和标注区间的交集时长除以并集时长。越接近 1，定位越准。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 156　怎样用时间 NMS 过滤重复视频候选？
-
-**AI 参考回答**　按相关度取最高分，抑制和它时间重叠过高的窗口，重复直到选够片段。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 157　能将不同片段里的说法和动作拼成同一次演示吗？
-
-**AI 参考回答**　先核对时间连续性、对象和事件身份。只能分别证明时应分开引用。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
-
-## 158　如何限定模型只能选择已召回的片段 ID？
-
-**AI 参考回答**　把候选 ID 构造成枚举，在解码时屏蔽无法形成合法值的词元，输出后再核验。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
 
 ## 159　Recall@K、首个命中排名和证据完整性各看什么？
 
@@ -260,35 +140,11 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-backend-intern-group-information-system-first-round-00e3488329c041c5a5a357c14ce138b4/)
 
-## 208　如何在向量检索中隔离用户？
-
-**AI 参考回答**　用可信身份构造租户与文档权限过滤条件，在召回阶段执行，并隔离结果缓存。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
-
-## 209　双层向量检索如何实现？
-
-**AI 参考回答**　先在文档或章节级筛选候选，再在候选范围做片段检索。分别检查两层造成的漏召回。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
-
-## 210　混合检索应该并行还是串行？
-
-**AI 参考回答**　候选来源独立时并行后融合，后一路依赖前一路过滤或预算紧时串行。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
-
 ## 211　让 LLM 修正文本，如何防止误改原文？
 
 **AI 参考回答**　保留原文与变更差异，锁定数字、名称等关键字段，低置信度修改交人工确认。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
-
-## 212　BM25 的主要排序信号是什么？
-
-**AI 参考回答**　稀有词匹配权重更高，词频贡献逐渐饱和，并按文档长度调整得分。
-
-[长鑫存储 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/changxin-agent-development-intern-first-round-2927060/)
 
 ## 217　检索资料与模型已有知识冲突怎么办？
 
@@ -299,12 +155,6 @@
 ## 230　切块过大和过小分别有什么代价？
 
 **AI 参考回答**　大块稀释相关信息、增加上下文开销，小块丢失限定条件，可能需要拼回父段落。
-
-[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
-
-## 231　Top-K 结果里混入大量噪声怎么改？
-
-**AI 参考回答**　先排查重复和错误过滤，再按相关度阈值、重排、来源多样性筛选，监控误删证据量。
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
 
@@ -326,41 +176,11 @@
 
 [阳光保险 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/sunshine-insurance-ai-app-first-round-2928627/)
 
-## 289　精确业务查询为什么有时不经过 RAG？
-
-**AI 参考回答**　订单状态等需强时效的数据直接调用权威接口。非结构化文档问答再使用检索增强。
-
-[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
-
-## 290　三路召回怎样把候选缩到最终证据？
-
-**AI 参考回答**　分别召回并过滤权限，按文档 ID 去重融合，截取候选交重排，再按预算保留高质量片段。
-
-[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
-
-## 291　怎样处理召回结果集中在同一批近重复文档的问题？
-
-**AI 参考回答**　检查重复入库与向量分布，按来源去重或限制单文档配额，再做多样性重排。
-
-[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
-
 ## 321　RAG 如何筛选证据来抑制幻觉？
 
 **AI 参考回答**　过滤过期和无权限资料，用重排与置信阈值保留支持段落，要求关键断言可溯源，证据不足就拒答。
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/small-company-agent-first-2949406/)
-
-## 345　RRF 里的平滑常数 k 怎么选？
-
-**AI 参考回答**　较小值更强调头部排名，较大值减弱名次差异。固定候选规模，在开发集上比较不同取值。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
-
-## 365　文档中的图片如何入库以便后续检索？
-
-**AI 参考回答**　提取图片、位置与上下文，按需求做 OCR、图像描述或视觉嵌入。检索项关联原图和版本。
-
-[华宇信息 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/thunisoft-agent-development-second-round-2934596/)
 
 ## 445　长上下文模型会取代 RAG 吗？
 
@@ -373,3 +193,183 @@
 **AI 参考回答**　涉及外部事实或现有证据不足时触发。结合当前子目标改写查询，重排后仅回填有效证据。
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
+
+## 528　知识库场景为什么用 RAG 而不直接微调？
+
+**AI 参考回答**　事实频繁变化且要求引用时优先检索。若问题是固定行为或输出习惯，再评估微调。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 529　表格跨页时如何切分才能保留语义？
+
+**AI 参考回答**　识别重复表头，按行组切分并保留列名、单位和页码，跨页合并前检查表结构一致性。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 530　换 Embedding 模型需要重建全部向量吗？
+
+**AI 参考回答**　新旧向量空间不兼容时必须重算，维度相同也不能保证兼容。双索引验证后再切换。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 531　没有人工标注集如何估计召回质量？
+
+**AI 参考回答**　汇集多路检索候选并抽样人工判定，以小规模标注集估算。点击和引用只能当弱标签。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 532　如何发现引用链接存在但并不支持答案？
+
+**AI 参考回答**　把结论拆成原子断言，逐条核对对应证据片段和版本，分别统计引用覆盖率与支持率。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 533　什么条件下知识库问答才算用到了 Agent？
+
+**AI 参考回答**　关键看能否根据反馈选择补检、改写、澄清等动作。固定检索后生成的链路通常就是普通 RAG。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 534　并发和文档量同时增长十倍，先压测哪一步？
+
+**AI 参考回答**　分开扩大索引和请求量，观测检索尾延迟、重排队列、模型限额与内存，再做联合压测。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
+
+## 548　RAG 做成固定流程还是可选工具？
+
+**AI 参考回答**　每次都需要权威依据时强制检索。任务多样且可判断知识缺口时按需调用，同时测漏检率。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
+
+## 549　Embedding、重排和主模型怎样分别选型？
+
+**AI 参考回答**　用证据召回评估编码器，前排相关性评估重排，答案支持度评估主模型，再联合检查成本与延迟。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
+
+## 553　提取知识库关键词时用算法还是大模型？
+
+**AI 参考回答**　固定术语用词典与统计方法，隐含概念可让模型补充，比较检索增益、错误扩写与成本。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/guangzhou-ai-dev-intern-2947308/)
+
+## 568　知识持续增长时怎样避免检索质量下降？
+
+**AI 参考回答**　去重和标记生效版本，分业务域建立固定回归集。扩库前后对照旧问题的噪声与新问题的覆盖率。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ecommerce-ai-agent-rag-965561258944503808/)
+
+## 700　文档提前做 Embedding 会改变检索准确率吗？
+
+**AI 参考回答**　相同模型、切块和精确搜索下结果应一致。查差异时先对齐向量版本和归一化，再看近似索引误差。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
+
+## 701　简历版式各异，如何按工作经历建库？
+
+**AI 参考回答**　解析版面，按任职区间抽取公司、岗位和项目，保留原文位置。年限用结构化过滤，经验描述做语义召回。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
+
+## 702　模型负责抽取和切块，怎样保证多次处理稳定？
+
+**AI 参考回答**　锁定模型和模板，校验字段、原文偏移与覆盖率，重复跑同批文档比较边界漂移。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
+
+## 716　召回单段后如何补全它所属章节？
+
+**AI 参考回答**　保存章节路径、父节点与段落序号，按预算补标题和相邻段，合并重叠范围。
+
+[记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
+
+## 730　哪些知识值得内化到参数，哪些留在检索端？
+
+**AI 参考回答**　高频、稳定且无需逐条溯源的模式可训练。时效强、敏感或要求引用的事实保留外查。
+
+[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pinduoduo-ai-algorithm-first-round-948587502992977920/)
+
+## 736　本体化和把业务文档写完整再做 RAG 有何差异？
+
+**AI 参考回答**　本体显式描述实体、关系和约束，可执行关系查询。文本检索适合补充说明，但关系需临时解释。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 737　哪些业务对象值得优先建本体？
+
+**AI 参考回答**　优先选标识稳定、跨流程复用且关系影响决策的对象，用真实业务动作验证关系方向和基数。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 738　怎样避免本体维护变成少数人的瓶颈？
+
+**AI 参考回答**　由领域负责人维护各自定义，用自动抽取生成候选，发布前做冲突检测与版本兼容检查。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 745　文档问答项目只允许单文件上传，扩成多文件要改什么？
+
+**AI 参考回答**　增加文档级标识与权限，独立跟踪解析状态，跨文档检索后按来源去重并定位引用。
+
+[腾讯 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tencent-agent-dev-first-round-946533354818535424/)
+
+## 747　PDF 识别方案怎么根据文档特点选？
+
+**AI 参考回答**　文本版先测原生提取，扫描件走 OCR，多栏和表格单独测阅读顺序及单元格还原率。
+
+[通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
+
+## 748　怎样把问答引用精确高亮到 PDF 里的某句话？
+
+**AI 参考回答**　解析时保存句子 ID、页码和坐标框，切块保留映射。回答返回证据 ID，前端按原页坐标绘制。
+
+[通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
+
+## 773　CSV 进入知识库时怎样避免列错位和含义丢失？
+
+**AI 参考回答**　用支持转义、引号内换行的解析器，校验列数，给每行附表头、行号和来源。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qianwen-ai-app-first-round-942167972557119488/)
+
+## 820　知识库无法清洗且多版本冲突，问答层怎么处理？
+
+**AI 参考回答**　查询时按适用范围、权威性和生效时间过滤，无法消解时并列标出差异和出处。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 821　用户明确问旧版本时怎样防止查询改写成最新版本？
+
+**AI 参考回答**　先提取版本号和时间作为硬约束，改写只处理其他语义，召回后复核文档适用区间。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 883　大表格跨越多个 chunk，怎样让单块仍能读懂？
+
+**AI 参考回答**　按行组拆分，重复表头、单位和分组标题，保留原表 ID 与行范围供跨块拼接。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/startup-agent-development-2928246/)
+
+## 932　研发知识库应该定时还是事件触发更新？
+
+**AI 参考回答**　合并提交、接口发布和工单关闭触发增量索引，定期全量对账，按版本清除删除或过期内容。
+
+[百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-agent-backend-third-round-931476137576845312/)
+
+## 943　RecursiveCharacterTextSplitter 处理中文有哪些注意点？
+
+**AI 参考回答**　按分隔符优先级递归拆超长段，再按预算合并。加入中文句号、分号等边界，长度按目标分词器测。
+
+[哔哩哔哩 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bilibili-ai-agent-development-first-round-933730597812334592/)
+
+## 946　1000 个 token 按 400 切块，最后 200 要补齐吗？
+
+**AI 参考回答**　若尾段语义完整可独立保留，依赖前文时按句回补并记录重叠，不必强求每块等长。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)
+
+## 947　Markdown 中的图片和无序列表怎样入库才不拖慢保存？
+
+**AI 参考回答**　列表按层级成组，图片先保存链接和替代文本，后台按内容哈希去重解析，完成后更新索引。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)

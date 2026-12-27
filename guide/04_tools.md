@@ -1,4 +1,4 @@
-# MCP 与工具调用 · 37 题
+# MCP 与工具调用 · 52 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -128,24 +128,6 @@
 
 [九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
 
-## 185　MCP 工具的访问权限怎样控制？
-
-**AI 参考回答**　按用户、租户及资源授予最小范围，服务端对每次调用重新鉴权，发现阶段也过滤未授权工具。
-
-[九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
-
-## 186　计划执行到哪里需要人确认？
-
-**AI 参考回答**　对外发送、敏感数据访问和不可逆写入应在实际执行前展示目标和影响，取得授权。
-
-[九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
-
-## 187　怎样减少频繁的人工确认？
-
-**AI 参考回答**　允许用户预先授权限定范围、额度和期限的低风险动作，超出边界时重新申请。
-
-[九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
-
 ## 200　一个请求要调用多个工具时如何组织？
 
 **AI 参考回答**　把输入输出依赖建成图，独立读操作并行，写操作按约束执行，分支失败时保留可用结果。
@@ -223,3 +205,111 @@
 **AI 参考回答**　记录稳定 ID、版本、输入输出契约、权限和负责人，支持按能力检索、灰度下线和调用统计。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
+
+## 506　Skill 增长到多少会开始混淆，如何测出拐点？
+
+**AI 参考回答**　逐批加入语义相近的 Skill，在固定请求集记录误选率、拒选率和上下文长度，按实测定阈值。
+
+[海康威视 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hikvision-agent-dev-2938917/)
+
+## 508　工具调用率提高就代表效果更好吗？
+
+**AI 参考回答**　拆开应调用时的召回率与不该调用时的误调率，再对照成功率和成本，防止过度调用。
+
+[BOSS 直聘 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/boss-zhipin-agent-dev-944246887245271040/)
+
+## 538　工具执行成功之后仍会出什么问题？
+
+**AI 参考回答**　接口可能返回过期、空缺或语义错误的数据。回填前检查版本、完整性和业务后置条件。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ai-application-dev-first-round-2948333/)
+
+## 539　MCP 服务和 Skill 附带的脚本怎么选？
+
+**AI 参考回答**　多客户端共享、需要服务端集中授权时选 MCP。局部可重复处理可随 Skill 提供受控脚本。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ai-application-dev-first-round-2948333/)
+
+## 572　Function Calling 本身负责理解用户意图吗？
+
+**AI 参考回答**　模型结合对话和工具描述提出调用，协议只承载结构化请求。应用仍需验证意图与参数是否匹配。
+
+[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-llm-app-first-round-958315267099037696/)
+
+## 580　用 MCP 接入企业内部系统时，信任边界怎么划？
+
+**AI 参考回答**　在服务端映射真实用户权限，按业务操作暴露最小能力。敏感写入经独立审批，调用和结果全程审计。
+
+[顺丰 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/sf-ai-app-dev-third-963128598469025792/)
+
+## 603　接入 MCP 后还能省掉哪些适配工作？
+
+**AI 参考回答**　通用发现和调用可复用客户端。内部字段转换、权限映射、错误归类和业务语义仍需适配。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-949385383874195456/)
+
+## 632　什么时候直接写本地函数比搭 MCP 服务更合适？
+
+**AI 参考回答**　单应用内部、强类型且低延迟的能力可直接调用。多客户端共享、独立发布时再引入协议边界。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-second-round-946729562656772096/)
+
+## 673　两个参数单独合法但组合违反业务规则，能自动重试吗？
+
+**AI 参考回答**　返回跨字段约束和可改字段，只有存在确定修正依据时才重试。影响用户意图的改动要重新确认。
+
+[科大讯飞 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/iflytek-agent-development-first-2942408/)
+
+## 740　接口已校验工具参数，本体还能额外校验什么？
+
+**AI 参考回答**　接口常检查单次请求的类型和范围，本体还可约束跨对象关系、业务状态与动作前提。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 772　不同工具的参数、权限、超时与重试如何统一管理？
+
+**AI 参考回答**　用注册表保存每个工具的模式和策略，执行器统一做校验、鉴权、限时与审计，重试按幂等性配置。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-application-dev-intern-first-round-945984162802995200/)
+
+## 776　只给模型一个 MCP 服务目录，为什么工具还不能执行？
+
+**AI 参考回答**　宿主需要建立客户端连接、完成初始化、获取工具定义并注册调用路由，目录仅描述可用服务。
+
+[蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ant-group-agent-2934122/)
+
+## 777　用户只指定 MCP 服务名，模型怎么拿到正确参数？
+
+**AI 参考回答**　宿主先解析服务名并鉴权，按需获取工具模式，下一轮把相关定义传给模型再校验生成参数。
+
+[蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ant-group-agent-2934122/)
+
+## 778　远程能力信息为何不直接写死在 Skill 里？
+
+**AI 参考回答**　动态目录可按身份和版本返回当前能力，Skill 保存何时使用的规则，避免每次接口变更都重新分发文件。
+
+[蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ant-group-agent-2934122/)
+
+## 779　Chat Completions 响应里怎样识别工具调用？
+
+**AI 参考回答**　读取消息的 tool_calls，逐项解析函数名和 arguments，结果用对应的 tool_call_id 回传。
+
+[蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ant-group-agent-2934122/)
+
+## 818　MCP 的工具、资源和提示请求同时到达，怎样对应响应？
+
+**AI 参考回答**　用 JSON-RPC 请求 ID 关联结果，独立请求可并发并乱序返回，有依赖的操作由调用方显式排序。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 833　哪些工具结果适合缓存，缓存键怎么设计？
+
+**AI 参考回答**　稳定只读结果适合缓存，键包含租户、权限范围、参数和数据版本，过期时间按数据变化频率设置。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ai-application-first-round-939624758226833408/)
+
+## 918　工具结果为什么要单独使用 Tool Message？
+
+**AI 参考回答**　角色和调用 ID 能标明数据来自哪次执行，便于关联并行调用，也避免把外部结果混成用户指令。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/aliyun-ai-agent-algorithm-933731739082510336/)

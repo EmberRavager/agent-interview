@@ -1,4 +1,4 @@
-# 模型与训练 · 14 题
+# 模型与训练 · 22 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -8,71 +8,17 @@
 
 [SHEIN · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shein-agent-qiuzhao-2913432/)
 
-## 190　BLIP-2 如何连接视觉编码器和语言模型？
-
-**AI 参考回答**　用可训练的 Q-Former 从冻结的视觉特征提取少量查询表示，再投影到语言模型输入空间。
-
-[SHEIN · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shein-agent-qiuzhao-2913432/)
-
-## 220　Few-shot 怎样减少输出格式波动？
-
-**AI 参考回答**　给出覆盖典型和边界输入的同格式示例，明确空值与异常表示，最后用解析器校验。
-
-[网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
-
-## 221　怎样用反例提高 Prompt 鲁棒性？
-
-**AI 参考回答**　并列易混淆的错误和正确行为，解释判定边界，再用未见过的变体测试误判率。
-
-[网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
-
 ## 318　Transformer 的关键结构是什么？
 
 **AI 参考回答**　用位置表示标识顺序，以多头注意力混合上下文，逐位置前馈网络变换特征，配合残差和归一化。
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/small-company-agent-first-2949406/)
 
-## 319　LoRA 怎样减少微调参数？
-
-**AI 参考回答**　冻结原权重，用两个低秩矩阵的乘积表示权重增量，只训练小矩阵。秩越大可表达空间越大。
-
-[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/small-company-agent-first-2949406/)
-
-## 320　GRPO 的组内相对优势如何得到？
-
-**AI 参考回答**　同一输入采样多条回答，用组内奖励差异估计优势并限制策略更新，不必另训独立价值模型。
-
-[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/small-company-agent-first-2949406/)
-
-## 446　KV Cache 加速了推理的哪一步？
-
-**AI 参考回答**　缓存已有词元各层的键和值，自回归解码时复用历史计算。代价是缓存显存随序列增长。
-
-[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-dev-first-round-939625907017224192/)
-
 ## 456　MoE 模型如何让参数量和单次计算量分离？
 
 **AI 参考回答**　路由器为每个词元选择少数专家并合并输出，只激活部分参数。要处理负载不均和跨设备通信。
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-taotian-ai-agent-interview-2951410/)
-
-## 457　LoRA 与后训练有什么关系？
-
-**AI 参考回答**　后训练指预训练后的能力或偏好优化阶段，LoRA 是减少可训练参数的方法，可用于多个训练阶段。
-
-[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-taotian-ai-agent-interview-2951410/)
-
-## 467　从基线到模型微调交付有哪些关键步骤？
-
-**AI 参考回答**　先做基线与误差分析，清洗数据并隔离测试集，选择训练方法，评测目标能力与通用能力回退，再灰度。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-multimodal-agent-rag-finetuning-964156857969385472/)
-
-## 468　SFT、DPO 和强化学习的优化目标有何区别？
-
-**AI 参考回答**　SFT 拟合示范词元，DPO 用偏好对调整相对概率，强化学习优化策略的预期奖励。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-multimodal-agent-rag-finetuning-964156857969385472/)
 
 ## 469　注意力里的 Q、K、V 各起什么作用？
 
@@ -85,3 +31,105 @@
 **AI 参考回答**　在分量近似独立且方差固定时，点积方差随维度增长。缩放可减少 softmax 过度饱和。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-multimodal-agent-rag-finetuning-964156857969385472/)
+
+## 518　传统 NLP 流程与大模型开发范式有哪些不同？
+
+**AI 参考回答**　传统方案多为单任务建模，大模型先在通用语料预训练，再通过指令、检索或后训练适配任务。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-development-first-round-2927213/)
+
+## 609　为什么自回归训练可以并行，生成却通常逐词推进？
+
+**AI 参考回答**　训练时已知目标序列，可用因果掩码同时计算各位置损失。生成时下一位置依赖刚选出的词元。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-first-round-948634862812946432/)
+
+## 630　工程上怎样细分模型幻觉？
+
+**AI 参考回答**　区分外部事实错误、违背给定上下文、虚构工具或执行结果，分别用证据核验、契约和回执约束。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-backend-2936390/)
+
+## 635　temperature 与 top-k 怎样改变采样？
+
+**AI 参考回答**　温度调节概率分布的尖锐程度，top-k 限制候选数量。两者控制的环节不同。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
+
+## 660　KNN 如何完成分类，K 值有什么影响？
+
+**AI 参考回答**　对特征归一化后找最近的 K 个样本投票。K 太小容易受噪声影响，过大可能抹掉局部边界。
+
+[华为 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huawei-ai-application-1120-2943094/)
+
+## 679　LoRA 中的低秩具体指什么？
+
+**AI 参考回答**　把输出维 m、输入维 n 的增量矩阵分解为 m×r 和 r×n 两个矩阵，参数量降为 r(m+n)。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 680　LSTM 的门控如何改善长依赖学习？
+
+**AI 参考回答**　遗忘门筛旧状态，输入门写新信息，输出门控制暴露内容。加法式细胞更新为梯度保留通路。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 681　Attention 的 batch first 与 sequence first 有何区别？
+
+**AI 参考回答**　张量前两维分别按批次与序列或相反顺序排列。按接口统一形状并同步调整掩码维度。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 682　多头注意力如何从输入得到输出？
+
+**AI 参考回答**　投影出 Q、K、V，拆成多个头，计算缩放点积、加掩码并归一化，乘 V 后拼接并做输出投影。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 683　BERT 的掩码语言建模怎样训练？
+
+**AI 参考回答**　选择部分词元做遮盖、替换或保留，用双向上下文预测被选位置的原词元。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 684　多词元预测 MTP 为什么可能加速生成？
+
+**AI 参考回答**　训练辅助头预测后续多个位置，推理时可提出连续候选再并行验收。收益取决于接受率与验证开销。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 685　统一分类器、分领域模型和 MoE 怎么权衡？
+
+**AI 参考回答**　统一模型共享数据，专用模型降低领域干扰，MoE 动态选择专家但增加路由和负载均衡成本。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 862　VAE 的常见训练损失由什么组成？
+
+**AI 参考回答**　最小化重建损失与近似后验到先验的 KL 散度之和，兼顾还原样本和规整潜在空间。
+
+[米哈游 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/mihoyo-llm-algorithm-938917990588760064/)
+
+## 863　二分类为什么常用带 logits 的交叉熵？
+
+**AI 参考回答**　它对应伯努利负对数似然，把 sigmoid 与对数运算合并可减少极端输入的数值问题。
+
+[米哈游 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/mihoyo-llm-algorithm-938917990588760064/)
+
+## 958　RoPE 与 ALiBi 怎样表达相对位置？
+
+**AI 参考回答**　RoPE 旋转查询和键，让内积体现相对位移。ALiBi 在注意力分数中加入随距离变化的线性偏置。
+
+[京东 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jd-llm-algorithm-02-934254955836297216/)
+
+## 959　SwiGLU 的门控和 ReLU 有什么区别？
+
+**AI 参考回答**　一支线性投影经 SiLU 后与另一支逐元素相乘，动态调节特征通过量。ReLU 直接把负值截零。
+
+[京东 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jd-llm-algorithm-02-934254955836297216/)
+
+## 960　AdamW 为什么把权重衰减从梯度更新中分离？
+
+**AI 参考回答**　它直接按比例衰减参数，避免自适应二阶矩对不同维度的正则力度产生额外缩放。
+
+[京东 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jd-llm-algorithm-934254714856669184/)

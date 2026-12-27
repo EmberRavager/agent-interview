@@ -4,7 +4,7 @@
 
 公司、岗位和轮次以分享者或整理页的描述为准。下列数字表示选入本库的题数。不同链接可能来自相同作者或经历，不能用来推算面试频率。
 
-## 社区帖子 · 176 题
+## 社区帖子 · 183 题
 
 - [快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post) · 11 题 · #28、#38、#42、#43、#44、#45、#46、#59、#63、#64、#78
 - [VIVO agent开发 秋招一面](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post) · 7 题 · #41、#47、#50、#57、#58、#79、#80
@@ -21,6 +21,7 @@
 - [小米 AI Agent 开发 二面](https://www.nowcoder.com/discuss/940357369693810688?sourceSSR=post) · 4 题 · #85、#86、#87、#88
 - [小米AI全栈开发，真的把人当牛马了！！！](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post) · 11 题 · #17、#18、#51、#54、#55、#71、#72、#73、#74、#75、#98
 - [vivo Agent 开发工程师 二面](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post) · 10 题 · #433、#434、#435、#436、#437、#438、#439、#440、#441、#442
+- [字节 Agent 岗二面｜RAG 项目被深挖的 10 个追问](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post) · 7 题 · #528、#529、#530、#531、#532、#533、#534
 - [2026-12-14 字节跳动AI Agent算法岗二面面经分享！（含完整答案）](https://www.nowcoder.com/discuss/964154737593425920?sourceSSR=post) · 2 题 · #466、#498
 - [2026-11-22_DeepSeek大模型算法岗Agent Harness二面面经！（含完整答案）](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post) · 4 题 · #473、#474、#475、#500
 - [字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post) · 2 题 · #1、#21
@@ -32,7 +33,7 @@
 - [一篇看完 Agent 开发面经｜42 个真实高频问题全整理](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post) · 26 题 · #101、#102、#104、#105、#106、#107、#108、#109、#110、#111、#112、#113、#114、#115、#116、#117、#118、#119、#120、#121、#122、#123、#124、#125、#126、#127
 - [Agent相关岗位面试高频问题整理](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post) · 23 题 · #103、#128、#129、#130、#131、#132、#133、#134、#135、#136、#137、#138、#139、#140、#141、#142、#143、#144、#145、#146、#147、#148、#149
 
-## 面经整理 · 324 题
+## 面经整理 · 817 题
 
 - [海康威视 Agent 开发一面面经](https://mj.mianlingai.com/interview/hikvision-agent-first-round-2929422/) · 4 题 · #175、#176、#177、#178
 - [科大讯飞 Agent 开发一面：不考八股，全是场景题](https://mj.mianlingai.com/interview/iflytek-agent-development-2918952/) · 3 题 · #179、#180、#181
@@ -72,15 +73,131 @@
 - [北京华宇信息 Agent 开发 二面：部门经理与 HR 同场](https://mj.mianlingai.com/interview/huayu-agent-second-round-945724923471761408/) · 2 题 · #362、#363
 - [北京华宇信息 Agent 开发二面：RAG 会话记忆、图片入库与转岗动机连环问](https://mj.mianlingai.com/interview/thunisoft-agent-development-second-round-2934596/) · 2 题 · #364、#365
 - [快手 Agent 开发一面：工具兜底、多 Agent 与流式解析](https://mj.mianlingai.com/interview/kuaishou-agent-first-round-931679347587444736/) · 1 题 · #366
+- [Agent开发实习二面面经：多智能体设计与并发重复提交追问](https://mj.mianlingai.com/interview/agent-development-intern-second-interview-964293338499158016/) · 4 题 · #501、#502、#503、#504
 - [腾讯 WXG 公众号与小程序团队 Agent 开发一面：滑动窗口最大值、Buffer Pool 与 Redis 之辨、MQ 的 exactly-once](https://mj.mianlingai.com/interview/tencent-wxg-agent-2945970/) · 3 题 · #476、#477、#486
 - [腾讯 WXG Agent 开发日常实习一面凉经：项目深挖与版本号排序](https://mj.mianlingai.com/interview/tencent-wxg-agent-dev-intern-2950081/) · 2 题 · #487、#488
+- [海康威视 Agent 开发日常实习一面：多 Agent 协作、Skill 分层与跨设备调度](https://mj.mianlingai.com/interview/hikvision-agent-dev-2938917/) · 2 题 · #505、#506
+- [乐其电商 Agent 开发工程师一面：智能体项目里哪些是你做的、哪些是 AI 做的](https://mj.mianlingai.com/interview/leqi-agent-dev-2940725/) · 1 题 · #507
+- [BOSS 直聘 Agent 开发面经：从 Transformer、LoRA 追到工具调用率与意图路由](https://mj.mianlingai.com/interview/boss-zhipin-agent-dev-944246887245271040/) · 3 题 · #508、#509、#510
+- [华宇信息 Agent 开发社招一面：Agent 与 MCP 的边界、沙箱与上下文压缩](https://mj.mianlingai.com/interview/huayu-information-agent-development-2933535/) · 3 题 · #511、#512、#513
+- [27 届学院本 Agent 开发面试：从高保真原型到上线的拆解](https://mj.mianlingai.com/interview/unknown-agent-development-2930700/) · 2 题 · #514、#515
 - [小红书 Agent 开发一面：多子图架构、Skills 机制与沙箱调度](https://mj.mianlingai.com/interview/xiaohongshu-agent-dev-first-round-939625907017224192/) · 12 题 · #443、#444、#445、#446、#447、#448、#449、#450、#451、#452、#495、#496
+- [小红书产品工程师 Agent 开发一面：爬楼梯改编与自注意力机制](https://mj.mianlingai.com/interview/xiaohongshu-agent-development-first-round-2927213/) · 3 题 · #516、#517、#518
 - [阿里淘天 AI 应用一二三面面经：多 Agent 上下文、Agent 评测与观测、ReAct 工程化](https://mj.mianlingai.com/interview/alibaba-taotian-ai-agent-interview-2951410/) · 6 题 · #453、#454、#455、#456、#457、#458
+- [字节跳动 Agent 开发一面：ReAct 循环、多跳 RAG 与奖励设计等 12 问](https://mj.mianlingai.com/interview/bytedance-agent-dev-first-round-2951748/) · 9 题 · #519、#520、#521、#522、#523、#524、#525、#526、#527
 - [字节跳动 Agent 全栈研发 12 问：SSE 断线恢复、工具参数流与并发调度](https://mj.mianlingai.com/interview/bytedance-agent-fullstack-958354620772855808/) · 8 题 · #459、#460、#461、#462、#463、#464、#465、#497
 - [字节跳动多模态大模型算法岗实习一面面经：Agent、RAG、微调与八股全流程](https://mj.mianlingai.com/interview/bytedance-multimodal-agent-rag-finetuning-964156857969385472/) · 7 题 · #467、#468、#469、#470、#471、#472、#499
 - [字节跳动火山引擎 Agent 开发秋招二面](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-second-round-2923110/) · 3 题 · #166、#167、#479
 - [携程 Agent 开发一面：LangGraph 项目全链路拷打](https://mj.mianlingai.com/interview/ctrip-agent-dev-first-round-2916102/) · 3 题 · #168、#169、#170
 - [字节跳动火山引擎 Agent 开发秋招一面](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/) · 15 题 · #160、#161、#162、#163、#164、#165、#416、#417、#418、#419、#420、#421、#422、#423、#478
 - [度小满 Agent 开发一面：ReAct、多 Agent 与记忆系统](https://mj.mianlingai.com/interview/duxiaoman-agent-dev-first-round-2916408/) · 4 题 · #171、#172、#173、#174
+- [AI 应用开发一面面经：Agent 项目深挖、ReAct 工具调用与上下文压缩](https://mj.mianlingai.com/interview/ai-application-dev-first-round-2948333/) · 6 题 · #535、#536、#537、#538、#539、#540
+- [阿里飞猪 AI 研发一面：RAG 评估、分块策略与现场 AI Coding 演示](https://mj.mianlingai.com/interview/alibaba-fliggy-ai-rd-2950091/) · 4 题 · #541、#542、#543、#544
+- [阿里通义灵码 QTeam 一面：SaaS 短链与 Agentic RAG 项目深挖](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/) · 6 题 · #545、#546、#547、#548、#549、#550
+- [字节多模态大模型算法实习一面：Agent 项目深挖、后训练损失与 Attention 八股](https://mj.mianlingai.com/interview/bytedance-multimodal-llm-intern-first-2948892/) · 1 题 · #551
+- [畅唐网络 AI 算法与系统工程师面试：RAG 为何用 RRF 融合、NPC 对话场景怎么设计检索、记忆系统怎么落地](https://mj.mianlingai.com/interview/changtang-ai-algorithm-engineer-963480906692333568/) · 1 题 · #552
+- [广州小厂 AI 开发实习面：知识库怎么切分、LangGraph 落在哪个环节、AI 写的代码要不要 review](https://mj.mianlingai.com/interview/guangzhou-ai-dev-intern-2947308/) · 1 题 · #553
+- [欢乐互娱 AI 应用后端一二面：视频生成管线、中断恢复与手写 Redis 的实现差异](https://mj.mianlingai.com/interview/huanle-huyu-ai-backend-2946454/) · 5 题 · #554、#555、#556、#557、#558
+- [快手 AI 应用开发一面：从实习项目深挖到 Redis 热 Key 与知识库选型](https://mj.mianlingai.com/interview/kuaishou-ai-app-dev-first-2948485/) · 7 题 · #559、#560、#561、#562、#563、#565、#566
+- [小红书 大模型算法岗面经合集：隐式 CoT、RAG 上下文管理与 LoRA 微调](https://mj.mianlingai.com/interview/xiaohongshu-llm-algorithm-934237893025890304/) · 4 题 · #564、#783、#784、#952
+- [快手电商一面：RAG 路由、知识增长与 Agent SOP 考察](https://mj.mianlingai.com/interview/kuaishou-ecommerce-ai-agent-rag-965561258944503808/) · 4 题 · #567、#568、#569、#570
+- [浪潮 AI 算法面经：RAG 优化、风险等级判定、Agent 上下文与评测体系](https://mj.mianlingai.com/interview/langchao-ai-algo-963132799932702720/) · 1 题 · #571
+- [美团大模型应用开发一面：检索准确性怎么证明、切块依据与对话记忆压缩](https://mj.mianlingai.com/interview/meituan-llm-app-first-round-958315267099037696/) · 1 题 · #572
+- [蔚来秋招 AI 平台研发工程师四轮面经：Agent 架构、RAG 与系统设计](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/) · 6 题 · #573、#574、#575、#576、#577、#578
+- [顺丰 AI 应用开发一面：RAG 切分、Function Calling、对象存储权限与提示词注入](https://mj.mianlingai.com/interview/sf-ai-app-dev-first-963127377175879680/) · 1 题 · #579
+- [顺丰 AI 应用开发三面：AI 提效、RAG 系统设计、Prompt Injection 与效果评估](https://mj.mianlingai.com/interview/sf-ai-app-dev-third-963128598469025792/) · 1 题 · #580
+- [小红书 AI Agent 算法岗二面 12 问：双 Workflow、ReAct、长期记忆与交付产物](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/) · 3 题 · #581、#582、#583
+- [小红书 AI 全栈一面：运维 Agent 项目、Plan-Execute-Replan 与 RAG 知识库](https://mj.mianlingai.com/interview/xiaohongshu-ai-fullstack-first-2949892/) · 2 题 · #584、#585
+- [新质数数据 FDE 实习一面：14 问围绕 AI 工具、LangGraph 与 RAG](https://mj.mianlingai.com/interview/xinzhi-data-fde-intern-2948632/) · 2 题 · #586、#587
+- [众安信科数据与 Agent 岗面：Flink 算子优化与二次消费、ES 索引设计、RAG 大 chunk 召回与线程池打满排查](https://mj.mianlingai.com/interview/zhongan-xinke-flink-agent-2945976/) · 6 题 · #588、#589、#590、#591、#592、#593
+- [卓尔摄影 AI 全栈社招面经：Claude Agent SDK、RAG 流程与「为什么值这个价」](https://mj.mianlingai.com/interview/zhuoer-ai-fullstack-957607560478035968/) · 1 题 · #594
+- [苏州博世 AI 工程师实习一面：ReAct 还是图编排、Checkpointer 存储、混合检索与 HNSW](https://mj.mianlingai.com/interview/%E5%8D%9A%E4%B8%96-ai-engineer-intern-first-961947793298419712/) · 4 题 · #595、#596、#597、#598
+- [小红书 AI 全栈（跨境电商）面经：Agent 项目、与 Coding Agent 的边界和一道分布式场景题](https://mj.mianlingai.com/interview/%E5%B0%8F%E7%BA%A2%E4%B9%A6-ai-fullstack-2948201/) · 1 题 · #599
+- [大模型 Agent 三轮 20 题复盘：控制流归属、自动修 Bug Agent 设计、提示词注入与「模型强十倍」](https://mj.mianlingai.com/interview/%E9%80%9A%E7%94%A8-agent-three-rounds-963452523304456192/) · 3 题 · #600、#601、#602
+- [阿里 AI Agent 应用开发二面：工作流与自主 Agent 的边界、MCP、幂等与提示注入](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-949385383874195456/) · 6 题 · #603、#604、#605、#606、#607、#608
+- [阿里巴巴 AI Agent 应用开发一面：RAG、工具调用与检索融合](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-first-round-948634862812946432/) · 3 题 · #609、#610、#611
+- [阿里国际 AI 应用研发 一面：消息可靠性、RAG 排障与合并区间](https://mj.mianlingai.com/interview/alibaba-international-ai-app-947565026150211584/) · 2 题 · #612、#613
+- [蚂蚁 Agent 日常一面凉经：coding agent 元工具设计、10MB 文件读取与并发编辑](https://mj.mianlingai.com/interview/ant-agent-2937696/) · 7 题 · #614、#615、#616、#617、#618、#619、#620
+- [字节 Agent 开发一面：从最小 Agent Loop 问到取消机制、上下文压缩与 Benchmark](https://mj.mianlingai.com/interview/bytedance-agent-2944754/) · 6 题 · #621、#622、#623、#624、#625、#626
+- [字节后端 Agent 一面：GIL、Tool 与 Skill、RAG 切分与海量文件查找](https://mj.mianlingai.com/interview/bytedance-agent-backend-2936390/) · 5 题 · #627、#628、#629、#630、#631
+- [字节 Agent 开发二面：Planning 归谁做、记忆存哪、MCP 与自写工具怎么选](https://mj.mianlingai.com/interview/bytedance-agent-development-second-round-946729562656772096/) · 2 题 · #632、#633
+- [字节 Agent 一面 23 问：记忆抽取、工具校验与父子 Chunk 检索](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/) · 9 题 · #634、#635、#636、#637、#638、#639、#640、#641、#642
+- [字节 AI 全栈一面：联合索引顺序、可重入锁与 Agent 注入防护](https://mj.mianlingai.com/interview/bytedance-ai-fullstack-956307223804682240/) · 2 题 · #643、#644
+- [成都小厂 Agent 面经：从 MVCC 问到代码生成平台与 Token 缓存](https://mj.mianlingai.com/interview/chengdu-startup-agent-2937570/) · 8 题 · #645、#646、#647、#648、#649、#650、#651、#652
+- [大疆 AI 全栈开发一面：五个 Agent 串行协作的项目被追问了十轮](https://mj.mianlingai.com/interview/dji-ai-fullstack-2944598/) · 6 题 · #653、#654、#655、#656、#657、#658
+- [华为 AI 应用 11 月 20 日面经：一面到主管面，Agent 架构、RAG 与两道编辑距离手撕](https://mj.mianlingai.com/interview/huawei-ai-application-1120-2943094/) · 2 题 · #659、#660
+- [华为 AI 应用方向二面：京东实习与多 Agent 项目深挖，现场手写岛屿数量](https://mj.mianlingai.com/interview/huawei-ai-application-2942999/) · 3 题 · #661、#662、#663
+- [汇川技术 AI 全栈实习两面：线程池与 OOM、Outbox 怎么防重复，以及「你怎么用 AI 干活」整条工作流](https://mj.mianlingai.com/interview/huichuan-ai-fullstack-954451244314042368/) · 8 题 · #664、#665、#666、#667、#668、#669、#670、#671
+- [科大讯飞一面：Agent Loop 与上下文管理，从 BM25 混合召回问到工具描述变更的评测](https://mj.mianlingai.com/interview/iflytek-agent-development-first-2942408/) · 3 题 · #672、#673、#674
+- [科大讯飞二面：Agent 平台的 RAG、记忆持久化、上下文管理与 Spec 开发](https://mj.mianlingai.com/interview/iflytek-agent-second-2942723/) · 1 题 · #675
+- [快手大模型算法岗面经（三）：九场面试真题，从显存估算问到 GRPO 与手撕 MHA](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/) · 24 题 · #676、#677、#678、#679、#680、#681、#682、#683、#684、#685、#686、#687、#688、#689、#690、#691、#692、#693、#694、#695、#696、#697、#698、#699
+- [快手大模型算法实习面经（9 月场）：RAG 知识库、Video Agent 与两层意图识别](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/) · 6 题 · #700、#701、#702、#704、#705、#706
+- [蚂蚁集团大模型算法岗面经 01：多模态与 Agent 合集](https://mj.mianlingai.com/interview/antgroup-llm-algorithm-01-932089164487458816/) · 5 题 · #703、#767、#797、#799、#810
+- [美团大模型应用算法一面复盘：RRF 融合、双塔与 Cross-Encoder、Golden Set 怎么建](https://mj.mianlingai.com/interview/meituan-llm-application-algorithm-949374159144902656/) · 1 题 · #707
+- [记忆张量大模型全栈实习一面：Agent 项目、ES 检索与红包模块拷打](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/) · 9 题 · #708、#709、#710、#711、#712、#713、#714、#715、#716
+- [某半导体公司 AI Agent 一面：上下文压缩、记忆机制与 pgvector 被连续追问的 28 分钟](https://mj.mianlingai.com/interview/moubandaoti-ai-agent-first-952128712667901952/) · 2 题 · #717、#718
+- [网易有道 Agent 开发三面凉经：记忆模块、多 Agent 分层与 workflow 选型](https://mj.mianlingai.com/interview/netease-youdao-agent-2937970/) · 6 题 · #719、#720、#721、#722、#723、#724
+- [拼多多 AI Agent 岗一二面：RAG 切块评估、记忆分层与多 Agent 协作](https://mj.mianlingai.com/interview/pdd-ai-agent-947443546225700864/) · 1 题 · #725
+- [拼多多人才计划一面：知识内化框架被追问五十个问题](https://mj.mianlingai.com/interview/pinduoduo-ai-algorithm-first-round-948587502992977920/) · 6 题 · #726、#727、#728、#729、#730、#731
+- [实在智能一面（Agent 开发）：ReAct 与 Plan-and-Execute、向量库选型与评测](https://mj.mianlingai.com/interview/shizai-agent-first-round-2945407/) · 2 题 · #732、#733
+- [虾皮 AI 应用技术面：ReAct、MCP、长上下文与 Agent 记忆八问](https://mj.mianlingai.com/interview/shopee-ai-application-tech-2941808/) · 2 题 · #734、#735
+- [淘天 AI Agent 一面：本体化与 RAG 之争、三层 Agent 架构与记忆设计](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/) · 9 题 · #736、#737、#738、#739、#740、#741、#742、#743、#744
+- [腾讯 Agent 开发一面：RAG 链路、Agent 模块与 MCP 的区别](https://mj.mianlingai.com/interview/tencent-agent-dev-first-round-946533354818535424/) · 1 题 · #745
+- [腾讯 大模型应用 实习二面：重排为什么会让效果变差、行级向量化与元数据怎么分工](https://mj.mianlingai.com/interview/tencent-llm-app-intern-second-956864038468648960/) · 1 题 · #746
+- [通联数据大模型应用面：PDF 解析选型、Reranker 与 LangGraph 之辩](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/) · 5 题 · #747、#748、#749、#750、#751
+- [Agent 方向技术面：Agent RAG、LangGraph、harness 与上下文管理](https://mj.mianlingai.com/interview/unknown-agent-rag-technical-round-2935640/) · 1 题 · #752
+- [超聚变 AI 软件工程师（大模型）一面：从 SFT、RAG 切块问到 Agent 循环与 Harness](https://mj.mianlingai.com/interview/xfusion-ai-llm-948249299312242688/) · 1 题 · #753
+- [小红书 Agent 平台研发实习：Skill 的价值、RAGAS 评估与上下文压缩](https://mj.mianlingai.com/interview/xiaohongshu-agent-platform-intern-956575951788244992/) · 5 题 · #754、#755、#756、#757、#758
+- [小红书 PE（AI 与全栈）一面：高召回、LangGraph 循环与 SDD 提效](https://mj.mianlingai.com/interview/xiaohongshu-pe-ai-fullstack-first-round-2936121/) · 5 题 · #759、#760、#761、#762、#763
+- [阿里巴巴 AI Agent 研发一面面经](https://mj.mianlingai.com/interview/alibaba-ai-agent-938174747332956160/) · 6 题 · #764、#765、#766、#768、#769、#770
+- [阿里 AI 应用开发实习一面：长期记忆落地、Milvus 索引选型与 Agent 执行框架](https://mj.mianlingai.com/interview/alibaba-ai-application-dev-intern-first-round-945984162802995200/) · 2 题 · #771、#772
+- [阿里千问 AI 应用研发一面面经](https://mj.mianlingai.com/interview/alibaba-qianwen-ai-app-first-round-942167972557119488/) · 3 题 · #773、#774、#775
+- [蚂蚁智能体一面：从 MCP 工具发现一路追到知识图谱为什么两跳就够](https://mj.mianlingai.com/interview/ant-group-agent-2934122/) · 5 题 · #776、#777、#778、#779、#780
+- [蚂蚁集团 AI Agent 开发复活赛二面：CR Agent 三级架构深挖](https://mj.mianlingai.com/interview/antgroup-ai-agent-938917486311825408/) · 3 题 · #781、#785、#786
+- [淘天集团 AI Agent 开发岗面经合集：RAG 链路与场景题](https://mj.mianlingai.com/interview/taotian-ai-agent-interview-06-931372614759481344/) · 2 题 · #782、#868
+- [阿里云 AI Agent 算法一面面经全解析](https://mj.mianlingai.com/interview/aliyun-ai-agent-algorithm-933731739082510336/) · 6 题 · #787、#809、#918、#938、#945、#951
+- [佰聆数据 AI 应用开发一面：JSON 校验、BM25 与向量融合、温度参数](https://mj.mianlingai.com/interview/bailing-data-ai-application-2929886/) · 5 题 · #788、#789、#790、#791、#792
+- [字节跳动 AI Agent 开发二面面经](https://mj.mianlingai.com/interview/bytedance-ai-agent-938174888861253632/) · 4 题 · #793、#794、#795、#796
+- [字节跳动 AI应用开发实习 一面：Agent Loop 的失败恢复与长期记忆](https://mj.mianlingai.com/interview/bytedance-ai-application-intern-942482966234648576/) · 1 题 · #798
+- [携程大模型算法一面 12 问：Agent 协同、RAG 流程与评估体系](https://mj.mianlingai.com/interview/ctrip-llm-algorithm-2931615/) · 1 题 · #800
+- [滴滴 Agent 岗面经：智能客服与行程规划 Agent 设计](https://mj.mianlingai.com/interview/didi-agent-938917676909334528/) · 8 题 · #801、#802、#803、#804、#805、#806、#807、#808
+- [滴滴大模型算法岗面经：多头注意力、GRPO 与 RAG 全链路九问](https://mj.mianlingai.com/interview/didi-llm-algorithm-2935185/) · 2 题 · #811、#812
+- [恒生电子面经-恒生电子AI Agent开发岗面经-01](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/) · 11 题 · #813、#814、#815、#816、#817、#818、#819、#820、#821、#822、#823
+- [科大讯飞羚羊一面：Agent 落地、RAG 文档解析与稀疏稠密向量](https://mj.mianlingai.com/interview/iflytek-lingyang-ai-app-2934421/) · 1 题 · #824
+- [影石 Insta360 三面：Agent 幻觉归因与端云分工](https://mj.mianlingai.com/interview/insta360-ai-agent-third-round-940356897104740352/) · 7 题 · #825、#826、#827、#828、#829、#830、#831
+- [快手 Agent 开发二面：Harness、多 Agent 编排与上下文压缩](https://mj.mianlingai.com/interview/kuaishou-agent-development-944882264687534080/) · 1 题 · #832
+- [快手 AI 应用开发一面：Agent 设计 + AI Coding 工作流](https://mj.mianlingai.com/interview/kuaishou-ai-application-first-round-939624758226833408/) · 8 题 · #833、#834、#835、#836、#837、#838、#839、#840
+- [快手 AI 应用二面：Agent 框架自研取舍、Skill 效果评估与 MVCC 版本链](https://mj.mianlingai.com/interview/kuaishou-ai-application-second-round-944286343738257408/) · 3 题 · #841、#842、#843
+- [蔚来大模型算法岗（智能座舱/自动驾驶）实习一面面经](https://mj.mianlingai.com/interview/nio-llm-algorithm-intern-first-round-930755708008558592/) · 9 题 · #844、#845、#867、#870、#896、#903、#904、#905、#906
+- [昆仑万维 27 届校招 AI Agent 开发二面：行程规划 + 推荐系统 + RAG](https://mj.mianlingai.com/interview/kunlun-agent-dev-second-round-939624524243390464/) · 10 题 · #846、#847、#848、#849、#850、#851、#852、#853、#854、#855
+- [美团 Agent 开发一面：RAG 被追到第七层，卡在没有标题的 Markdown 上](https://mj.mianlingai.com/interview/meituan-agent-first-round-2929899/) · 2 题 · #856、#857
+- [美团 AI 应用开发一面面经（通过）](https://mj.mianlingai.com/interview/meituan-ai-application-development-938177363366395904/) · 1 题 · #858
+- [米哈游 大模型算法 面经：LoRA 一致性、Agent 与推理优化](https://mj.mianlingai.com/interview/mihoyo-llm-algorithm-938917990588760064/) · 8 题 · #859、#860、#861、#862、#863、#864、#865、#866
+- [网易 Agent 开发一面：SSE 与 Streamable HTTP、MCP 版本兼容、记忆分层设计](https://mj.mianlingai.com/interview/netease-agent-development-938914958287306752/) · 2 题 · #869、#871
+- [拼多多 AI Agent开发三面：上下文、断点恢复与多 Agent 协作](https://mj.mianlingai.com/interview/pdd-ai-agent-dev-third-round-939625464342003712/) · 9 题 · #872、#873、#874、#875、#876、#877、#878、#879、#880
+- [小厂 Agent 开发一面：Text-to-SQL、RAG 与 Agent 范式](https://mj.mianlingai.com/interview/startup-agent-development-2928246/) · 4 题 · #881、#882、#883、#884
+- [淘天 Agent 开发二面：30 多道场景题与系统设计追问](https://mj.mianlingai.com/interview/taotian-agent-development-second-round-938917269118242816/) · 11 题 · #885、#886、#887、#888、#889、#890、#891、#892、#893、#894、#895
+- [淘天 AI 应用研发一面面经](https://mj.mianlingai.com/interview/taotian-ai-app-first-round-942091198347345920/) · 2 题 · #897、#898
+- [小厂智能体应用开发面经：PDF 切块、大模型 JSON 输出与 NL2SQL](https://mj.mianlingai.com/interview/unknown-company-ai-agent-application-2923282/) · 2 题 · #899、#900
+- [大模型应用一面：提示词结构、KV Cache、ReAct 与 RAG 链路](https://mj.mianlingai.com/interview/unknown-llm-agent-first-round-2932053/) · 2 题 · #901、#902
+- [10.23 小天才 AI 应用工程师一面：网页生成 Agent 的工作流、工具安全与评测](https://mj.mianlingai.com/interview/xtc-ai-application-943115023751053312/) · 9 题 · #907、#908、#909、#910、#911、#912、#913、#914、#915
+- [月之暗面 Agent 应用开发：上下文超限，连追五层](https://mj.mianlingai.com/interview/yuezhianmian-agent-application-development-938540926761172992/) · 2 题 · #916、#917
+- [阿里巴巴 AI Agent 开发岗面经合集：长视频理解项目复盘](https://mj.mianlingai.com/interview/alibaba-ai-agent-interview-06-931373218588348416/) · 9 题 · #919、#920、#921、#922、#923、#924、#925、#926、#927
+- [阿里云AI应用开发一面：代码找错与RAG八股](https://mj.mianlingai.com/interview/alibaba-cloud-ai-application-first-round-2913841/) · 4 题 · #928、#929、#930、#931
+- [百度 Agent 后端三面：Agent 编排与动态知识库](https://mj.mianlingai.com/interview/baidu-agent-backend-third-round-931476137576845312/) · 4 题 · #932、#933、#934、#935
+- [百度 AI 全栈（偏前端）一面：React 与 RAG、MCP 到 Agent](https://mj.mianlingai.com/interview/baidu-ai-fullstack-first-round-2916133/) · 2 题 · #936、#937
+- [百度大模型算法岗一面二面面经（GSPO 与多智能体）](https://mj.mianlingai.com/interview/baidu-llm-algorithm-first-second-round-2914986/) · 3 题 · #939、#940、#941
+- [哔哩哔哩 AI Agent 开发一面面经全解析](https://mj.mianlingai.com/interview/bilibili-ai-agent-development-first-round-933730597812334592/) · 3 题 · #942、#943、#944
+- [字节Agent秋招二面 全程深挖RAG系统与一道随机算法](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/) · 5 题 · #946、#947、#948、#949、#950
+- [恒生电子 AI 面试 AI 应用开发岗：二十七问全记录](https://mj.mianlingai.com/interview/hundsun-ai-app-2916725/) · 3 题 · #953、#975、#994
+- [京东 大模型算法岗面经合集 02：多模态位置编码、Agent 与 SFT/RL 追问](https://mj.mianlingai.com/interview/jd-llm-algorithm-02-934254955836297216/) · 6 题 · #954、#955、#956、#957、#958、#959
+- [京东 大模型算法岗面经合集 01：PPO/DPO/GRPO 八股、音视频链路与端侧 AI 追问](https://mj.mianlingai.com/interview/jd-llm-algorithm-934254714856669184/) · 9 题 · #960、#961、#962、#963、#964、#965、#966、#967、#968
+- [快手大模型应用开发二面：Agentic RL 与 RAG 全链路](https://mj.mianlingai.com/interview/kuaishou-llm-application-second-round-931895675812401152/) · 6 题 · #969、#970、#971、#972、#973、#974
+- [美团 AI 应用开发一面：Agent 平台架构与 ReAct 编排](https://mj.mianlingai.com/interview/meituan-ai-application-developer-first-round-931898194231820288/) · 5 题 · #976、#977、#978、#979、#980
+- [米哈游游戏AI研发（Agent）秋招面经](https://mj.mianlingai.com/interview/mihoyo-game-ai-agent-qiuzhao-931516614325854208/) · 1 题 · #981
+- [蔚来 大模型算法 秋招面经：代码智能体仓库级改造与上下文工程](https://mj.mianlingai.com/interview/nio-llm-algorithm-qiuzhao-930762829001424896/) · 6 题 · #982、#983、#984、#985、#986、#987
+- [拼多多大模型算法秋招一面：过程奖励模型与 GRPO](https://mj.mianlingai.com/interview/pinduoduo-llm-algorithm-qiuzhao-1-930756208015704064/) · 6 题 · #988、#989、#990、#991、#992、#993
+- [腾讯AI Agent开发岗三场面经（评测、Agent Loop与内容安全）](https://mj.mianlingai.com/interview/tencent-ai-agent-qiuzhao-931015480939204608/) · 3 题 · #995、#996、#997
+- [杭州微链AI应用开发面经：文档入库与DeepAgents](https://mj.mianlingai.com/interview/weilian-ai-application-development-2915481/) · 3 题 · #998、#999、#1000
 
 部分原帖检索线索来自 [Agent Interview Hub](https://github.com/Zchary1106/agent-interview-hub) 和 [Agent 岗位面试题解](https://github.com/yimengyisheng/agent-interview-qa)。

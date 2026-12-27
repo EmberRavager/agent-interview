@@ -1,22 +1,10 @@
-# 上下文与记忆 · 40 题
+# 上下文与记忆 · 53 题
 
 [专题目录](README.md) · [面经来源](sources.md)
-
-## 021　主 Agent 给子 Agent 传上下文，摘要丢字段怎么办？
-
-**AI 参考回答**　把任务 ID、约束和必需参数放在有校验的结构化字段里。摘要只传背景，必填项缺失时回读原记录。
-
-[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post)
 
 ## 022　对话超过一百轮，怎么限制 token 消耗？
 
 **AI 参考回答**　保留最近交互、当前目标和关键约束。旧历史滚动摘要，工具原文按需取回，每次请求给回答预留预算。
-
-[京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
-
-## 023　压缩提示词怎么写？漏掉关键信息怎么补救？
-
-**AI 参考回答**　要求按目标、已确认事实、未决问题、来源分栏，不推测缺失值。用已知关键字段校验摘要，失败时回读原文。
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
 
@@ -50,18 +38,6 @@
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
 
-## 029　系统提示词应该分成哪些层？
-
-**AI 参考回答**　把稳定的身份与边界、任务规则、输出契约分开维护。动态资料单列来源，避免检索文本改变系统规则。
-
-[上海初创 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939554787337441280?sourceSSR=post)
-
-## 030　系统提示词在调用链的哪个位置加载？
-
-**AI 参考回答**　初始化时读取并版本化基础模板，每轮调用前装配任务参数和上下文。检查框架默认指令是否重复或覆盖自定义约束。
-
-[上海初创 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939554787337441280?sourceSSR=post)
-
 ## 121　挑选进入上下文的信息时看哪些因素？
 
 **AI 参考回答**　先过滤无权访问的内容，再按目标相关性、证据可靠性、时效和 token 成本排序。
@@ -83,12 +59,6 @@
 ## 124　怎么判断一个对话主题是否值得保留？
 
 **AI 参考回答**　看它是否关联当前目标、未完成事项或用户明确强调的限制，不能只按出现次数决定。
-
-[未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
-
-## 125　LangGraph 中怎样实现消息压缩？
-
-**AI 参考回答**　用节点生成摘要写入独立状态字段，再用消息删除机制清理旧记录，保留成对的工具调用与响应。
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
@@ -241,3 +211,111 @@
 **AI 参考回答**　RAG 是按问题取证再生成的过程。长期记忆是跨会话保存的事实与经验，可以作为检索数据源。
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-fullstack-958354620772855808/)
+
+## 526　多个 Agent 并发追加长期记忆，怎样处理冲突？
+
+**AI 参考回答**　为写入携带基准版本和来源，可合并的记录追加，互斥事实保留冲突并发起核验。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-dev-first-round-2951748/)
+
+## 581　多路召回到大量个人记忆，怎样选择当前可用的几条？
+
+**AI 参考回答**　先核对主体与有效期，按当前意图、重要性和新鲜度打分，去重后按预算回填。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/)
+
+## 582　个人助手在什么时候写入长期记忆？
+
+**AI 参考回答**　用户明确要求记住或确认稳定偏好时写入。短期例外和未经核实的推断先留在会话。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/)
+
+## 583　生成文件后如何让下一轮对话继续引用？
+
+**AI 参考回答**　保存文件 ID、版本、用途和权限，在消息中只写引用和摘要。再次读取前核实授权与版本。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/)
+
+## 637　从用户历史里抽取跨会话记忆有哪些步骤？
+
+**AI 参考回答**　识别稳定偏好与事实，附上来源和时间，排除敏感临时输入，去重后依授权保存。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
+
+## 638　当前请求与历史偏好冲突时该听哪个？
+
+**AI 参考回答**　安全与权限允许时优先执行本轮明确要求，区分一次例外和永久修改，不自动覆盖历史偏好。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
+
+## 672　对话历史、任务状态和模型本轮输入各自持久化什么？
+
+**AI 参考回答**　历史保存可追溯事件，状态保存恢复所需事实，模型输入按轮装配，可仅留版本和审计摘要。
+
+[科大讯飞 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/iflytek-agent-development-first-2942408/)
+
+## 717　上下文压缩与 MySQL 中的原始聊天记录是什么关系？
+
+**AI 参考回答**　原消息追加保存，摘要记录覆盖的消息区间。构造提示时读取摘要和增量，必要时按 ID 回查。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/moubandaoti-ai-agent-first-952128712667901952/)
+
+## 734　会话、个人和团队记忆的生命周期怎么区分？
+
+**AI 参考回答**　会话跟任务结束归档，个人偏好按用户维护，团队知识按组织版本发布。读取时分别校验作用域。
+
+[虾皮 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shopee-ai-application-tech-2941808/)
+
+## 735　长时记忆怎么选择性遗忘？
+
+**AI 参考回答**　按时效、访问频率和重要性筛选，合并重复记录，清除失效项，保留用户明确固定的信息。
+
+[虾皮 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shopee-ai-application-tech-2941808/)
+
+## 752　直接截断、摘要和 MEMORY.md 各会遗漏什么？
+
+**AI 参考回答**　截断丢早期信息，摘要可能抹掉例外，手工维护的文件可能过时。重要约束应有原文指针。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/unknown-agent-rag-technical-round-2935640/)
+
+## 757　用户画像和长期记忆有什么区别？
+
+**AI 参考回答**　画像是相对稳定的结构化特征，长期记忆还包含具体事件。画像应能追溯到支撑它的记录。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-platform-intern-956575951788244992/)
+
+## 771　长期记忆为什么会同时引入 Mem0 和 Milvus？
+
+**AI 参考回答**　Mem0 负责提取、更新等记忆操作，Milvus 提供向量索引。若只需简单相似检索，可直接使用向量库。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-application-dev-intern-first-round-945984162802995200/)
+
+## 781　记忆更新时语义匹配错了，怎么避免覆盖另一条事实？
+
+**AI 参考回答**　先匹配主体和属性，再做语义判断。低置信候选并存，保留旧版本供纠错。
+
+[蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/antgroup-ai-agent-938917486311825408/)
+
+## 798　百万条长期记忆怎样缩小每次召回的范围？
+
+**AI 参考回答**　先按用户和有效期过滤，再混合检索候选，结合时间、相关性和重要性重排去重。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-application-intern-942482966234648576/)
+
+## 819　陪伴型 Agent 怎样判断何时召回饮食偏好？
+
+**AI 参考回答**　把偏好关联到主体和饮食场景，当前意图涉及点餐或食物推荐时再检索，并检查新禁忌。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
+
+## 869　长期记忆中的用户姓名被错误信息污染了怎么办？
+
+**AI 参考回答**　暂停使用可疑值，回查来源并向用户确认。修正主记录后同步失效摘要、向量副本和缓存。
+
+[网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-938914958287306752/)
+
+## 945　摘要压缩任务交给小模型还是大模型？
+
+**AI 参考回答**　用同一批长对话比较约束保留率、事实错误与延迟，固定字段可用小模型，复杂依赖或校验失败时升级。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/aliyun-ai-agent-algorithm-933731739082510336/)

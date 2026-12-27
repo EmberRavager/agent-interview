@@ -1,4 +1,4 @@
-# 运行时与故障恢复 · 26 题
+# 运行时与故障恢复 · 39 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -56,12 +56,6 @@
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541088820695040?sourceSSR=post)
 
-## 050　多个 Agent 有分布式锁，为什么还能写错任务状态？
-
-**AI 参考回答**　锁只约束临界区，读取后再加锁可能仍拿着旧值。写入时同时检查状态版本和所有权，冲突则重读后重新计算。
-
-[vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
-
 ## 171　用户中途打断工具调用怎么办？
 
 **AI 参考回答**　持久化取消标记，停止后续调度并尝试取消下游。对已发出的写操作查询最终结果。
@@ -85,12 +79,6 @@
 **AI 参考回答**　把成功状态绑定到可信回执或业务回查，模型输出不能直接修改完成标记。
 
 [度小满 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/duxiaoman-agent-dev-first-round-2916408/)
-
-## 191　前端断线重连后如何接收遗漏消息？
-
-**AI 参考回答**　按任务持久化带序号的事件，凭最后已读位置补发并去重。超出保留期先取快照。
-
-[作业帮 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/zuoyebang-agent-dev-first-round-2916240/)
 
 ## 192　审计信息能帮助发现哪些 Agent 问题？
 
@@ -157,3 +145,93 @@
 **AI 参考回答**　将拒绝与超时分别持久化，禁止原动作执行。可以修改方案后重新申请，或结束并保留未完成原因。
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
+
+## 501　填申请时切去修改 PPT，回来怎么续填？
+
+**AI 参考回答**　按任务 ID 保存草稿、字段来源和待补项。切回时校验用户和版本，再恢复表单。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/agent-development-intern-second-interview-964293338499158016/)
+
+## 502　建单成功才有单号，超时后用什么查？
+
+**AI 参考回答**　提交前生成客户请求号，由服务端保存请求号与工单的映射。若接口不支持查询，进入人工对账。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/agent-development-intern-second-interview-964293338499158016/)
+
+## 527　慢工具耗尽多 Agent 的资源，重试又放大流量怎么办？
+
+**AI 参考回答**　分租户和依赖限制并发，跨层共享重试预算，父任务取消时向下传播，写操作保持幂等。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-dev-first-round-2951748/)
+
+## 554　数据库已提交、工具还没调用就宕机，任务怎么续跑？
+
+**AI 参考回答**　提交时同步写入待发送记录，后台扫描并投递。用同一业务键调用，确认后更新记录。
+
+[欢乐互娱 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huanle-huyu-ai-backend-2946454/)
+
+## 555　批量生成素材如何从断点续跑？
+
+**AI 参考回答**　按素材 ID 和输入版本记录产物、参数及状态。重跑先校验已有文件，只补缺失和失效的依赖。
+
+[欢乐互娱 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huanle-huyu-ai-backend-2946454/)
+
+## 607　取消异步工具协程能证明外部操作未发生吗？
+
+**AI 参考回答**　只能说明本地等待停止。远端可能已受理，需要下游取消确认或按业务标识查状态。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-949385383874195456/)
+
+## 608　检查点和幂等机制分别防什么？
+
+**AI 参考回答**　检查点确定从哪里恢复，幂等处理恢复时可能再次提交的动作。两者之间仍要核对外部回执。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-949385383874195456/)
+
+## 621　如何验证取消机制确实生效？
+
+**AI 参考回答**　分别在排队、模型流式生成、工具已提交和结果落库阶段触发取消，核对资源释放及真实外部状态。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2944754/)
+
+## 622　五分钟的任务突然耗时二十分钟，先查哪里？
+
+**AI 参考回答**　对齐相同任务的正常轨迹，分辨步骤变多还是单步变慢，再看排队、模型、下游及重试耗时。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2944754/)
+
+## 636　异步工具要执行十分钟，模型如何等待再接手？
+
+**AI 参考回答**　先持久化作业 ID 与继续位置，让出执行资源。完成事件到达时校验任务版本，再恢复模型调用。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
+
+## 657　五个 Agent 串行运行，恢复粒度选整场会话还是节点？
+
+**AI 参考回答**　在可独立验收的节点保存输入版本和输出。仅重跑未完成或依赖失效的部分，避免重复写入。
+
+[大疆 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/dji-ai-fullstack-2944598/)
+
+## 658　消息重发时如何同时避免重复回复与漏回复？
+
+**AI 参考回答**　持久化待发送回复和稳定消息 ID，确认后标记完成，未确认时重投，接收端按 ID 去重。
+
+[大疆 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/dji-ai-fullstack-2944598/)
+
+## 902　A 调 B、B 又回调 A，怎样防止互相递归？
+
+**AI 参考回答**　沿调用链传递追踪 ID、深度和剩余预算，检测重复的工具与参数组合，无进展时中断并报告环路。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/unknown-llm-agent-first-round-2932053/)
+
+## 924　本地 Agent 没任务仍在空转，怎样定位和修复？
+
+**AI 参考回答**　查事件循环唤醒频率、队列空读和重复调度，改用阻塞等待或事件通知，失败时退避。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-interview-06-931373218588348416/)
+
+## 925　长任务运行中用户又发来新问题，系统怎么处理？
+
+**AI 参考回答**　区分查询进度、修改当前目标和独立任务。变更目标在检查点生效，独立问题使用新任务状态。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-interview-06-931373218588348416/)

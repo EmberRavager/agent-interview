@@ -1,4 +1,4 @@
-# 项目复盘 · 7 题
+# 项目复盘 · 15 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -43,3 +43,51 @@
 **AI 参考回答**　列出真实接入团队、共用接口与定制部分，用接入时间或复用率说明收益和限制。
 
 [蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-agent-development-interview-2952283/)
+
+## 507　基于开源项目二次开发，如何说明自己的技术增量？
+
+**AI 参考回答**　对照上游版本列出新增能力、改动边界与验证结果，说明选择扩展还是修改核心的依据。
+
+[乐其电商 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/leqi-agent-dev-2940725/)
+
+## 599　Coding Agent 能快速搭出同类 Demo，如何体现工程贡献？
+
+**AI 参考回答**　展示真实负载、失效案例和独立验收，具体说明自己对权限、恢复与成本做过什么取舍。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/%E5%B0%8F%E7%BA%A2%E4%B9%A6-ai-fullstack-2948201/)
+
+## 631　Agent 算法岗与后端岗如何划分职责？
+
+**AI 参考回答**　前者侧重决策、数据与评测，后者保障状态、并发和可靠执行。接口契约与端到端验收需要共同负责。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-backend-2936390/)
+
+## 744　个人故障排查项目的定位成功率如何给出可信依据？
+
+**AI 参考回答**　说明注入的故障类型、真实根因、样本量和命中判据，单列无法复现的情况及模拟环境局限。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 795　业务急着上线但评测未通过，你如何决定？
+
+**AI 参考回答**　区分安全红线和体验问题，阻断高风险路径。可逆场景限制流量并约定回滚阈值和负责人。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-938174888861253632/)
+
+## 796　入职首月只做工具调用稳定性，先做哪几件事？
+
+**AI 参考回答**　建立按工具分组的成功率与延迟基线，按失败量排优先级，针对头部错误增加回放测试再灰度。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-938174888861253632/)
+
+## 800　怎样证明 Agent 实际缩短了业务流程？
+
+**AI 参考回答**　对齐任务复杂度，分段比较人工操作、等待、复核和返工时间，按成功交付一件任务统计净节省。
+
+[携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-llm-algorithm-2931615/)
+
+## 950　简历写企业级 RAG，需要展示哪些可核实差异？
+
+**AI 参考回答**　说明真实使用规模、权限边界、更新与删除时效、故障恢复和线上评测，区分实际部署与设计预案。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)

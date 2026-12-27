@@ -1,0 +1,99 @@
+# 提示词工程 · 16 题
+
+[专题目录](README.md) · [面经来源](sources.md)
+
+## 023　压缩提示词怎么写？漏掉关键信息怎么补救？
+
+**AI 参考回答**　要求按目标、已确认事实、未决问题、来源分栏，不推测缺失值。用已知关键字段校验摘要，失败时回读原文。
+
+[京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
+
+## 029　系统提示词应该分成哪些层？
+
+**AI 参考回答**　把稳定的身份与边界、任务规则、输出契约分开维护。动态资料单列来源，避免检索文本改变系统规则。
+
+[上海初创 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939554787337441280?sourceSSR=post)
+
+## 030　系统提示词在调用链的哪个位置加载？
+
+**AI 参考回答**　初始化时读取并版本化基础模板，每轮调用前装配任务参数和上下文。检查框架默认指令是否重复或覆盖自定义约束。
+
+[上海初创 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939554787337441280?sourceSSR=post)
+
+## 178　Prompt 迭代哪些步骤可以自动化？
+
+**AI 参考回答**　模型提出候选版本，固定样本自动回归，人工抽查边界案例。保留独立测试集和回滚版本。
+
+[海康威视 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hikvision-agent-first-round-2929422/)
+
+## 220　Few-shot 怎样减少输出格式波动？
+
+**AI 参考回答**　给出覆盖典型和边界输入的同格式示例，明确空值与异常表示，最后用解析器校验。
+
+[网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
+
+## 221　怎样用反例提高 Prompt 鲁棒性？
+
+**AI 参考回答**　并列易混淆的错误和正确行为，解释判定边界，再用未见过的变体测试误判率。
+
+[网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
+
+## 547　为什么把改写后的 Query 表达成 JSON？
+
+**AI 参考回答**　把关键词、实体、时间范围和过滤条件拆开验证，避免检索层再次猜测自然语言中的约束。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
+
+## 699　如何把用户说的“AI 味”变成可评测指标？
+
+**AI 参考回答**　从真实反馈归纳套话、重复和风格不符等维度，用盲评样本对齐标准，避免凭单个词判定。
+
+[快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algo-03-953683777228656640/)
+
+## 743　当前时间能直接放在系统提示第一行吗？
+
+**AI 参考回答**　语义上可以，但动态开头会影响前缀缓存。将稳定规则放前面，时间与时区靠近本次请求。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
+
+## 755　Prompt 自进化适合解决什么问题？
+
+**AI 参考回答**　从重复失败样本归纳提示缺陷，生成候选后在独立集比较收益和回退，保留版本与回滚路径。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-platform-intern-956575951788244992/)
+
+## 780　Skill、MCP 工具和用户请求如何组装进一次模型调用？
+
+**AI 参考回答**　固定规则放系统指令，按任务加载技能说明，工具定义走 tools 字段，用户输入保留独立角色。
+
+[蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ant-group-agent-2934122/)
+
+## 901　工具定义放在提示前部有什么工程考虑？
+
+**AI 参考回答**　稳定定义可复用前缀缓存，也便于区分能力说明与用户数据。具体位置遵循模型接口的模板。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/unknown-llm-agent-first-round-2932053/)
+
+## 910　网页生成前做 Prompt 增强有什么价值？
+
+**AI 参考回答**　把口语化要求转成布局、组件状态和验收条件，标明缺失项，防止擅自扩展需求。
+
+[小天才 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xtc-ai-application-943115023751053312/)
+
+## 942　样本少时，意图分类用零样本还是少样本提示？
+
+**AI 参考回答**　先以标签定义测零样本基线，再针对易混类别放入边界示例，用留出集观察混淆变化。
+
+[哔哩哔哩 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bilibili-ai-agent-development-first-round-933730597812334592/)
+
+## 986　编码助手总是给英文说明，怎样稳定改为中文？
+
+**AI 参考回答**　在项目指令中明确说明文字用中文，标识符和原始日志保留原样，交付前对说明字段做语言检查。
+
+[蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-llm-algorithm-qiuzhao-930762829001424896/)
+
+## 994　提示词已要求只输出 JSON，仍混入解释文本怎么办？
+
+**AI 参考回答**　优先启用结构化输出，严格解析并校验模式。失败时带错误位置有限重试，避免截断后误用。
+
+[恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hundsun-ai-app-2916725/)

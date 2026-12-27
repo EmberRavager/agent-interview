@@ -1,6 +1,24 @@
-# 多智能体与安全 · 30 题
+# 多智能体协作 · 32 题
 
 [专题目录](README.md) · [面经来源](sources.md)
+
+## 001　风控归因为什么拆成三级 Agent？单层做不到吗？
+
+**AI 参考回答**　先解释归因要协调哪些独立证据。只有编排、领域分析和复核各有清晰职责，且对照实验显示收益时才保留三级，否则合并。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post)
+
+## 021　主 Agent 给子 Agent 传上下文，摘要丢字段怎么办？
+
+**AI 参考回答**　把任务 ID、约束和必需参数放在有校验的结构化字段里。摘要只传背景，必填项缺失时回读原记录。
+
+[字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post)
+
+## 050　多个 Agent 有分布式锁，为什么还能写错任务状态？
+
+**AI 参考回答**　锁只约束临界区，读取后再加锁可能仍拿着旧值。写入时同时检查状态版本和所有权，冲突则重读后重新计算。
+
+[vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
 ## 071　多 Agent 并行时会争哪些资源，如何隔离？
 
@@ -32,36 +50,6 @@
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
-## 076　1000 个沙箱并发时，资源池和调度怎样设计？
-
-**AI 参考回答**　按资源规格分池，以实测单实例开销估算容量。预热常用环境，按租户限并发，超出容量的任务排队或延后。
-
-[小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541088820695040?sourceSSR=post)
-
-## 077　Agent 系统如何实现多租户数据隔离？
-
-**AI 参考回答**　从已认证身份确定租户，把隔离条件落实到数据库查询、向量检索和缓存键。用两个租户的同名会话做交叉读取测试。
-
-[小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541088820695040?sourceSSR=post)
-
-## 078　会话数据和配置都存在目录里，有什么泄露风险？
-
-**AI 参考回答**　共享目录可能让其他任务读到聊天记录和配置。按租户与任务隔离路径，限制挂载权限，密钥单独保管并定期清理。
-
-[快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
-
-## 079　维修手册夹带跳过审批的指令，只改系统提示词够吗？
-
-**AI 参考回答**　外部手册只能作为资料。执行层必须独立检查权限和审批状态，模型即使误读文本也不能绕过业务规则。
-
-[vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
-
-## 080　工具参数通过 JSON Schema 后，为什么仍不能直接执行？
-
-**AI 参考回答**　格式正确只说明数据形状合规。服务端仍要验证资源归属、金额上限和当前业务状态，例如用户不能靠传入别人的订单号申请退款。
-
-[vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
-
 ## 130　中心调度 Agent 怎样界定子任务的职责？
 
 **AI 参考回答**　为子任务声明输入、可用工具、产出契约和失败出口，中心层验证结果、处理冲突并汇总。
@@ -74,23 +62,11 @@
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
 
-## 213　Agent 平台为什么要做多租户？
-
-**AI 参考回答**　在共享基础设施时独立管理组织数据、权限、配额与计费，限制单个客户的故障影响。
-
-[长鑫存储 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/changxin-agent-development-intern-first-round-2927060/)
-
 ## 222　如何避免多个 Agent 层层放大幻觉？
 
 **AI 参考回答**　交接时附证据和置信度，保留原始出处。关键事实由独立工具核验，投票不能代替证据。
 
 [网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
-
-## 234　沙箱在 Agent 执行中起什么作用？
-
-**AI 参考回答**　限制文件、网络、进程与配额，降低不可信代码造成的影响。敏感操作仍要独立授权。
-
-[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
 
 ## 238　调度模型虚构不存在的能力怎么处理？
 
@@ -98,35 +74,11 @@
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-test-development-second-round-2915577/)
 
-## 275　意图准确率提升后仍可能误操作，如何控制？
-
-**AI 参考回答**　识别结果只用于提议动作。高风险操作要求服务端校验和用户确认，目标或参数变化后重新确认。
-
-[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-first-round-931526208536182784/)
-
 ## 292　子 Agent 的工具和消息权限如何隔离？
 
 **AI 参考回答**　按子任务签发能力范围，消息只投递给指定接收方。服务端校验工具、资源与会话归属。
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
-
-## 341　用户诱导模型泄露系统提示词，怎样防护？
-
-**AI 参考回答**　提示词里不存密钥，敏感配置放在受控服务端。限制输出中的内部信息，并测试诱导场景。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
-
-## 342　不限制工具调用会带来什么风险？
-
-**AI 参考回答**　越权读写、重复外发和费用失控。按资源授权，限制频率和预算，敏感操作要求明确审批。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
-
-## 343　运行 Agent 生成的代码前如何设计安全隔离？
-
-**AI 参考回答**　使用短生命周期低权限环境，只挂载必要文件，默认限制网络和凭证，设置 CPU、内存与时长上限。
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
 
 ## 351　Coordinator 与角色分工模式有何区别？
 
@@ -181,3 +133,63 @@
 **AI 参考回答**　对齐任务版本和证据来源，先用确定性检查裁决事实。证据仍冲突就保留分歧并升级处理。
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
+
+## 505　如何将一台电脑上运行的 Agent 任务交给另一台？
+
+**AI 参考回答**　传递任务快照、产物引用和协议版本。目标端重新鉴权并确认接管，原端停止提交。
+
+[海康威视 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hikvision-agent-dev-2938917/)
+
+## 601　多个 Agent 不断互相复述、无人收尾怎么办？
+
+**AI 参考回答**　为交接指定负责人、必须新增的信息和终止条件。连续没有进展时由协调者合并已知结论并结束。
+
+[未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/%E9%80%9A%E7%94%A8-agent-three-rounds-963452523304456192/)
+
+## 725　多个 Agent 对共享任务给出冲突结论时怎么办？
+
+**AI 参考回答**　分别提交证据和候选变更，由协调者按可验证规则裁决，无法判定时保留分歧并转人工。
+
+[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-ai-agent-947443546225700864/)
+
+## 830　多 Agent 写长文档如何防止各章节互相矛盾？
+
+**AI 参考回答**　共享大纲、术语和事实表，各节提交来源及断言，合并时按实体核对数字、日期与定义。
+
+[影石 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/insta360-ai-agent-third-round-940356897104740352/)
+
+## 885　售前、订单和售后 Agent 之间怎么转交客服请求？
+
+**AI 参考回答**　售前查商品，订单模块鉴权查状态，售后执行规则与申诉。转交时携带已核实订单和未解决诉求。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-agent-development-second-round-938917269118242816/)
+
+## 916　多 Agent 通信如何选择共享内存或消息队列？
+
+**AI 参考回答**　同进程低延迟协作用受控共享状态，跨进程且需缓冲或恢复时用队列，并为重复投递设计幂等。
+
+[月之暗面 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/yuezhianmian-agent-application-development-938540926761172992/)
+
+## 917　并行 Agent 会争抢哪些资源，怎样隔离？
+
+**AI 参考回答**　模型配额、文件、连接池和算力都可能冲突。按任务划工作区和配额，对共享写入做版本检查。
+
+[月之暗面 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/yuezhianmian-agent-application-development-938540926761172992/)
+
+## 927　Critic 判定执行结果不合格，应该怎样反馈？
+
+**AI 参考回答**　返回未通过的验收项、对应证据和最小修正范围。局部缺陷交执行者，计划错误才退回规划者。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-interview-06-931373218588348416/)
+
+## 978　大模型做规划，小模型做执行，怎样保证执行质量？
+
+**AI 参考回答**　把任务拆成有明确输入和判据的步骤，用工具验证结果，执行失败或超出能力时再升级给大模型。
+
+[美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-ai-application-developer-first-round-931898194231820288/)
+
+## 999　怎样让子 Agent 在执行中使用主 Agent 的部分上下文？
+
+**AI 参考回答**　启动时传任务快照，运行中通过受控接口读取必要的版本化字段，结果以增量返回并由主控合并。
+
+[杭州微链 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/weilian-ai-application-development-2915481/)

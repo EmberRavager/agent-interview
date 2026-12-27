@@ -1,4 +1,4 @@
-# Java 与并发 · 19 题
+# Java 与并发 · 31 题
 
 [专题目录](README.md) · [面经来源](sources.md)
 
@@ -115,3 +115,75 @@
 **AI 参考回答**　实例化、填充属性、感知回调、初始化前后处理，再投入使用。容器关闭时对受管对象执行销毁回调。
 
 [迅雷 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932392798559432704?sourceSSR=post)
+
+## 517　异步转存任务怎样配置线程池？
+
+**AI 参考回答**　按存储吞吐、单任务耗时和连接数估算并发。限制队列与内存占用，过载时退避或延后调度。
+
+[小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-development-first-round-2927213/)
+
+## 593　线程池打满且请求超时，怎样迅速判断根因？
+
+**AI 参考回答**　检查活跃线程、队列增长和拒绝数，再抽取线程栈区分锁等待、远程 I/O 与计算热点。
+
+[众安信科 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/zhongan-xinke-flink-agent-2945976/)
+
+## 664　线程池拒绝策略怎样按业务选？
+
+**AI 参考回答**　不能丢任务就明确拒绝并持久化重试，允许调用方背压时考虑调用者执行。事件循环线程不宜承接阻塞工作。
+
+[汇川技术 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huichuan-ai-fullstack-954451244314042368/)
+
+## 665　线程之间如何传递共享数据才安全？
+
+**AI 参考回答**　优先传不可变对象或使用线程安全队列。共享可变对象要明确唯一写入者或同步规则。
+
+[汇川技术 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huichuan-ai-fullstack-954451244314042368/)
+
+## 666　JVM 发生 OOM，怎样判断内存耗在哪里？
+
+**AI 参考回答**　先看错误类型，区分堆、直接内存、元空间和线程创建失败，再检查对应转储与资源上限。
+
+[汇川技术 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huichuan-ai-fullstack-954451244314042368/)
+
+## 876　ForkJoinPool 适合哪类 Agent 子任务？
+
+**AI 参考回答**　适合可递归拆分的计算密集任务，通过工作窃取均衡负载。长时间阻塞的模型请求宜使用独立执行器。
+
+[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-ai-agent-dev-third-round-939625464342003712/)
+
+## 877　Spring 创建 Bean 时如何完成依赖注入？
+
+**AI 参考回答**　按定义解析候选 Bean，构造注入在实例化时传参，字段和方法注入在属性填充阶段完成，再进入初始化。
+
+[拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-ai-agent-dev-third-round-939625464342003712/)
+
+## 897　Spring 应用启动慢，从哪些环节缩短耗时？
+
+**AI 参考回答**　记录启动阶段，精简组件扫描和自动配置，非必要 Bean 可延迟加载，关键依赖在就绪前预热。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-app-first-round-942091198347345920/)
+
+## 898　G1 收集器如何控制停顿？
+
+**AI 参考回答**　堆划为多个区域，按预测停顿预算选择回收集合，并发标记后逐步混合回收。停顿目标并非硬保证。
+
+[阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-app-first-round-942091198347345920/)
+
+## 926　多条长视频同时处理时，线程池如何防止资源被占满？
+
+**AI 参考回答**　按解码、模型调用和写入分池，用有界队列和单视频并发上限施加背压，监测内存与显存。
+
+[阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-interview-06-931373218588348416/)
+
+## 928　用 wait 和 notify 实现生产消费栈时怎样检查并发错误？
+
+**AI 参考回答**　用同一监视器保护栈，在 while 内检查空满条件，状态改变后唤醒等待者，正确处理中断。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-cloud-ai-application-first-round-2913841/)
+
+## 938　BeanFactory 和 ApplicationContext 的职责有何区别？
+
+**AI 参考回答**　前者提供 Bean 获取和管理，后者在此基础上集成事件、国际化、资源加载与后处理器自动注册。
+
+[阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/aliyun-ai-agent-algorithm-933731739082510336/)

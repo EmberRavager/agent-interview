@@ -1,6 +1,24 @@
-# 网络与操作系统 · 17 题
+# 网络与操作系统 · 23 题
 
 [专题目录](README.md) · [面经来源](sources.md)
+
+## 166　客户端和服务端跨网关，一次 curl 请求如何往返？
+
+**AI 参考回答**　解析域名，按路由将包交给下一跳，建立连接并按需协商 TLS，服务端处理后按返回路由响应。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-second-round-2923110/)
+
+## 167　ARP 解决哪一段寻址问题？
+
+**AI 参考回答**　在本地 IPv4 链路内把下一跳地址解析为 MAC。跨网段时查询网关而非远端主机。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-second-round-2923110/)
+
+## 180　单向传输 100ms、服务端处理 70ms，一次 HTTP 请求多久？
+
+**AI 参考回答**　已建连接、对称链路且忽略传输体积时约 270ms。新连接还需计算握手成本。
+
+[科大讯飞 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/iflytek-agent-development-2918952/)
 
 ## 416　进程和线程的资源隔离有何不同？
 
@@ -103,3 +121,21 @@
 **AI 参考回答**　客户端序列化请求并选择服务实例，网络传输后服务端分派执行，再返回结果。需处理超时与失败。
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-first-2949341/)
+
+## 794　内部服务该选 HTTP 接口还是 RPC 框架？
+
+**AI 参考回答**　先区分传输与调用抽象，RPC 也能走 HTTP。跨团队开放接口看兼容性，强契约内部调用看代码生成和治理。
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-938174888861253632/)
+
+## 967　WebRTC 的实时媒体链路由哪些部分组成？
+
+**AI 参考回答**　信令交换会话信息，ICE 选择路径，DTLS-SRTP 保护媒体，RTP 与 RTCP 承载数据及质量反馈。
+
+[京东 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jd-llm-algorithm-934254714856669184/)
+
+## 968　WebRTC 前向纠错挤占带宽时怎样优化？
+
+**AI 参考回答**　依据丢包、往返时间和可用码率动态调整冗余比例，留出媒体预算，并比较卡顿和恢复率。
+
+[京东 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jd-llm-algorithm-934254714856669184/)
