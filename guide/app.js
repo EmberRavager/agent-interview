@@ -81,15 +81,24 @@ groups.forEach(([name,ids],j)=>{
  ids.forEach(i=>menu.append(new Option(cats[i],i)));
  topic.append(menu);
 });
-function sidebar(){
+function sidebar(available){
+ const counts=cats.map(()=>0);
+ for(const r of available)counts[r.c]++;
+ const sum=ids=>ids.reduce((n,i)=>n+counts[i],0);
+ for(const opt of topic.options){
+  const i=Number(opt.value);
+  const n=i===-1?available.length:i>=0?counts[i]:sum(groups[-2-i][1]);
+  opt.dataset.name??=opt.text;
+  opt.text=opt.dataset.name+' · '+n;
+ }
  const total=count(3), pct=Math.floor(total*100/rows.length);
  $('stats').textContent='已掌握 '+total+' / '+rows.length;
  $('pct').textContent=pct+'%';
  document.querySelector('.ring').style.setProperty('--pct',pct+'%');
  $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(!researched&&!route&&view===i&&!post&&cat===-1&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
  $('topics').innerHTML=groups.map(([name,ids],j)=>
- '<button class="area '+(cat===-2-j?'selected':'')+'" data-cat="'+(-2-j)+'">'+name+'<em>'+rows.filter(r=>ids.includes(r.c)).length+'</em></button>'+
- ids.map(i=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+cats[i]+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('')).join('');
+ '<button class="area '+(cat===-2-j?'selected':'')+'" data-cat="'+(-2-j)+'">'+name+'<em>'+sum(ids)+'</em></button>'+
+ ids.map(i=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+cats[i]+'<em>'+counts[i]+'</em></button>').join('')).join('');
 }
 function answer(r){
  const state=data[r.id]?.state;
@@ -99,12 +108,13 @@ function render(){
  const term=query.value.trim().toLowerCase();
  review.setAttribute('aria-pressed',String(researched));
  review.textContent=(researched?'✓ 已筛选 · 四层调研':'只看四层调研')+' '+reviewed.length+' 题';
- filtered=routeRows().filter(r=>(!researched||r.evidence)&&match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&fits(r)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ const available=routeRows().filter(r=>(!researched||r.evidence)&&match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ filtered=available.filter(fits);
  const signature=JSON.stringify([researched,route,track.value,view,cat,post,term,scope.value,company.value]);
  if(previous!==signature){limit=route==='pick'?65:50;previous=signature}
  $('more').hidden=filtered.length<=limit;
  $('more').textContent='再看 '+Math.min(50,filtered.length-limit)+' 题 · 余 '+(filtered.length-limit)+' 题';
- sidebar();
+ sidebar(available);
  $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':chosen()?chosen()[0]:cat>=0?cats[cat]:route==='new'?'本期新增':researched?'四层调研题集':route==='pick'?'精选面试题':route==='quick'?'考前速刷':views[view])+'<span>'+filtered.length+' 题</span>';
  $('expand').hidden=!filtered.length;
  $('expand').textContent=filtered.every(r=>opened.has(r.id))?'收起全部答案':'展开全部答案';

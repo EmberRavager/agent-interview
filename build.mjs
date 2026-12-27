@@ -65,11 +65,11 @@ intro+='\n题源包括个人自述及第三方复盘，未独立验证面试经�
 intro+='## 回答依据\n\n[四层调研题集](https://emberravager.github.io/agent-interview/guide/?review=1) · '+reviewed.length+' / '+rows.length+' 题已按四层资料重写，'+(rows.length-reviewed.length)+' 题待复核。共引用 '+refs.length+' 份技术资料。\n\n面经链接说明题目出处。回答另列官方文档、开源实现、论文或评测和国内开发实践。资料支持相应机制或提供对照案例，具体选型和排查步骤由编辑综合。论文标注阅读范围，工程示例包含国内开源团队的文档与实践，未独立复现实验或验证企业生产效果。源码链接可能随分支更新，[资料索引](guide/research.md) 记录了阅读时的文件指纹。\n\n';
 intro+='## 按考点复习\n\n在线版可按公司、专题、本期新增或来源类型筛题，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。\n';
 for(const [name,topics] of groups){
-intro+='\n### '+name+' · '+rows.filter(r=>topics.includes(r.c)).length+' 题\n\n| 专题 | 题数 | 面试问题举例 |\n| --- | ---: | --- |\n';
+intro+='\n### '+name+' · '+rows.filter(r=>topics.includes(r.c)).length+' 题\n\n| 专题 | 题数 | 已完成四层调研 | 面试问题举例 |\n| --- | ---: | ---: | --- |\n';
 topics.forEach(i=>{
   const c=cats[i];
   const group=rows.filter(r=>r.c===i), path=topicPath(i);
-  intro+='| ['+c+']('+path+') | '+group.length+' | '+group.at(-1).q+' |\n';
+  intro+='| ['+c+']('+path+') | '+group.length+' | '+group.filter(r=>r.evidence).length+' | '+group.at(-1).q+' |\n';
   let content='# '+c+' · '+group.length+' 题\n\n[专题目录](README.md) · [面经来源](sources.md)\n';
   for(const r of group){
     const x=sources[r.s];

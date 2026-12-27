@@ -28,9 +28,14 @@
 
 ### 41 · 工单创建超时，但外部系统可能已写入，如何恢复？
 
-先标记结果待确认，按调用前保存的业务键查工单。已创建就补记回执。查不到可能是同步延迟，只有下游保证幂等且仍在有效期内，才用原键重试。否则先对账。
+先把任务标记为结果未知，用提交前保存的请求号查工单。查到就补记单号，确认未执行才重发。下游支持幂等时复用原键与参数。既不能查询也没有去重契约时转人工对账，避免一单变两单。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[AWS · 请求令牌、迟到请求与安全重试](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+- 开源实现　[AWS Powertools · 幂等记录和已保存的响应](https://github.com/aws-powertools/powertools-lambda-python/blob/develop/aws_lambda_powertools/utilities/idempotency/base.py)
+- 论文与评测　[RIFL · 线性一致的远程操作](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf)（正文选读）论文讨论请求标识、结果记录与业务变更的原子性。独立外部服务未必具备相同保证。
+- 国内开发实践　[字节 DeerFlow · 批任务依赖及保守恢复策略](https://github.com/bytedance/deer-flow/blob/main/backend/docs/BATCH_CONTINUATION.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
@@ -53,9 +58,14 @@
 
 ### 47 · 怎么设计进程崩溃后仍可恢复的状态机？
 
-持久化当前步骤、输入、执行意图和结果。按条件推进状态，重启后跳过完成项，对执行结果未明的步骤先查证。
+保存任务 ID、状态版本、当前节点、输入引用和已完成步骤。发送外部操作前记录意图与幂等键，完成后保存回执。恢复时先对账未知动作，再从尚未完成的依赖处继续，用故障注入覆盖每个落盘间隙。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
+- 开源实现　[LangGraph PostgreSQL · 检查点表与任务写入](https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint-postgres/langgraph/checkpoint/postgres/base.py)
+- 论文与评测　[MillWheel · 持久状态与容错数据流](https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/)（摘要）研究把计算图、持久状态和记录流结合，具体恢复粒度要看当前运行时。
+- 国内开发实践　[Apache Seata · Saga 状态机、异常与补偿](https://seata.apache.org/zh-cn/docs/user/mode/saga/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
@@ -63,9 +73,14 @@
 
 ### 43 · Worker 进程崩溃后，Lease 怎么处理？
 
-正常退出时主动释放租约。进程崩溃后等待租约失效，再由其他节点原子接管并更新代次，旧进程恢复后不得继续写入。
+Worker 定期续约。崩溃后等待租约过期，新执行者用原子操作重新领取并取得新代次。接管时核对已发送但没回执的动作。旧进程恢复后可能继续运行，写入必须携带可校验的代次。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[etcd · 租约与原子比较事务](https://etcd.io/docs/v3.6/learning/api/)
+- 开源实现　[etcd · Mutex.IsOwner 比较创建修订号](https://github.com/etcd-io/etcd/blob/main/client/v3/concurrency/mutex.go)
+- 论文与评测　[Chubby · 粗粒度锁与协调](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/)（摘要）论文介绍分布式协调服务的设计，业务写入端仍需规定过期持有者如何失效。
+- 国内开发实践　[字节 DeerFlow · 批任务依赖及保守恢复策略](https://github.com/bytedance/deer-flow/blob/main/backend/docs/BATCH_CONTINUATION.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
 
@@ -73,9 +88,14 @@
 
 ### 44 · Fencing Token 怎么避免新旧 Worker 相互覆盖？
 
-每次接管都分配更大的代次。提交时由存储端在同一事务内核对当前代次并写入，旧代次被拒绝。外部工具若不检查代次，仍要单独做幂等。
+每次成功接管都分配更大的令牌。资源端在同一事务里比较令牌和已接受的最大代次，拒绝旧代次并更新水位。例如已接受 8 就拒绝 7。相同代次内重复提交仍靠操作 ID 去重。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Hazelcast · 失效持锁者与 fencing 令牌](https://hazelcast.com/blog/long-live-distributed-locks/)
+- 开源实现　[etcd · Mutex.IsOwner 比较创建修订号](https://github.com/etcd-io/etcd/blob/main/client/v3/concurrency/mutex.go)
+- 论文与评测　[Chubby · 粗粒度锁与协调](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/)（摘要）论文介绍分布式协调服务的设计，业务写入端仍需规定过期持有者如何失效。
+- 国内开发实践　[TiDB · 乐观事务冲突与重试](https://docs.pingcap.com/zh/tidb/stable/optimistic-transaction/)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
 
@@ -83,9 +103,14 @@
 
 ### 46 · 能保证同一时刻只有一个 Worker 在构建吗？
 
-租约失效时新旧进程可能短暂重叠。可隔离构建目录并限制只有当前持有者能发布结果，避免把独占提交误当独占计算。
+网络分区或进程暂停时，新旧 Worker 的计算可能重叠。构建放在不同工作目录，产物按尝试编号隔离，发布时原子检查当前代次。若连重复计算都不允许，还需要能停止旧执行环境的外部机制。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Kubernetes · Lease 与选主](https://kubernetes.io/docs/concepts/architecture/leases/)
+- 开源实现　[Kubernetes client-go · 选主实现的保证边界](https://github.com/kubernetes/client-go/blob/master/tools/leaderelection/leaderelection.go)
+- 论文与评测　[Chubby · 粗粒度锁与协调](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/)（摘要）论文介绍分布式协调服务的设计，业务写入端仍需规定过期持有者如何失效。
+- 国内开发实践　[字节 DeerFlow · 批任务依赖及保守恢复策略](https://github.com/bytedance/deer-flow/blob/main/backend/docs/BATCH_CONTINUATION.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
 
@@ -93,9 +118,14 @@
 
 ### 42 · Reconcile 怎么把异常任务恢复到正确状态？
 
-比较持久化的目标状态、已完成步骤和外部实际结果。只补做缺失动作，重复执行协调过程也应得到一致结果。
+先读任务期望状态，再查外部回执和已落库的步骤。比如工单已建但本地缺单号，就补单号而不再次建单。每次只执行可安全重复的修正，用版本条件提交，仍有差异则退避重查。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Kubernetes · 期望状态和控制器循环](https://kubernetes.io/docs/concepts/architecture/controller/)
+- 开源实现　[Kubernetes client-go · workqueue.Get 和 Done](https://github.com/kubernetes/client-go/blob/master/util/workqueue/queue.go)
+- 论文与评测　[MillWheel · 持久状态与容错数据流](https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/)（摘要）研究把计算图、持久状态和记录流结合，具体恢复粒度要看当前运行时。
+- 国内开发实践　[Apache Seata · Saga 状态机、异常与补偿](https://seata.apache.org/zh-cn/docs/user/mode/saga/)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
 
@@ -301,9 +331,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 1 · 风控归因为什么拆成三级 Agent？单层做不到吗？
 
-先解释归因要协调哪些独立证据。只有编排、领域分析和复核各有清晰职责，且对照实验显示收益时才保留三级，否则合并。
+如果三级分别负责定位异常指标、按维度下钻、核对原始证据，每层都有可验收的产物，就值得试。用同一批已知根因的案例和单 Agent 对照，看定位准确率、证据覆盖率、耗时和成本，收益小就合并。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 多智能体研究系统工程复盘](https://www.anthropic.com/engineering/multi-agent-research-system)
+- 开源实现　[LangGraph Supervisor · 子任务调度和输出模式](https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/langgraph_supervisor/supervisor.py)
+- 论文与评测　[Multi-Agent Design · 提示与协作拓扑](https://arxiv.org/html/2502.02533v1)（正文选读）研究同时考察提示与拓扑，比较分工方式时应控制其他配置。
+- 国内开发实践　[字节 Eino ADK · 多智能体与循环示例](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk0_1/)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post)
 
@@ -410,9 +445,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 473 · 人工审批被驳回或超时，任务怎样继续？
 
-将拒绝与超时分别持久化，禁止原动作执行。可以修改方案后重新申请，或结束并保留未完成原因。
+持久化待审批动作、参数摘要、有效期和任务版本。驳回后结束或按反馈调整，超时默认保持未授权。LangGraph 恢复时会从当前节点开头重跑，最好将写操作放到审批通过之后并独立去重。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 中断、节点重入与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- 开源实现　[LangGraph · interrupt 和恢复值](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
 
@@ -449,9 +489,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 21 · 主 Agent 给子 Agent 传上下文，摘要丢字段怎么办？
 
-把任务 ID、约束和必需参数放在有校验的结构化字段里。摘要只传背景，必填项缺失时回读原记录。
+订单号、币种、授权范围这类必填项单独传，摘要只交代背景。子任务启动前校验字段和版本，缺值时按引用回查原记录。测试时把关键字段放到长对话中间，检查交接前后是否一致。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI Agents SDK · 转交与输入过滤](https://openai.github.io/openai-agents-python/handoffs/)
+- 开源实现　[OpenAI Agents SDK · HandoffInputData 和 input_filter](https://github.com/openai/openai-agents-python/blob/main/src/agents/handoffs/__init__.py)
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
+- 国内开发实践　[字节 DeerFlow · 子任务快照、工具限制与历史](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932407145864130560?sourceSSR=post)
 
@@ -508,9 +553,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 72 · 多个 Agent 的上下文和状态该共享还是通过消息传递？
 
-各自保存私有推理所需的任务状态，跨任务只传必要输入与产物。共享事实统一版本管理，避免复制整段会话。
+大文件存一份，消息传地址和版本。跨角色交接只发目标、输入引用和验收条件。共享状态里，证据列表可按来源去重合并，最终决策指定一个写入者，避免两条分支互相覆盖。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 超步、状态与合并规则](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- 开源实现　[LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)
+- 论文与评测　[AutoGen · 基于对话的协作](https://arxiv.org/html/2308.08155v2)（正文选读）智能体之间通过消息和控制逻辑协作，需要规定接收者和终止条件。
+- 国内开发实践　[字节 DeerFlow · 子任务快照、工具限制与历史](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
@@ -518,9 +568,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 71 · 多 Agent 并行时会争哪些资源，如何隔离？
 
-常见竞争包括模型配额、CPU、数据库连接和文件。按任务分配工作区，用并发限制和配额控制共享资源。
+先区分容量争用和写冲突。模型配额按租户限流，连接池给交互请求预留容量，文件按任务分工作区。同一订单的变更按订单号串行化。观察排队时间和限流率再调并发。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)
+- 开源实现　[Kubernetes client-go · workqueue.Get 和 Done](https://github.com/kubernetes/client-go/blob/master/util/workqueue/queue.go)
+- 论文与评测　[Borg · 集群调度与资源利用](https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/)（摘要）研究讨论准入控制和资源调度，智能体服务还需按实际负载设预算。
+- 国内开发实践　[字节 DeerFlow · 子任务快照、工具限制与历史](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
@@ -528,9 +583,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 73 · 多个 Agent 同时修改同一文件，如何避免冲突？
 
-使用独立工作区和同一基线生成变更，再由协调者串行合并。发现版本冲突就重新计算补丁并运行测试。
+每个任务从同一基线创建独立分支和 worktree，分别提交补丁。集成时逐个合并，冲突交给文件负责人。即使文本能自动合并，也要跑联合测试，例如一方改函数签名，另一方新增了旧签名调用。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Git · 多工作树和分支](https://git-scm.com/docs/git-worktree)
+- 开源实现　[Git · add_worktree](https://github.com/git/git/blob/master/builtin/worktree.c)
+- 论文与评测　[SWE-bench · 真实仓库问题解决](https://arxiv.org/html/2310.06770v1)（正文选读）SWE-bench 同时检查缺陷是否修好以及原来通过的测试是否回退。
+- 国内开发实践　[字节 DeerFlow · 主控、子任务、沙箱与记忆](https://github.com/bytedance/deer-flow/blob/main/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
@@ -538,9 +598,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 74 · 子 Agent 挂掉后，怎么让总任务继续？
 
-持久化子任务进度并设置超时。独立分支继续执行，失败分支从安全边界重派，缺少必需产物时暂停依赖步骤。
+调度器保留成功分支的输出，先跑无依赖的任务。挂掉的分支若只做查询就限次重试，若已发起扣款则先核对回执。必要输入缺失时阻塞下游，可选输入缺失时注明覆盖范围再交付。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
+- 开源实现　[LangGraph · PregelLoop 的 pending writes](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/pregel/_loop.py)
+- 论文与评测　[MillWheel · 持久状态与容错数据流](https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/)（摘要）研究把计算图、持久状态和记录流结合，具体恢复粒度要看当前运行时。
+- 国内开发实践　[字节 DeerFlow · 批任务依赖及保守恢复策略](https://github.com/bytedance/deer-flow/blob/main/backend/docs/BATCH_CONTINUATION.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
@@ -548,9 +613,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 474 · 多个 Agent 产出相互冲突的结论，如何仲裁？
 
-对齐任务版本和证据来源，先用确定性检查裁决事实。证据仍冲突就保留分歧并升级处理。
+先把争议拆成可验证的断言。代码结论跑测试，订单状态查权威系统，主观质量按明确评分表盲评并交换展示顺序。证据仍不足时保留分歧，涉及高风险决策就交人工裁定。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- 开源实现　[τ-bench · calculate_reward 核对环境状态](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/base.py)
+- 论文与评测　[MT-Bench · 模型裁判与位置、冗长、自我偏好](https://arxiv.org/html/2306.05685v1)（正文选读）论文实测位置偏好、冗长偏好及自我偏好，建议用人工样本校准。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
 
@@ -681,9 +751,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 436 · 存在依赖且用户会中途改主意，DAG 和状态机各管什么？
 
-DAG 描述依赖和可并行节点，状态机控制暂停、更正、作废与恢复。更正后重算受影响子图。
+DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等待、取消和补偿。用户改目标后生成新版依赖图，标记受影响节点。旧任务的迟到结果只进历史，不能推进新计划。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 超步、状态与合并规则](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- 开源实现　[LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)
+- 论文与评测　[LLMCompiler · 并行函数调用](https://arxiv.org/html/2312.04511v1)（正文选读）LLMCompiler 将有依赖的函数调用组织起来，并行执行可独立完成的步骤。
+- 国内开发实践　[Apache Seata · Saga 状态机、异常与补偿](https://seata.apache.org/zh-cn/docs/user/mode/saga/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
