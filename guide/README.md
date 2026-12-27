@@ -1,26 +1,30 @@
-# Agent 面试题精选
+# Agent Atlas · 国内 Agent 工程师面试题库
 
-定期检索 GitHub、公开面经和技术社区里的 AI Agent 面试题。按考点去重，保留题目出处，每道题下面给一段适合面试口述的 AI 参考回答。
+[在线刷题与自测](https://emberravager.github.io/agent-interview/guide/) · [查看 19 篇面经](sources.md) · [提交题目或纠错](https://github.com/EmberRavager/agent-interview/issues/new)
 
-**第 01 期 · 2026-12-27**　从 3 个公开 GitHub 题库选编 32 题，分为 8 类。题干按考点改写，场景细节有调整。答案由 AI 独立撰写，供复习讨论。
+定期从国内求职社区、技术论坛和 GitHub 寻找公开面经，回到原帖核对问法，按考点合并重复题。每题附一段简短的 AI 参考回答和原帖链接。
 
-[在线搜索与自测](https://emberravager.github.io/agent-interview/guide/) · [全部题目索引](09_interview_roadmap.md) · [选题说明与来源](00_overview.md)
+**第 01 期 · 2026-12-27**　100 道题，10 个专题。选自 18 篇牛客帖子和 1 篇 LINUX DO 分享。公司及面试经历来自发帖者自述，未经企业核实。部分原帖只公开了节选，仅收录可读部分的完整提问。
 
-## 按主题复习
+在线版可按公司或原帖筛选，随机抽取最多 10 题练习。收藏、待复习和已掌握记录仅保存在当前浏览器。
 
-| 分类 | 题号 | 试答一题 |
+## 专题目录
+
+| 专题 | 题号 | 面试问题举例 |
 | --- | --- | --- |
-| [Agent 设计与多智能体](01_agent_foundations.md) | 01–04 | 退款审批流程固定，还需要 Agent 吗？ |
-| [上下文、记忆与 RAG](02_context_engineering.md) | 05–08 | 知识库能搜到意思相近的段落，却找不到具体型号，怎么改？ |
-| [工具调用、MCP 与 Skills](03_tools_protocols.md) | 09–12 | 工具参数完全符合 JSON Schema，为什么还要拦截？ |
-| [任务恢复与并发写入](04_runtime_durable_execution.md) | 13–16 | 用户点了取消，为什么后台还可能继续执行？ |
-| [Coding Agent 与研发实践](05_harness_coding_agents.md) | 17–20 | Coding Agent 改完文件以后，下一轮依据什么行动？ |
-| [权限、审批与数据隔离](06_safety_permission_hitl.md) | 21–24 | 用户批准发邮件后，模型又换了收件人，原批准还有效吗？ |
-| [评测与故障归因](07_observability_evals.md) | 25–28 | 简历写准确率从 70% 升到 90%，面试官会要哪些证据？ |
-| [流式交互、容量与成本](08_production_system_design.md) | 29–32 | 怎样降低 Agent 成本，又能证明效果没变差？ |
+| [Agent 架构与推理](01_architecture.md) | 001–010 | 风控归因为什么拆成三级 Agent？单层做不到吗？ |
+| [RAG 与检索](02_retrieval.md) | 011–020 | 为什么同时保留 BM25 和向量检索？ |
+| [上下文与记忆](03_context.md) | 021–030 | 主 Agent 给子 Agent 传上下文，摘要丢字段怎么办？ |
+| [MCP 与工具调用](04_tools.md) | 031–040 | MCP 旧版 HTTP + SSE 和 Streamable HTTP 有何区别？ |
+| [运行时与故障恢复](05_runtime.md) | 041–050 | 工单创建超时，但外部系统可能已写入，如何恢复？ |
+| [评测与优化](06_evaluation.md) | 051–060 | 如何设计 Agent 的评测集并维护 Golden Set？ |
+| [Harness 与 AI 编程](07_harness.md) | 061–070 | Harness 和 LangChain 的区别是什么？ |
+| [多智能体与安全](08_coordination.md) | 071–080 | 多 Agent 并行时会争哪些资源，如何隔离？ |
+| [业务场景设计](09_scenarios.md) | 081–090 | 用户要周末去南京两天，行程 Agent 如何编排工具？ |
+| [服务与工程实践](10_engineering.md) | 091–100 | SSE 与 WebSocket 有何区别？后者是半双工吗？ |
 
-## 更新计划
+## 收录规则
 
-计划每两周检索一次公开资料。优先收录有具体场景、能区分不同解法的问题。重复考点合并，新追问补入原题，修订时记录日期与出处。各期保留独立版本，方便回看。
+计划每两周检索一次。优先选择能读到问题原文、岗位背景明确的面试分享。题干做缩写与转述，保留影响解法的条件。招聘信息、预测题与无出处练习题不纳入面经。AI 回答仅供复习，欢迎附证据纠错。
 
-欢迎[提交面试题或纠错](https://github.com/EmberRavager/agent-interview/issues/new)。请附岗位、题意、追问或公开链接，隐去个人和公司保密信息。
+如需贡献，请提供公开原帖、岗位和问题位置，避免提交个人隐私或保密信息。网页数据在 [bank.js](bank.js)，更新时请同步专题文档。

@@ -1,0 +1,101 @@
+const $ = id=>document.getElementById(id);
+const {rows,cats,sources}=bank;
+const paths=[
+'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+'M6 3h12v18l-6-4-6 4z',
+'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v6l3 2',
+'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6',
+'M4 9h16v11H4zM12 9V4h3M9 14v1M15 14v1M2 13v3M22 13v3',
+'M4 4c2-1 6-1 8 1 2-2 6-2 8-1v15c-2-1-6-1-8 1-2-2-6-2-8-1zM12 5v15',
+'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+'M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4',
+'M4 4h16v6H4zM4 14h16v6H4zM7 7h2M7 17h2',
+'M4 3v17h17M8 15v-4m5 4V5m5 10V8',
+'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+'M12 2l8 4v6q0 6-8 10-8-4-8-10V6zM9 11l2 2 4-4',
+'M3 7h18v13H3zM8 7V4h8v3M3 12h18M12 11v3',
+'M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
+'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+'M6 9l6 6 6-6','M6 15l6-6 6 6'];
+const icon=n=>'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>';
+$('glass').innerHTML=icon(14);
+const views=['全部题目','我的收藏','待复习','已掌握'],key='atlas:cn:1';
+let data={},view=0,cat=-1,post='',opened=new Set(),filtered=[],queue=[],at=0;
+try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('local').textContent='存储不可用，进度仅本页有效'}}
+const match=(r,v)=>!v||(v===1?data[r.id]?.star:data[r.id]?.state===v);
+const count=v=>rows.filter(r=>match(r,v)).length;
+const company=$('company'),topic=$('topic'),query=$('query');
+company.add(new Option('全部公司',''));
+for(const name of new Set(rows.map(r=>sources[r.s].name)))company.add(new Option(name,name));
+topic.add(new Option('全部专题',-1));
+cats.forEach((c,i)=>topic.add(new Option(c,i)));
+function sidebar(){
+ const total=count(3);
+ $('stats').textContent='已掌握 '+total+' / '+rows.length;
+ $('pct').textContent=total+'%';
+ document.querySelector('.ring').style.setProperty('--pct',total+'%');
+ $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(view===i&&!post&&cat<0&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
+ $('topics').innerHTML=cats.map((s,i)=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(i+4)+s+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('');
+}
+function answer(r){
+ const state=data[r.id]?.state;
+ return '<div class="answer"><b>AI 参考回答</b>'+r.a+'<div class="actions"><a target="_blank" rel="noopener" href="'+sources[r.s].url+'">'+(r.s==='00'?'LINUX DO':'牛客')+' 原帖 ↗</a>'+[2,3].map(n=>'<button data-state="'+n+'" data-id="'+r.id+'" class="'+(state===n?'selected':'')+'">'+(n===2?'待复习':'已掌握')+'</button>').join('')+'</div></div>';
+}
+function render(){
+ const term=query.value.trim().toLowerCase();
+ filtered=rows.filter(r=>match(r,view)&&(!post||post===r.s)&&(cat<0||cat===r.c)&&(!company.value||company.value===sources[r.s].name)&&[r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ sidebar();
+ $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':cat>=0?cats[cat]:views[view])+'<span>'+filtered.length+' 题</span>';
+ $('expand').hidden=!filtered.length;
+ $('expand').textContent=filtered.every(r=>opened.has(r.id))?'收起全部答案':'展开全部答案';
+ $('practice').disabled=!filtered.length;
+ $('practice').textContent=filtered.length?'随机练习 '+Math.min(filtered.length,10)+' 题　→':'暂无可练题目';
+ $('list').innerHTML=filtered.map(r=>{
+  const show=opened.has(r.id),d=data[r.id]||{};
+  return '<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
+ }).join('')||'<div class="empty">这里暂时没有题目。<button data-view="0">返回全部题目</button></div>';
+}
+function page(feed){
+ $('feed').hidden=!feed;
+ $('hero').hidden=$('browse').hidden=feed;
+ $('library').classList.toggle('active',!feed);
+ $('posts').classList.toggle('active',feed);
+}
+function reset(v=0,c=-1,s='',feed=false){
+ view=v;cat=c;post=s;topic.value=cat;company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
+}
+$('links').innerHTML=Object.entries(sources).map(([s,x])=>'<div class="source"><a target="_blank" rel="noopener" href="'+x.url+'"><small>'+(s==='00'?'LINUX DO':'牛客')+' · '+x.name+'</small>'+x.title+' ↗</a><button data-source="'+s+'">'+rows.filter(r=>r.s===s).length+' 题 →</button></div>').join('');
+$('library').onclick=()=>reset();
+$('posts').onclick=()=>reset(0,-1,'',true);
+company.onchange=()=>{post='';render()};
+topic.onchange=()=>{cat=+topic.value;post='';render()};
+query.oninput=render;
+$('expand').onclick=()=>{opened=new Set(filtered.every(r=>opened.has(r.id))?[]:filtered.map(r=>r.id));render()};
+const dialog=document.querySelector('dialog');
+function step(reveal=false){
+ const r=queue[at];
+ $('session').innerHTML='<div class="step"><strong>随机练习 · '+Math.min(at+1,queue.length)+' / '+queue.length+'</strong><button data-close>退出</button></div>'+(r?'<h2>'+r.q+'</h2><p>'+cats[r.c]+' · '+sources[r.s].name+'</p>'+(reveal?answer(r):'<button class="primary" data-reveal>查看参考回答</button>'):'<h2>本轮完成</h2><p>本轮已掌握 '+queue.filter(r=>match(r,3)).length+' 题，其余已加入待复习。</p><button class="primary" data-close>返回题库</button>');
+}
+$('practice').onclick=()=>{
+ queue=filtered.slice();
+ for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+ queue=queue.slice(0,10);at=0;step();dialog.showModal();
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if('view'in d)reset(+d.view);
+ if('cat'in d)reset(0,+d.cat);
+ if(d.source)reset(0,-1,d.source);
+ if(d.open){const n=+d.open;opened.has(n)?opened.delete(n):opened.add(n);render()}
+ if(d.star){const a=data[d.star]??={};a.star=!a.star;save();render()}
+ if(d.state){
+  const a=data[d.id]??={};a.state=!dialog.open&&a.state===+d.state?0:+d.state;save();render();
+  if(dialog.open){at++;step()}
+ }
+ if('close'in d)dialog.close();
+ if('reveal'in d)step(true);
+});
+document.onkeydown=e=>{if(e.key==='/'&&!dialog.open&&e.target!==query){e.preventDefault();page(false);query.focus()}};
+render();
