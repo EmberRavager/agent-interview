@@ -44,9 +44,14 @@
 
 ## 185　MCP 工具的访问权限怎样控制？
 
-**AI 参考回答**　按用户、租户及资源授予最小范围，服务端对每次调用重新鉴权，发现阶段也过滤未授权工具。
+**AI 参考回答**　宿主只向模型暴露当前用户被允许发现的工具，服务端仍须按请求身份、动作和具体资源重新授权。将读取与写入权限分开，敏感操作绑定参数审批，授权变化后刷新可见工具和缓存。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[MCP 2025-11-25 · 授权与安全注意事项](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices)
+- 开源实现　[OpenAI Agents SDK · MCP 工具转换和策略过滤](https://github.com/openai/openai-agents-python/blob/main/src/agents/mcp/util.py)
+- 论文与评测　[MCP 安全风险研究](https://arxiv.org/html/2504.03767v2)（正文选读）研究揭示跨服务工具接入的信任风险，具体授权机制需按部署验证。
+- 国内开发实践　[字节 DeerFlow · MCP 连接、授权与产物引用](https://github.com/bytedance/deer-flow/blob/main/docs/guide/mcp.md)
 
 [九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
 

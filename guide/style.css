@@ -66,3 +66,4 @@ dialog{width:min(560px,94vw);padding:24px;color:inherit;max-height:90dvh;overflo
 .citations a:hover span+span{text-decoration:underline}
 .citations small{display:block;padding:5px 0}
 @media(max-width:680px){.citations a{grid-template-columns:1fr;gap:1px}.research>span{font-size:11px}.meta{flex-wrap:wrap}}
+.finding{border-left:3px solid #bfd3ee;padding:4px 10px;color:#405773;font-size:13px;line-height:1.7}

@@ -10,7 +10,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -23,7 +23,7 @@
 
 - 官方文档与工程博客　[Elastic · RRF 公式与 rank_constant](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[Milvus 工程示例 · 多向量检索与 RRFRanker](https://milvus.io/docs/zh/multi-vector-search.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -36,7 +36,7 @@
 
 - 官方文档与工程博客　[Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - 开源实现　[FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -49,7 +49,7 @@
 
 - 官方文档与工程博客　[Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - 开源实现　[FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -62,7 +62,7 @@
 
 - 官方文档与工程博客　[Milvus · 向量距离和相似度](https://milvus.io/docs/metric.md)
 - 开源实现　[Faiss · 向量范数、内积和距离内核](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Milvus 中文示例 · 归一化与内积](https://milvus.io/docs/zh/metric.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -75,7 +75,7 @@
 
 - 官方文档与工程博客　[Milvus · 向量距离和相似度](https://milvus.io/docs/metric.md)
 - 开源实现　[Faiss · 向量范数、内积和距离内核](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Milvus 中文示例 · 归一化与内积](https://milvus.io/docs/zh/metric.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -88,7 +88,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Milvus 工程实测 · HNSW 召回、延迟与内存](https://milvus.io/zh/blog/choosing-the-right-hnsw-index-in-milvus.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -101,7 +101,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss · 大规模相似搜索](https://arxiv.org/abs/1702.08734)（摘要）
+- 论文与评测　[Faiss · 大规模相似搜索](https://arxiv.org/html/1702.08734v1)（正文选读）论文讨论倒排列表与粗量化，扫描量还受分组是否均衡影响。
 - 国内开发实践　[Milvus IVF_FLAT 实例 · nlist 与 nprobe](https://milvus.io/docs/zh/ivf-flat.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -114,7 +114,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Milvus IVF_FLAT 实例 · nlist 与 nprobe](https://milvus.io/docs/zh/ivf-flat.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -127,7 +127,7 @@
 
 - 官方文档与工程博客　[BGE-M3 · 三种检索表示](https://bge-model.com/bge/bge_m3.html)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -140,7 +140,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Milvus 工程实测 · HNSW 召回、延迟与内存](https://milvus.io/zh/blog/choosing-the-right-hnsw-index-in-milvus.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -153,7 +153,7 @@
 
 - 官方文档与工程博客　[Elastic · match_phrase 与 slop](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase)
 - 开源实现　[Lucene · PhraseQuery 词位置](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/search/PhraseQuery.java)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[Milvus 工程示例 · 全文分析与 BM25](https://milvus.io/docs/zh/full-text-search.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
@@ -166,7 +166,7 @@
 
 - 官方文档与工程博客　[Lucene 9.12 · BM25 的 k1 与 b](https://lucene.apache.org/core/9_12_0/core/org/apache/lucene/search/similarities/BM25Similarity.html)
 - 开源实现　[Lucene · BM25Similarity 的 idf 和长度归一](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/search/similarities/BM25Similarity.java)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[Milvus 工程示例 · 全文分析与 BM25](https://milvus.io/docs/zh/full-text-search.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
@@ -179,7 +179,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LangChain · ParentDocumentRetriever 父子 ID 映射](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/parent_document_retriever.py)
-- 论文与评测　[DPR · 稠密段落召回](https://arxiv.org/abs/2004.04906)（摘要）
+- 论文与评测　[DPR · 稠密段落召回](https://arxiv.org/html/2004.04906v1)（正文选读）论文分别编码问题和段落，通过向量点积衡量相关性。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
@@ -192,7 +192,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（正文选读）
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（摘要）研究说明分布式扇出会放大长尾请求的影响。
 - 国内开发实践　[Milvus 工程示例 · 多向量检索与 RRFRanker](https://milvus.io/docs/zh/multi-vector-search.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
@@ -205,7 +205,7 @@
 
 - 官方文档与工程博客　[Lucene 9.12 · BM25 的 k1 与 b](https://lucene.apache.org/core/9_12_0/core/org/apache/lucene/search/similarities/BM25Similarity.html)
 - 开源实现　[Lucene · BM25Similarity 的 idf 和长度归一](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/search/similarities/BM25Similarity.java)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[Milvus 工程示例 · 全文分析与 BM25](https://milvus.io/docs/zh/full-text-search.md)
 
 [长鑫存储 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/changxin-agent-development-intern-first-round-2927060/)
@@ -218,7 +218,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LlamaIndex · 分数过滤、相邻节点和长上下文排序](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/postprocessor/node.py)
-- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/abs/2401.15884)（摘要）
+- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/html/2401.15884v1)（正文选读）研究先判断检索质量，再按证据是否可靠调整后续处理。
 - 国内开发实践　[Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
@@ -231,7 +231,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
-- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/abs/2401.04398)（摘要）
+- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/html/2401.04398v1)（正文选读）论文将表格操作显式纳入推理过程，没有验证所有业务表格场景。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
@@ -244,7 +244,7 @@
 
 - 官方文档与工程博客　[Elastic · RRF 公式与 rank_constant](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
@@ -257,7 +257,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
@@ -270,7 +270,7 @@
 
 - 官方文档与工程博客　[Elastic · RRF 公式与 rank_constant](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[Milvus 工程示例 · 多向量检索与 RRFRanker](https://milvus.io/docs/zh/multi-vector-search.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
@@ -283,7 +283,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[IRCoT · 交替推理与检索](https://arxiv.org/abs/2212.10509)（摘要）
+- 论文与评测　[IRCoT · 交替推理与检索](https://arxiv.org/html/2212.10509v1)（正文选读）实验交替执行检索与推理，用中间信息影响下一轮检索。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-dev-first-round-2951748/)
@@ -296,7 +296,7 @@
 
 - 官方文档与工程博客　[Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（正文选读）
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（摘要）研究说明分布式扇出会放大长尾请求的影响。
 - 国内开发实践　[Milvus 2.2 历史压测 · 副本、并发与延迟](https://milvus.io/docs/zh/benchmark.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-dev-first-round-2951748/)
@@ -309,7 +309,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)
-- 论文与评测　[DPR · 稠密段落召回](https://arxiv.org/abs/2004.04906)（摘要）
+- 论文与评测　[DPR · 稠密段落召回](https://arxiv.org/html/2004.04906v1)（正文选读）论文分别编码问题和段落，通过向量点积衡量相关性。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-fliggy-ai-rd-2950091/)
@@ -322,7 +322,7 @@
 
 - 官方文档与工程博客　[BGE-M3 · 三种检索表示](https://bge-model.com/bge/bge_m3.html)
 - 开源实现　[LangChain · MultiQueryRetriever 查询并集](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py)
-- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/abs/2402.03216)（摘要）
+- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/html/2402.03216v1)（正文选读）同一模型提供多种表示，比较时应固定语料并单测各路的增量。
 - 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-fliggy-ai-rd-2950091/)
@@ -335,7 +335,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-fliggy-ai-rd-2950091/)
@@ -348,7 +348,7 @@
 
 - 官方文档与工程博客　[Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
 - 开源实现　[WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)
-- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1)（正文选读）实验中，外部材料与模型已有知识冲突时，模型并不总能遵循给定材料。
 - 国内开发实践　[Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)
 
 [蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/)
@@ -361,7 +361,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
-- 论文与评测　[Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/abs/2305.14283)（摘要）
+- 论文与评测　[Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/html/2305.14283v1)（正文选读）研究把改写作为可单独优化的组件，需要结合下游问答验证。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/)
@@ -374,7 +374,7 @@
 
 - 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1)（正文选读）研究使用训练得到的反思标记，普通提示循环不能直接套用其效果。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/)
@@ -387,7 +387,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/abs/2404.16130)（摘要）
+- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/html/2404.16130v1)（正文选读）研究比较了不同层级的社区摘要，主要面向全库归纳问题。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [蔚来 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/nio-ai-platform-rd-2949956/)
@@ -400,7 +400,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexFlat 精确搜索接口](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexFlat.h)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [博世 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/%E5%8D%9A%E4%B8%96-ai-engineer-intern-first-961947793298419712/)
@@ -413,7 +413,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · HNSW 贪心下降与 efSearch](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/HNSW.cpp)
-- 论文与评测　[HNSW · 多层邻近图](https://arxiv.org/abs/1603.09320)（摘要）
+- 论文与评测　[HNSW · 多层邻近图](https://arxiv.org/abs/1603.09320)（摘要）分层邻近图提供搜索思路，具体搜索宽度取决于实现和数据。
 - 国内开发实践　[Milvus 工程实测 · HNSW 召回、延迟与内存](https://milvus.io/zh/blog/choosing-the-right-hnsw-index-in-milvus.md)
 
 [博世 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/%E5%8D%9A%E4%B8%96-ai-engineer-intern-first-961947793298419712/)
@@ -426,7 +426,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · HNSW 贪心下降与 efSearch](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/HNSW.cpp)
-- 论文与评测　[HNSW · 多层邻近图](https://arxiv.org/abs/1603.09320)（摘要）
+- 论文与评测　[HNSW · 多层邻近图](https://arxiv.org/abs/1603.09320)（摘要）分层邻近图提供搜索思路，具体搜索宽度取决于实现和数据。
 - 国内开发实践　[Milvus 工程实测 · HNSW 召回、延迟与内存](https://milvus.io/zh/blog/choosing-the-right-hnsw-index-in-milvus.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-949385383874195456/)
@@ -439,7 +439,7 @@
 
 - 官方文档与工程博客　[BGE-M3 · 三种检索表示](https://bge-model.com/bge/bge_m3.html)
 - 开源实现　[FlagEmbedding · 难负例挖掘脚本](https://github.com/FlagOpen/FlagEmbedding/blob/master/scripts/hn_mine.py)
-- 论文与评测　[ANCE · 近邻难负样本](https://arxiv.org/abs/2007.00808)（摘要）
+- 论文与评测　[ANCE · 近邻难负样本](https://arxiv.org/html/2007.00808v1)（正文选读）ANCE 从近邻索引中挖掘负样本，并排除已知正例。
 - 国内开发实践　[智源 FlagEmbedding · 训练样本与负例挖掘](https://github.com/FlagOpen/FlagEmbedding/blob/master/examples/finetune/embedder/README.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-949385383874195456/)
@@ -452,7 +452,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LlamaIndex · 分数过滤、相邻节点和长上下文排序](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/postprocessor/node.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-agent-application-first-round-948634862812946432/)
@@ -465,7 +465,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · ParentDocumentRetriever 父子 ID 映射](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/parent_document_retriever.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
@@ -478,7 +478,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)
 
 [实在智能 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shizai-agent-first-round-2945407/)
@@ -491,7 +491,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
-- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/abs/2401.04398)（摘要）
+- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/html/2401.04398v1)（正文选读）论文将表格操作显式纳入推理过程，没有验证所有业务表格场景。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [腾讯 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tencent-llm-app-intern-second-956864038468648960/)
@@ -504,7 +504,7 @@
 
 - 官方文档与工程博客　[BGE-M3 · 三种检索表示](https://bge-model.com/bge/bge_m3.html)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/abs/2402.03216)（摘要）
+- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/html/2402.03216v1)（正文选读）同一模型提供多种表示，比较时应固定语料并单测各路的增量。
 - 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
@@ -517,7 +517,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[LlamaIndex · 分数过滤、相邻节点和长上下文排序](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/postprocessor/node.py)
-- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/abs/2401.15884)（摘要）
+- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/html/2401.15884v1)（正文选读）研究先判断检索质量，再按证据是否可靠调整后续处理。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [超聚变 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xfusion-ai-llm-948249299312242688/)
@@ -530,7 +530,7 @@
 
 - 官方文档与工程博客　[Elastic · match_phrase 与 slop](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase)
 - 开源实现　[Lucene · PhraseQuery 词位置](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/search/PhraseQuery.java)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[Milvus 工程示例 · 全文分析与 BM25](https://milvus.io/docs/zh/full-text-search.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-pe-ai-fullstack-first-round-2936121/)
@@ -543,7 +543,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain · MultiQueryRetriever 查询并集](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py)
-- 论文与评测　[IRCoT · 交替推理与检索](https://arxiv.org/abs/2212.10509)（摘要）
+- 论文与评测　[IRCoT · 交替推理与检索](https://arxiv.org/html/2212.10509v1)（正文选读）实验交替执行检索与推理，用中间信息影响下一轮检索。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-agent-first-round-2929899/)
@@ -556,7 +556,7 @@
 
 - 官方文档与工程博客　[Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
 - 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
-- 论文与评测　[Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/abs/2305.14283)（摘要）
+- 论文与评测　[Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/html/2305.14283v1)（正文选读）研究把改写作为可单独优化的组件，需要结合下游问答验证。
 - 国内开发实践　[Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/startup-agent-development-2928246/)
@@ -569,7 +569,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain · MultiQueryRetriever 查询并集](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py)
-- 论文与评测　[Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/abs/2305.14283)（摘要）
+- 论文与评测　[Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/html/2305.14283v1)（正文选读）研究把改写作为可单独优化的组件，需要结合下游问答验证。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)
@@ -582,7 +582,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain · MultiQueryRetriever 查询并集](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-ai-application-developer-first-round-931898194231820288/)
@@ -595,7 +595,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/abs/2404.16130)（摘要）
+- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/html/2404.16130v1)（正文选读）研究比较了不同层级的社区摘要，主要面向全库归纳问题。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-ai-application-developer-first-round-931898194231820288/)
@@ -608,7 +608,7 @@
 
 - 官方文档与工程博客　[Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Milvus 工程实测 · HNSW 召回、延迟与内存](https://milvus.io/zh/blog/choosing-the-right-hnsw-index-in-milvus.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pinduoduo-llm-algorithm-qiuzhao-1-930756208015704064/)

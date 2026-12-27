@@ -108,9 +108,14 @@
 
 ## 276　业务接入 Agent，直接改 API 还是用 MCP 配置？
 
-**AI 参考回答**　高耦合业务逻辑保留在服务内，多客户端通用能力可通过 MCP 暴露。两种入口共用鉴权。
+**AI 参考回答**　单一业务系统可先用轻量适配层把 API 转为模型工具。多个宿主需要共享能力、统一发现或集中维护接口时，再考虑 MCP 服务。无论哪条路径都要在业务端保留身份校验、幂等和调用审计。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[MCP · 宿主、客户端和服务端](https://modelcontextprotocol.io/docs/learn/architecture)
+- 开源实现　[Qwen-Agent · MCPManager 服务连接与工具包装](https://github.com/QwenLM/Qwen-Agent/blob/main/qwen_agent/tools/mcp_manager.py)
+- 论文与评测　[MCPBench · 接口及任务效果评估](https://arxiv.org/html/2504.11094v1)（正文选读）研究对比多个服务的任务表现、时间和消耗，未规定协议兼容策略。
+- 国内开发实践　[Qwen-Agent · 多轮、并行与工具接口](https://github.com/QwenLM/Qwen-Agent/blob/main/README_CN.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-first-round-931526208536182784/)
 

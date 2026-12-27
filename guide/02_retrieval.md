@@ -10,7 +10,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -23,7 +23,7 @@
 
 - 官方文档与工程博客　[LangChain · 递归切分与中文标点](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
 - 开源实现　[LangChain · 按分隔符递归拆分](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/character.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [美团 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938539937836683264?sourceSSR=post)
@@ -36,7 +36,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
@@ -49,7 +49,7 @@
 
 - 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
 - 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
-- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/html/2309.15217v1)（正文选读）评测框架将证据相关性、回答相关性和忠实度分别处理。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
@@ -62,7 +62,7 @@
 
 - 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
-- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1)（正文选读）实验中，外部材料与模型已有知识冲突时，模型并不总能遵循给定材料。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939580601693229056?sourceSSR=post)
@@ -75,7 +75,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939580601693229056?sourceSSR=post)
@@ -88,7 +88,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -101,7 +101,7 @@
 
 - 官方文档与工程博客　[Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（正文选读）
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（摘要）研究说明分布式扇出会放大长尾请求的影响。
 - 国内开发实践　[Milvus 2.2 历史压测 · 副本、并发与延迟](https://milvus.io/docs/zh/benchmark.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -114,7 +114,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangChain · 检索后压缩](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/contextual_compression.py)
-- 论文与评测　[长上下文与 RAG 的成本和质量比较](https://arxiv.org/abs/2407.16833)（摘要）
+- 论文与评测　[长上下文与 RAG 的成本和质量比较](https://arxiv.org/html/2407.16833v1)（正文选读）在论文的模型与数据集上，长上下文有质量优势，检索通常降低输入开销。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -127,7 +127,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -140,7 +140,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -153,7 +153,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -166,7 +166,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -179,7 +179,7 @@
 
 - 官方文档与工程博客　[Elastic · 多动作别名切换](https://www.elastic.co/docs/manage-data/data-store/aliases)
 - 开源实现　[Elasticsearch · applyAliasActions](https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/cluster/metadata/MetadataIndexAliasesService.java)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -192,7 +192,7 @@
 
 - 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
 - 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -205,7 +205,7 @@
 
 - 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
 - 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
-- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/html/2309.15217v1)（正文选读）评测框架将证据相关性、回答相关性和忠实度分别处理。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
@@ -218,7 +218,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[LightRAG · 两级图检索](https://arxiv.org/abs/2410.05779)（摘要）
+- 论文与评测　[LightRAG · 两级图检索](https://arxiv.org/html/2410.05779v1)（正文选读）LightRAG 对具体实体和高层主题采用不同层次的检索。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-agent-dev-first-round-2916102/)
@@ -231,7 +231,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 全局和局部查询](https://microsoft.github.io/graphrag/query/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/abs/2404.16130)（摘要）
+- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/html/2404.16130v1)（正文选读）研究比较了不同层级的社区摘要，主要面向全库归纳问题。
 - 国内开发实践　[Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)
 
 [携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-agent-dev-first-round-2916102/)
@@ -244,7 +244,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · Markdown 标题与段落合并](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/markdown.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
@@ -257,7 +257,7 @@
 
 - 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
 - 开源实现　[PyMuPDF · search_for 和高亮标注](https://github.com/pymupdf/PyMuPDF/blob/main/src/__init__.py)
-- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/abs/2305.14627)（摘要）
+- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/html/2305.14627v1)（正文选读）ALCE 分开评估回答正确性与引用质量，单有链接并不保证内容被支持。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [金蝶 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kingdee-agent-dev-first-round-2914937/)
@@ -270,7 +270,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-development-first-round-2927700/)
@@ -283,7 +283,7 @@
 
 - 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1)（正文选读）研究使用训练得到的反思标记，普通提示循环不能直接套用其效果。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-backend-intern-group-information-system-first-round-00e3488329c041c5a5a357c14ce138b4/)
@@ -296,7 +296,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-backend-intern-group-information-system-first-round-00e3488329c041c5a5a357c14ce138b4/)
@@ -309,7 +309,7 @@
 
 - 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
 - 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
@@ -322,7 +322,7 @@
 
 - 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
-- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1)（正文选读）实验中，外部材料与模型已有知识冲突时，模型并不总能遵循给定材料。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
@@ -335,7 +335,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
@@ -348,7 +348,7 @@
 
 - 官方文档与工程博客　[Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
 - 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
@@ -361,7 +361,7 @@
 
 - 官方文档与工程博客　[Redis · 向量索引、更新与过滤](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/)
 - 开源实现　[Faiss · IndexFlat 精确搜索接口](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexFlat.h)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-round-2929450/)
@@ -374,7 +374,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 全局和局部查询](https://microsoft.github.io/graphrag/query/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/abs/2404.16130)（摘要）
+- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/html/2404.16130v1)（正文选读）研究比较了不同层级的社区摘要，主要面向全库归纳问题。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阳光保险 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/sunshine-insurance-ai-app-first-round-2928627/)
@@ -387,7 +387,7 @@
 
 - 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
-- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/abs/2401.15884)（摘要）
+- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/html/2401.15884v1)（正文选读）研究先判断检索质量，再按证据是否可靠调整后续处理。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/small-company-agent-first-2949406/)
@@ -400,7 +400,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LlamaIndex · 分数过滤、相邻节点和长上下文排序](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/postprocessor/node.py)
-- 论文与评测　[长上下文与 RAG 的成本和质量比较](https://arxiv.org/abs/2407.16833)（摘要）
+- 论文与评测　[长上下文与 RAG 的成本和质量比较](https://arxiv.org/html/2407.16833v1)（正文选读）在论文的模型与数据集上，长上下文有质量优势，检索通常降低输入开销。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-dev-first-round-939625907017224192/)
@@ -413,7 +413,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1)（正文选读）研究使用训练得到的反思标记，普通提示循环不能直接套用其效果。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
@@ -426,7 +426,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[RAG 与无监督微调的知识更新对照](https://arxiv.org/abs/2312.05934)（摘要）
+- 论文与评测　[RAG 与无监督微调的知识更新对照](https://arxiv.org/html/2312.05934v1)（正文选读）研究比较的是无监督微调和 RAG，结论不能直接外推到所有后训练方法。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -439,7 +439,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[Docling · 按预算切表并带回表头](https://github.com/docling-project/docling-core/blob/main/docling_core/transforms/chunker/hybrid_chunker.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -452,7 +452,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[FlagEmbedding · 查询编码和向量归一化](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/inference/embedder/encoder_only/base.py)
-- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/abs/2402.03216)（摘要）
+- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/html/2402.03216v1)（正文选读）同一模型提供多种表示，比较时应固定语料并单测各路的增量。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -465,7 +465,7 @@
 
 - 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
 - 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
-- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/html/2309.15217v1)（正文选读）评测框架将证据相关性、回答相关性和忠实度分别处理。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -478,7 +478,7 @@
 
 - 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
-- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/abs/2305.14627)（摘要）
+- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/html/2305.14627v1)（正文选读）ALCE 分开评估回答正确性与引用质量，单有链接并不保证内容被支持。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -491,7 +491,7 @@
 
 - 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1)（正文选读）研究使用训练得到的反思标记，普通提示循环不能直接套用其效果。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -504,7 +504,7 @@
 
 - 官方文档与工程博客　[Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)
 - 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
-- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（正文选读）
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（摘要）研究说明分布式扇出会放大长尾请求的影响。
 - 国内开发实践　[Milvus 2.2 历史压测 · 副本、并发与延迟](https://milvus.io/docs/zh/benchmark.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
@@ -517,7 +517,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1)（正文选读）研究使用训练得到的反思标记，普通提示循环不能直接套用其效果。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
@@ -530,7 +530,7 @@
 
 - 官方文档与工程博客　[Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - 开源实现　[FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
@@ -543,7 +543,7 @@
 
 - 官方文档与工程博客　[KeyBERT · 关键词候选与嵌入](https://maartengr.github.io/KeyBERT/)
 - 开源实现　[KeyBERT · extract_keywords](https://github.com/MaartenGr/KeyBERT/blob/master/keybert/_model.py)
-- 论文与评测　[EmbedRank · 单文档无监督关键短语抽取](https://arxiv.org/abs/1801.04470)（摘要）
+- 论文与评测　[EmbedRank · 单文档无监督关键短语抽取](https://arxiv.org/html/1801.04470v1)（正文选读）EmbedRank 探索关键短语的语义相关性与候选多样性。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/guangzhou-ai-dev-intern-2947308/)
@@ -556,7 +556,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ecommerce-ai-agent-rag-965561258944503808/)
@@ -569,7 +569,7 @@
 
 - 官方文档与工程博客　[Milvus · 向量距离和相似度](https://milvus.io/docs/metric.md)
 - 开源实现　[FlagEmbedding · 查询编码和向量归一化](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/inference/embedder/encoder_only/base.py)
-- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。
 - 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
@@ -582,7 +582,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
@@ -595,7 +595,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
@@ -608,7 +608,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · ParentDocumentRetriever 父子 ID 映射](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/parent_document_retriever.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
@@ -621,7 +621,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
-- 论文与评测　[RAG 与无监督微调的知识更新对照](https://arxiv.org/abs/2312.05934)（摘要）
+- 论文与评测　[RAG 与无监督微调的知识更新对照](https://arxiv.org/html/2312.05934v1)（正文选读）研究比较的是无监督微调和 RAG，结论不能直接外推到所有后训练方法。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pinduoduo-ai-algorithm-first-round-948587502992977920/)
@@ -634,7 +634,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/abs/2409.13731)（摘要）
+- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/html/2409.13731v1)（正文选读）KAG 维护文本块与知识结构的双向索引，用于回查证据和关系推理。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
@@ -647,7 +647,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/abs/2409.13731)（摘要）
+- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/html/2409.13731v1)（正文选读）KAG 维护文本块与知识结构的双向索引，用于回查证据和关系推理。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
@@ -660,7 +660,7 @@
 
 - 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
 - 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
-- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/abs/2409.13731)（摘要）
+- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/html/2409.13731v1)（正文选读）KAG 维护文本块与知识结构的双向索引，用于回查证据和关系推理。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
@@ -673,7 +673,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [腾讯 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tencent-agent-dev-first-round-946533354818535424/)
@@ -686,7 +686,7 @@
 
 - 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
 - 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
@@ -699,7 +699,7 @@
 
 - 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
 - 开源实现　[PyMuPDF · search_for 和高亮标注](https://github.com/pymupdf/PyMuPDF/blob/main/src/__init__.py)
-- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/abs/2305.14627)（摘要）
+- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/html/2305.14627v1)（正文选读）ALCE 分开评估回答正确性与引用质量，单有链接并不保证内容被支持。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
@@ -712,7 +712,7 @@
 
 - 官方文档与工程博客　[Python · CSV 方言和 DictReader](https://docs.python.org/3/library/csv.html)
 - 开源实现　[CPython · DictReader 多列和缺列处理](https://github.com/python/cpython/blob/main/Lib/csv.py)
-- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/abs/2401.04398)（摘要）
+- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/html/2401.04398v1)（正文选读）论文将表格操作显式纳入推理过程，没有验证所有业务表格场景。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qianwen-ai-app-first-round-942167972557119488/)
@@ -725,7 +725,7 @@
 
 - 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
-- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1)（正文选读）实验中，外部材料与模型已有知识冲突时，模型并不总能遵循给定材料。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
@@ -738,7 +738,7 @@
 
 - 官方文档与工程博客　[Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
 - 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)
 
 [恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
@@ -751,7 +751,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[Docling · 按预算切表并带回表头](https://github.com/docling-project/docling-core/blob/main/docling_core/transforms/chunker/hybrid_chunker.py)
-- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/abs/2401.04398)（摘要）
+- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/html/2401.04398v1)（正文选读）论文将表格操作显式纳入推理过程，没有验证所有业务表格场景。
 - 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/startup-agent-development-2928246/)
@@ -764,7 +764,7 @@
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-agent-backend-third-round-931476137576845312/)
@@ -777,7 +777,7 @@
 
 - 官方文档与工程博客　[LangChain · 递归切分与中文标点](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
 - 开源实现　[LangChain · 按分隔符递归拆分](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/character.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [哔哩哔哩 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bilibili-ai-agent-development-first-round-933730597812334592/)
@@ -790,7 +790,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)
@@ -803,7 +803,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · Markdown 标题与段落合并](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/markdown.py)
-- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1)（正文选读）OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)

@@ -84,9 +84,14 @@
 
 ## 780　Skill、MCP 工具和用户请求如何组装进一次模型调用？
 
-**AI 参考回答**　固定规则放系统指令，按任务加载技能说明，工具定义走 tools 字段，用户输入保留独立角色。
+**AI 参考回答**　系统指令包含固定行为规则，技能先提供目录描述，命中后才读取必要步骤。MCP 客户端拉取授权工具，宿主转换成模型接口的工具定义。用户输入和工具结果分别保留角色，避免把外部内容当成可信指令。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI · 函数调用流程](https://platform.openai.com/docs/guides/function-calling)
+- 开源实现　[OpenAI Agents SDK · MCP 工具转换和策略过滤](https://github.com/openai/openai-agents-python/blob/main/src/agents/mcp/util.py)
+- 论文与评测　[SkillsBench · 配对任务与确定性验证](https://arxiv.org/html/2602.12670v1)（正文选读）SkillsBench 在匹配的任务上比较有无技能的结果，收益随配置而变。
+- 国内开发实践　[字节 DeerFlow · 主控、子任务、沙箱与记忆](https://github.com/bytedance/deer-flow/blob/main/README_zh.md)
 
 [蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ant-group-agent-2934122/)
 

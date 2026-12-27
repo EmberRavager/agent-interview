@@ -10,7 +10,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
@@ -23,7 +23,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [百度 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541608092303360?sourceSSR=post)
@@ -36,7 +36,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [迅雷 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932392798559432704?sourceSSR=post)
@@ -49,7 +49,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/abs/2304.03442)（摘要）
+- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/html/2304.03442v1)（正文选读）论文用相关性、时近性与重要性组织记忆，具体权重需要按任务验证。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [迅雷 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932392798559432704?sourceSSR=post)
@@ -62,7 +62,7 @@
 
 - 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [网易 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938914958287306752?sourceSSR=post)
@@ -75,7 +75,7 @@
 
 - 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
 - 开源实现　[LangGraph · add_messages 按消息 ID 合并](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
@@ -88,7 +88,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · trim_messages](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/messages/utils.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -101,7 +101,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -114,7 +114,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -127,7 +127,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -140,7 +140,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -153,7 +153,7 @@
 
 - 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
@@ -166,7 +166,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -179,7 +179,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · trim_messages](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/messages/utils.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -192,7 +192,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -205,7 +205,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
@@ -218,7 +218,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-round-2929450/)
@@ -231,7 +231,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-round-2929450/)
@@ -244,7 +244,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-agent-first-round-2928075/)
@@ -257,7 +257,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [度小满 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/duxiaoman-backend-first-round-2913246/)
@@ -270,7 +270,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-algorithm-first-second-round-2916318/)
@@ -283,7 +283,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-algorithm-first-second-round-2916318/)
@@ -296,7 +296,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-algorithm-first-second-round-2916318/)
@@ -309,7 +309,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-algorithm-first-second-round-2916318/)
@@ -322,7 +322,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-algorithm-first-second-round-2916318/)
@@ -335,7 +335,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · MilvusDB 适配器和条件检索](https://github.com/mem0ai/mem0/blob/main/mem0/vector_stores/milvus.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-ai-algorithm-first-second-round-2916318/)
@@ -348,7 +348,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · trim_messages](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/messages/utils.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-first-round-931526208536182784/)
@@ -361,7 +361,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-first-round-931526208536182784/)
@@ -374,7 +374,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/agent-project-deepdive-26-2949359/)
@@ -387,7 +387,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [上海某中厂 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/company-agent-development-2939011/)
@@ -400,7 +400,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [上海某中厂 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/company-agent-development-2939011/)
@@ -413,7 +413,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-development-first-round-939623386806751232/)
@@ -426,7 +426,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [华宇信息 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/huayu-agent-second-round-945724923471761408/)
@@ -439,7 +439,7 @@
 
 - 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
 - 开源实现　[LangGraph · add_messages 按消息 ID 合并](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [华宇信息 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/thunisoft-agent-development-second-round-2934596/)
@@ -452,7 +452,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-fullstack-958354620772855808/)
@@ -465,7 +465,7 @@
 
 - 官方文档与工程博客　[PostgreSQL · 并发事务与隔离](https://www.postgresql.org/docs/current/transaction-iso.html)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-dev-first-round-2951748/)
@@ -478,7 +478,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/)
@@ -491,7 +491,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/)
@@ -504,7 +504,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-algorithm-second-962343150108811264/)
@@ -517,7 +517,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
@@ -530,7 +530,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-2945082/)
@@ -543,7 +543,7 @@
 
 - 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [科大讯飞 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/iflytek-agent-development-first-2942408/)
@@ -556,7 +556,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/abs/2402.17753)（摘要）
+- 论文与评测　[LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1)（正文选读）LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/moubandaoti-ai-agent-first-952128712667901952/)
@@ -569,7 +569,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [虾皮 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shopee-ai-application-tech-2941808/)
@@ -582,7 +582,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [虾皮 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shopee-ai-application-tech-2941808/)
@@ -595,7 +595,7 @@
 
 - 官方文档与工程博客　[Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - 开源实现　[LangChain · trim_messages](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/messages/utils.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/unknown-agent-rag-technical-round-2935640/)
@@ -608,7 +608,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/abs/2304.03442)（摘要）
+- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/html/2304.03442v1)（正文选读）论文用相关性、时近性与重要性组织记忆，具体权重需要按任务验证。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-platform-intern-956575951788244992/)
@@ -621,7 +621,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · MilvusDB 适配器和条件检索](https://github.com/mem0ai/mem0/blob/main/mem0/vector_stores/milvus.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-ai-application-dev-intern-first-round-945984162802995200/)
@@ -634,7 +634,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [蚂蚁集团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/antgroup-ai-agent-938917486311825408/)
@@ -647,7 +647,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · MilvusDB 适配器和条件检索](https://github.com/mem0ai/mem0/blob/main/mem0/vector_stores/milvus.py)
-- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）
+- 论文与评测　[Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1)（正文选读）论文讨论从对话抽取事实，再结合已有记录决定如何更新。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-application-intern-942482966234648576/)
@@ -660,7 +660,7 @@
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/abs/2304.03442)（摘要）
+- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/html/2304.03442v1)（正文选读）论文用相关性、时近性与重要性组织记忆，具体权重需要按任务验证。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
@@ -673,7 +673,7 @@
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-938914958287306752/)
@@ -686,7 +686,7 @@
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[RouteLLM · 质量与费用之间的路由选择](https://arxiv.org/abs/2406.18665)（摘要）
+- 论文与评测　[RouteLLM · 质量与费用之间的路由选择](https://arxiv.org/html/2406.18665v1)（正文选读）论文按质量与费用选择强弱模型，业务意图分类仍需自己的标注集。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [阿里云 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/aliyun-ai-agent-algorithm-933731739082510336/)

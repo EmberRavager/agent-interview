@@ -38,9 +38,14 @@
 
 ### 40 · 工具调用三秒还没返回，超时时间怎么定？
 
-结合下游延迟分布、任务剩余预算和用户时限设置超时。超时后先分辨是否已有副作用，再决定查询、降级或重试。
+三秒是否过长取决于总时限和下游分布。先定可接受的误超时率，再参考对应延迟分位并预留网络开销。长任务可返回任务 ID。写入请求超时后先查状态，不能直接认定未执行。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[AWS Builders’ Library · 超时、重试和退避](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+- 开源实现　[OpenAI Agents SDK · 函数工具校验、审批和超时](https://github.com/openai/openai-agents-python/blob/main/src/agents/tool.py)
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（摘要）研究说明分布式扇出会放大长尾请求的影响。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
 
@@ -108,7 +113,7 @@
 
 - 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
 - 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
-- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/html/2309.15217v1)（正文选读）评测框架将证据相关性、回答相关性和忠实度分别处理。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
@@ -123,7 +128,7 @@
 
 - 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
 - 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
-- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
@@ -138,7 +143,7 @@
 
 - 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -153,7 +158,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[Elastic · RRF 公式与 rank_constant](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 - 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
-- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/abs/2210.11934)（摘要）
+- 论文与评测　[混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1)（正文选读）对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。
 - 国内开发实践　[Milvus 工程示例 · 多向量检索与 RRFRanker](https://milvus.io/docs/zh/multi-vector-search.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -168,7 +173,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - 开源实现　[FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -183,7 +188,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
 - 开源实现　[FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)
-- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1)（正文选读）跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。
 - 国内开发实践　[Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
@@ -198,7 +203,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
 - 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
-- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1)（正文选读）实验中，外部材料与模型已有知识冲突时，模型并不总能遵循给定材料。
 - 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939580601693229056?sourceSSR=post)
@@ -213,7 +218,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
 - 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
-- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1)（正文选读）FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。
 - 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939580601693229056?sourceSSR=post)
@@ -242,7 +247,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
 - 开源实现　[Eino · 图的分支和编译](https://github.com/cloudwego/eino/blob/main/compose/graph.go)
-- 论文与评测　[ReAct · 推理与行动交替](https://arxiv.org/abs/2210.03629)（摘要）
+- 论文与评测　[ReAct · 推理与行动交替](https://arxiv.org/html/2210.03629v1)（正文选读）研究交替使用行动和环境观察，论文轨迹格式不等于产品必须保存的日志字段。
 - 国内开发实践　[字节 Eino · 固定流程与动态决策组合](https://www.cloudwego.io/zh/docs/eino/overview/graph_or_agent/)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -257,7 +262,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LangChain · 动态工具选择](https://docs.langchain.com/oss/python/langchain/agents)
 - 开源实现　[LangGraph · ToolNode 校验与错误处理](https://github.com/langchain-ai/langgraph/blob/main/libs/prebuilt/langgraph/prebuilt/tool_node.py)
-- 论文与评测　[ReAct · 推理与行动交替](https://arxiv.org/abs/2210.03629)（摘要）
+- 论文与评测　[ReAct · 推理与行动交替](https://arxiv.org/html/2210.03629v1)（正文选读）研究交替使用行动和环境观察，论文轨迹格式不等于产品必须保存的日志字段。
 - 国内开发实践　[字节 Eino · Excel Agent 工具执行与纠错](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk_excel_agent/)
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
@@ -272,7 +277,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LangGraph · 超步、状态与合并规则](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[Reflexion · 利用反馈改进后续尝试](https://arxiv.org/abs/2303.11366)（摘要）
+- 论文与评测　[Reflexion · 利用反馈改进后续尝试](https://arxiv.org/html/2303.11366v1)（正文选读）研究将失败反馈用于后续尝试，不能保证额外反思总有收益。
 - 国内开发实践　[字节 Eino ADK · 多智能体与循环示例](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk0_1/)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938913714646929408?sourceSSR=post)
@@ -287,7 +292,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
 - 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
-- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
 - 国内开发实践　[字节 Eino ADK · 多智能体与循环示例](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk0_1/)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541475766206464?sourceSSR=post)
@@ -306,9 +311,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 59 · 单 Agent 与多 Agent 怎样做对照评测？
 
-给两套方案同样的任务、工具权限和总预算，重复测量完成率、耗时和成本。单列交接错误和并行带来的收益。
+同一批任务、模型和工具下，一组控制总 token 或费用，另一组比较固定时间内的效果。分别统计完成率、重复工作、协调失败和尾延迟。按任务是否能并行拆解分组，避免只报平均值。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 多智能体研究系统工程复盘](https://www.anthropic.com/engineering/multi-agent-research-system)
+- 开源实现　[τ-bench · 多次试验与 pass^k](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/run.py)
+- 论文与评测　[MAST · 多智能体失败轨迹分类](https://arxiv.org/html/2503.13657v1)（正文选读）MAST 从轨迹归纳失败类型，包括协作偏差、任务规范和验证问题。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
 
@@ -320,9 +330,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 36 · MCP、Function Calling、Skills 有什么区别？
 
-模型用 Function Calling 表达调用意图，应用可通过 MCP 发现和调用外部工具。Skill 封装某类任务的步骤与资源，例如按团队规范审查代码。
+函数调用是模型接口表达工具选择与参数的方式。MCP 约定应用怎样发现和调用外部能力。Skill 保存完成一类任务的方法和配套材料。宿主可以读取技能说明，再把 MCP 工具转换成模型能调用的函数。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[MCP · 宿主、客户端和服务端](https://modelcontextprotocol.io/docs/learn/architecture)
+- 开源实现　[Qwen-Agent · MCPManager 服务连接与工具包装](https://github.com/QwenLM/Qwen-Agent/blob/main/qwen_agent/tools/mcp_manager.py)
+- 论文与评测　[SkillsBench · 配对任务与确定性验证](https://arxiv.org/html/2602.12670v1)（正文选读）SkillsBench 在匹配的任务上比较有无技能的结果，收益随配置而变。
+- 国内开发实践　[字节 DeerFlow · 主控、子任务、沙箱与记忆](https://github.com/bytedance/deer-flow/blob/main/README_zh.md)
 
 [广州多家企业 · LINUX DO · 帖子](https://linux.do/t/topic/2365650)
 
@@ -330,9 +345,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 33 · MCP 客户端和服务端从发现到调用如何交互？
 
-确认服务能力后用 tools/list 获取工具和参数定义。选择工具后校验权限与参数，再通过 tools/call 调用，并分别处理协议错误和工具执行失败。
+先确认版本。2026-07-28 版取消初始化握手，每次请求带版本和客户端能力，可先用 server/discover。授权后分页读取 tools/list，选择并校验参数，再用 tools/call 执行。旧版则先完成 initialize 和初始化通知。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[MCP 2026-07-28 · 握手与请求元数据变更](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+- 开源实现　[MCP Python SDK · discover、initialize 和工具调用](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/client/session.py)
+- 论文与评测　[MCP-Bench · 多工具规划与参数控制](https://arxiv.org/html/2508.20453v1)（正文选读）基准检查任务结果、工具选择和规划等维度，协议行为以版本规范为准。
+- 国内开发实践　[Qwen-Agent · 多轮、并行与工具接口](https://github.com/QwenLM/Qwen-Agent/blob/main/README_CN.md)
 
 [网易 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938914958287306752?sourceSSR=post)
 
@@ -340,9 +360,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 34 · 接入上百个 MCP 工具，如何选择候选？
 
-先按权限和任务筛选少量候选，再加载完整的参数说明。用标注样本检查正确工具是否入选，必要时扩大检索范围。
+先按当前身份和业务域缩小允许工具集合，再按名称、描述和使用场景选少量候选。只加载入选工具的详细参数，保留重新检索入口。分开测正确工具能否进入候选、最终选中率和参数正确率。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 按需发现工具](https://www.anthropic.com/engineering/advanced-tool-use)
+- 开源实现　[OpenAI Agents SDK · MCP 工具转换和策略过滤](https://github.com/openai/openai-agents-python/blob/main/src/agents/mcp/util.py)
+- 论文与评测　[MCP-Bench · 多工具规划与参数控制](https://arxiv.org/html/2508.20453v1)（正文选读）基准检查任务结果、工具选择和规划等维度，协议行为以版本规范为准。
+- 国内开发实践　[字节 DeerFlow · MCP 连接、授权与产物引用](https://github.com/bytedance/deer-flow/blob/main/docs/guide/mcp.md)
 
 [网易 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938914958287306752?sourceSSR=post)
 
@@ -350,9 +375,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 39 · 模型给出的工具调用格式或参数类型不合法，怎么办？
 
-执行前校验名称和输入结构，把具体字段错误返回给模型做有限次修正。仍不合法就停止调用，避免带错参数执行。
+执行前解析结构并按模式检查必填字段、类型和取值。失败时返回字段级错误，让模型有限次数修正。缺少只有用户知道的信息应追问。格式合法后仍需校验业务权限与当前状态。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI · 函数调用流程](https://platform.openai.com/docs/guides/function-calling)
+- 开源实现　[OpenAI Agents SDK · 函数工具校验、审批和超时](https://github.com/openai/openai-agents-python/blob/main/src/agents/tool.py)
+- 论文与评测　[MCP-Bench · 多工具规划与参数控制](https://arxiv.org/html/2508.20453v1)（正文选读）基准检查任务结果、工具选择和规划等维度，协议行为以版本规范为准。
+- 国内开发实践　[Qwen-Agent · 多轮、并行与工具接口](https://github.com/QwenLM/Qwen-Agent/blob/main/README_CN.md)
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
 
@@ -400,7 +430,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
 - 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
-- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/abs/2310.08560)（摘要）
+- 论文与评测　[MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1)（正文选读）MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。
 - 国内开发实践　[Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
@@ -435,7 +465,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
 - 开源实现　[LangGraph · add_messages 按消息 ID 合并](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932315325276618752?sourceSSR=post)
@@ -450,7 +480,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)
 - 开源实现　[Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)
-- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/abs/2304.03442)（摘要）
+- 论文与评测　[Generative Agents · 记忆、反思与规划](https://arxiv.org/html/2304.03442v1)（正文选读）论文用相关性、时近性与重要性组织记忆，具体权重需要按任务验证。
 - 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [迅雷 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932392798559432704?sourceSSR=post)
@@ -465,7 +495,7 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 - 官方文档与工程博客　[LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)
 - 开源实现　[Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)
-- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）
+- 论文与评测　[LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1)（正文选读）基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。
 - 国内开发实践　[字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
@@ -532,9 +562,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 57 · 换了更强的模型，任务完成率反而下降，怎么定位？
 
-固定测试集和工具版本，对同一批失败任务比较新旧轨迹的首次分歧。先看工具选择、参数格式和停止时机，再单独替换可疑配置复测，按场景报告退化。
+固定工具、数据和任务预算，用相同输入回放新旧模型。对齐第一次决策差异，依次检查工具选择、参数格式、上下文截断和停止条件。若模型本身没错，再查适配器与评测器是否兼容。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangSmith · 智能体分步评估](https://docs.langchain.com/langsmith/evaluate-complex-agent)
+- 开源实现　[OpenAI Agents SDK · 工具和模型调用跨度](https://github.com/openai/openai-agents-python/blob/main/src/agents/tracing/span_data.py)
+- 论文与评测　[MAST · 多智能体失败轨迹分类](https://arxiv.org/html/2503.13657v1)（正文选读）MAST 从轨迹归纳失败类型，包括协作偏差、任务规范和验证问题。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
@@ -542,9 +577,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 142 · Agent 任务完成率的分母和分子怎么算？
 
-先定义有效任务集合及成功条件，再按任务 ID 去重。明确超时、取消与人工接管如何计入。
+分母为预先界定的有效任务实例，分子为预算内满足全部必要条件的实例。一次任务内部重试不重复计数。超时与系统异常要按预设规则计入失败或另列，公开排除数量与原因。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- 开源实现　[τ-bench · calculate_reward 核对环境状态](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/base.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[魔搭 EvalScope · 失败样本处理](https://evalscope.readthedocs.io/zh-cn/latest/get_started/basic_usage.html)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
 
@@ -552,9 +592,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 51 · 如何设计 Agent 的评测集并维护 Golden Set？
 
-按任务类型和风险抽样，为每题写验收条件与可接受结果。人工复核并版本化，保留稳定核心集和新增故障集。
+从真实任务按流量、难度和风险分层取样，补齐拒答、改口与工具失败。每例固定环境、预期最终状态和禁止动作。黄金集双人复核、版本化冻结，线上新故障先进入回归集，避免边调参数边改考卷。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- 开源实现　[LangSmith · 运行与聚合评估器](https://github.com/langchain-ai/langsmith-sdk/blob/main/python/langsmith/evaluation/_runner.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
@@ -562,9 +607,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 52 · AI 生成的评测数据如何保证质量和覆盖度？
 
-要求每题关联可核对的原文和验收条件，过滤近重复与歧义题。按场景抽样人工复核，再用真实故障检查覆盖缺口。
+用业务场景和行为类型组成覆盖矩阵，按缺口生成样本。自动去重、校验引用和答案可判定性，再分层人工抽检。保留独立的真实请求集，观察合成集的提升能否迁移到线上问题。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI · 评测集与人工校准](https://platform.openai.com/docs/guides/evaluation-best-practices)
+- 开源实现　[LangSmith · 运行与聚合评估器](https://github.com/langchain-ai/langsmith-sdk/blob/main/python/langsmith/evaluation/_runner.py)
+- 论文与评测　[CheckList · 行为测试矩阵](https://arxiv.org/html/2005.04118v1)（正文选读）CheckList 包含最低功能、不变性和定向变化测试。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
 
@@ -572,9 +622,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 55 · 如何用模型辅助人工评测，关注哪些指标？
 
-用规则检查结构化结果，用评审模型按量表评价开放回答。与人工复核集比较一致率，交换答案顺序测位置偏差，争议样本交回人工。
+用明确量表和正反例让模型预评，输出分项分数与可核查证据。对争议、临界和高风险样本做人工盲审。按类别比较与专家的一致率、漏判和误判，定期复查裁判漂移。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI · 评测集与人工校准](https://platform.openai.com/docs/guides/evaluation-best-practices)
+- 开源实现　[FastChat · 单答评分与成对比较](https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/common.py)
+- 论文与评测　[MT-Bench · 模型裁判与位置、冗长、自我偏好](https://arxiv.org/html/2306.05685v1)（正文选读）论文实测位置偏好、冗长偏好及自我偏好，建议用人工样本校准。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
@@ -582,9 +637,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 58 · 怎样证明提升来自运行时，而非换模型或测试集泄漏？
 
-锁定模型、提示和工具版本，只替换运行时。使用未参与开发的独立样本，排查重复数据，配对重复测试并报告差异。
+锁定模型版本、提示和工具环境，只切换运行时，在未参与调优的任务上重复测试。按来源与时间隔离近重复样本，记录每次调用和预算。若运行时自带提示差异，需单列其贡献或说明无法分开。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- 开源实现　[τ-bench · 多次试验与 pass^k](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/run.py)
+- 论文与评测　[AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1)（正文选读）研究指出只比准确率会遗漏成本、重复尝试与评测配置的影响。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
@@ -592,9 +652,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 144 · 线上 Bad Case 怎样自动发现并反哺迭代？
 
-从异常、用户纠正和低评分采样，按轨迹聚类归因。人工核实后转成可重放的回归用例。
+线上先用超时、重复调用、用户纠正和异常转人工筛候选，保留脱敏轨迹。按首次错误节点聚类，人工确认后转成可复现用例。修复后同时跑目标案例和独立回归集，再观察线上复发率。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangSmith · 离线和在线评测](https://docs.langchain.com/langsmith/evaluation-concepts)
+- 开源实现　[OpenAI Agents SDK · 工具和模型调用跨度](https://github.com/openai/openai-agents-python/blob/main/src/agents/tracing/span_data.py)
+- 论文与评测　[MAST · 多智能体失败轨迹分类](https://arxiv.org/html/2503.13657v1)（正文选读）MAST 从轨迹归纳失败类型，包括协作偏差、任务规范和验证问题。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
 
@@ -646,9 +711,14 @@ DAG 描述依赖和可并行节点，状态机控制暂停、更正、作废与�
 
 ### 438 · 只比对工具序列和只检查最终状态分别会漏掉什么？
 
-序列匹配可能误伤等价解法，也可能忽略写入失败。终态检查可能漏掉途中的越权和重复操作。
+只比调用序列会误杀不同但正确的路径，也可能放过参数错误。只看最终状态可能漏掉中途越权或不必要操作。应检查目标状态、必要先后关系、禁止动作和实际副作用。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- 开源实现　[DeepEval · 工具序列、顺序与参数比对](https://github.com/confident-ai/deepeval/blob/main/deepeval/metrics/tool_correctness/tool_correctness.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -656,9 +726,14 @@ DAG 描述依赖和可并行节点，状态机控制暂停、更正、作废与�
 
 ### 439 · 如何重复测试用户确认后组织者突然改时长的场景？
 
-用可控日历模拟器，在确认后写入前注入版本变化，断言旧写入被拒绝且系统再次请求确认。
+把确认前的日程和资源状态保存为快照，在确认后按固定事件顺序注入时长变更。断言旧确认失效、重新检查冲突并请求确认。每轮重置日程，核查没有重复创建或覆盖更新。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)
+- 开源实现　[τ-bench · calculate_reward 核对环境状态](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/base.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -666,9 +741,14 @@ DAG 描述依赖和可并行节点，状态机控制暂停、更正、作废与�
 
 ### 440 · 任务分组下微平均和宏平均为什么可能改变排名？
 
-微平均按全部样本计成功率，宏平均给每组相同权重。大组改善、小组退化时排序可能相反。
+微平均先汇总所有成功数与样本数，大组影响更大。宏平均先算各组成功率再等权平均。若模型在大组进步、小组退化，两项可能反向变化。发布前应选定主要口径和关键组最低要求。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[scikit-learn · 分类与聚合指标](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- 开源实现　[scikit-learn 1.6 · 混淆矩阵、分类指标及一致性](https://github.com/scikit-learn/scikit-learn/blob/1.6.X/sklearn/metrics/_classification.py)
+- 论文与评测　[AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1)（正文选读）研究指出只比准确率会遗漏成本、重复尝试与评测配置的影响。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -676,9 +756,14 @@ DAG 描述依赖和可并行节点，状态机控制暂停、更正、作废与�
 
 ### 441 · 三组样本量为 80、10、10，成功数从 76、7、6 变成 79、8、3，应该发布吗？
 
-微平均从 89% 升到 90%，宏平均从 75% 降到约 69.6%。冲突恢复从 6/10 跌到 3/10。先暂停全量发布，补测这一高风险组，区分稳定退化和小样本波动。
+总成功率从 89% 升到 90%，三组等权平均却从约 75% 降至 69.6%。第三组从 60% 跌至 30%，每组只有十例的部分波动较大。先核查第三组风险和失败原因并补样，再决定放量。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[scikit-learn · 分类与聚合指标](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- 开源实现　[scikit-learn 1.6 · 混淆矩阵、分类指标及一致性](https://github.com/scikit-learn/scikit-learn/blob/1.6.X/sklearn/metrics/_classification.py)
+- 论文与评测　[AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1)（正文选读）研究指出只比准确率会遗漏成本、重复尝试与评测配置的影响。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -686,9 +771,14 @@ DAG 描述依赖和可并行节点，状态机控制暂停、更正、作废与�
 
 ### 442 · 模型和工具描述一起换了，回归预算有限如何归因？
 
-在高风险样本上交叉测试新旧模型与描述四种组合，定位单因素及交互效应，再按预先设定的门槛放行。
+优先回放新旧版本结果不一致的样本，补测旧模型配新描述、新模型配旧描述，形成四组。分别估计单因素和交互影响，再用随机留出样本确认，避免把差异样本的结论外推到全部流量。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangSmith · 离线和在线评测](https://docs.langchain.com/langsmith/evaluation-concepts)
+- 开源实现　[LangSmith · 运行与聚合评估器](https://github.com/langchain-ai/langsmith-sdk/blob/main/python/langsmith/evaluation/_runner.py)
+- 论文与评测　[AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1)（正文选读）研究指出只比准确率会遗漏成本、重复尝试与评测配置的影响。
+- 国内开发实践　[扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 

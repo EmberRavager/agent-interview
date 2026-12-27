@@ -21,7 +21,7 @@ assert.equal(new Set(refs.map(x=>x.url)).size,refs.length);
 for (const x of refs) {
   assert(x.name && new URL(x.url).protocol==='https:');
   if(x.layer===1)assert(/^[0-9a-f]{40}$/.test(x.blob));
-  if(x.layer===2)assert(x.scope);
+  if(x.layer===2)assert(x.scope && x.finding);
 }
 for(const r of rows){
   assert.equal(Boolean(r.evidence),Boolean(r.reviewed));
@@ -33,7 +33,7 @@ function evidence(r){
  if(!r.evidence)return '\n\n*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*';
  return '\n\n**回答依据 · '+r.reviewed+'**\n\n'+r.evidence.map(k=>{
    const x=references[k];
-   return '- '+layers[x.layer]+'　['+x.name+']('+x.url+')'+(x.scope?'（'+x.scope+'）':'');
+   return '- '+layers[x.layer]+'　['+x.name+']('+x.url+')'+(x.scope?'（'+x.scope+'）'+x.finding:'');
  }).join('\n');
 }
 const topicPath=i=>'guide/'+String(i+1).padStart(2,'0')+'_'+slugs[i]+'.md';

@@ -15,7 +15,7 @@ function citations(r){
  if(!r.evidence)return '<div class="legacy">待复核 · 这条简答尚未完成四层资料对照。</div>';
  return '<details class="citations"><summary>查看四层依据 · '+r.reviewed+'</summary>'+r.evidence.map(k=>{
   const x=references[k];
-  return '<a target="_blank" rel="noopener" href="'+x.url+'"><span>'+layers[x.layer]+'</span><span>'+x.name+(x.scope?'（'+x.scope+'）':'')+' ↗</span></a>';
+  return '<a target="_blank" rel="noopener" href="'+x.url+'"><span>'+layers[x.layer]+'</span><span>'+x.name+(x.scope?'（'+x.scope+'）':'')+' ↗</span></a>'+(x.finding?'<div class="finding">'+x.finding+'</div>':'');
  }).join('')+'<small>资料说明相关机制与案例。工程建议需按场景验证，未独立复现实验。</small></details>';
 }
 const picks=tracks.flatMap(t=>t[2]);
