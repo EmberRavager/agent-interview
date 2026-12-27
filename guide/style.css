@@ -67,3 +67,14 @@ dialog{width:min(560px,94vw);padding:24px;color:inherit;max-height:90dvh;overflo
 .citations small{display:block;padding:5px 0}
 @media(max-width:680px){.citations a{grid-template-columns:1fr;gap:1px}.research>span{font-size:11px}.meta{flex-wrap:wrap}}
 .finding{border-left:3px solid #bfd3ee;padding:4px 10px;color:#405773;font-size:13px;line-height:1.7}
+
+.levels{display:flex;align-items:center;gap:5px;margin:-5px 0 18px}
+.levels button{padding:6px 12px;border-radius:8px;font-size:13px;color:#45546d;font-weight:600}
+.levels button span{font:12px Arial;margin-left:6px;font-variant-numeric:tabular-nums}
+.levels button:hover{background:#eaf0ff}
+.levels button[aria-pressed=true]{background:#e2eaff;color:#204bbe}
+.levels small{margin-left:auto}
+.difficulty{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.difficulty:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+.d1{color:#08745a}.d2{color:#935900}.d3{color:#bb384c}
+@media(max-width:580px){.levels{gap:0;justify-content:space-between;margin:0 0 12px}.levels button{font-size:12px;padding:6px 4px}.levels button span{margin-left:3px;font-size:11px}.levels small{display:none}}

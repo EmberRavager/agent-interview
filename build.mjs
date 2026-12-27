@@ -2,16 +2,20 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
 
-const {rows,cats,sources,groups,references,layers,tracks,quick} = JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
+const {rows,cats,sources,groups,references,layers,tracks,quick,levels} = JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
 const slugs='architecture retrieval context tools runtime evaluation harness coordination scenarios engineering models storage java systems coding projects inference security prompts ranking frameworks multimodal tuning python frontend deployment recommendation'.split(' ');
 const all=Object.entries(sources);
 assert.equal(cats.length,slugs.length);
 assert.deepEqual(groups.flatMap(g=>g[1]).sort((a,b)=>a-b),cats.map((_,i)=>i));
 assert(rows.length>=1000);
+assert.deepEqual(levels,['简单','中等','困难']);
+const levelIds=['easy','medium','hard'];
+const levelCounts=items=>levels.map((_,i)=>items.filter(r=>r.difficulty===i+1).length);
 assert.equal(new Set(rows.map(r=>r.q)).size,rows.length);
 assert.equal(new Set(all.map(([,x])=>x.url)).size,all.length);
 rows.forEach((r,i)=>{
   assert.equal(r.id,i+1);
+  assert([1,2,3].includes(r.difficulty),'题号 '+r.id+' 缺少有效难度');
   assert(r.a && r.q && sources[r.s] && cats[r.c]);
   assert(!/[<>]/.test(r.q+r.a));
 });
@@ -122,20 +126,34 @@ ${summary}
 
 [查看可运行样例](${site}?examples=1) · 在仓库根目录运行 \`python3 check_examples.py\`，按题号检查算法边界和小规模枚举结果。部分样例只核对预期输出，不验证复杂度或生产可靠性。
 
+## 从简单到困难
+
+${levels.map((name,i)=>'['+name+' · '+levelCounts(rows)[i]+' 题]('+site+'?level='+levelIds[i]+')').join(' → ')}
+
+简单题练概念和基本流程，中等题练实现与排查，困难题练多重约束下的取舍和验证。难度按答题所需的推理和工程经验划分，供复习参考。全库和专题默认由易到难，同一档内保留原题号。精选与速刷沿用追问顺序。
+
 ## 按考点复习
 
 点击专题可直接阅读 Markdown 版。最后一列给出一道真实收录的题目。
 `;
 for(const [name,topics] of groups){
-intro+='\n### '+name+' · '+rows.filter(r=>topics.includes(r.c)).length+' 题\n\n| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |\n| --- | ---: | ---: | --- |\n';
+intro+='\n### '+name+' · '+rows.filter(r=>topics.includes(r.c)).length+' 题\n\n| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |\n| --- | ---: | ---: | ---: | ---: | --- |\n';
 topics.forEach(i=>{
   const c=cats[i];
   const group=rows.filter(r=>r.c===i), path=topicPath(i);
-  intro+='| ['+c+']('+path+') | '+group.length+' | '+group.filter(r=>r.evidence).length+' | '+group.at(-1).q+' |\n';
+  const counts=levelCounts(group);
+  const links=counts.map((n,j)=>n?'['+n+']('+path+'#'+levelIds[j]+')':'—');
+  intro+='| ['+c+']('+path+') | '+group.length+' | '+links.join(' | ')+' | '+group.at(-1).q+' |\n';
   let content='# '+c+' · '+group.length+' 题\n\n[专题目录](README.md) · [面经来源](sources.md)\n';
-  for(const r of group){
+  content+='\n'+levels.map((name,j)=>counts[j]?'['+name+' · '+counts[j]+' 题](#'+levelIds[j]+')':'').filter(Boolean).join(' → ')+'\n';
+  let current=0;
+  for(const r of group.sort((a,b)=>a.difficulty-b.difficulty)){
+    if(r.difficulty!==current){
+      current=r.difficulty;
+      content+='\n<a name="'+levelIds[current-1]+'"></a>\n\n## '+levels[current-1]+' · '+counts[current-1]+' 题\n';
+    }
     const x=sources[r.s];
-    content+='\n## '+String(r.id).padStart(3,'0')+'　'+r.q+'\n\n**AI 参考回答**　'+r.a+evidence(r)+'\n\n['+x.name+' · '+label(x)+']('+x.url+')\n';
+    content+='\n### '+String(r.id).padStart(3,'0')+'　'+r.q+'\n\n**'+levels[r.difficulty-1]+' · AI 参考回答**　'+r.a+evidence(r)+'\n\n['+x.name+' · '+label(x)+']('+x.url+')\n';
   }
   writeFileSync(path,content);
 });
@@ -148,7 +166,7 @@ intro += `
 <details>
 <summary>维护题库和重新生成文档</summary>
 
-1. 在 [bank.js](guide/bank.js) 的题目数组末尾追加条目，保留历史 ID，以免读者的收藏失效。
+1. 在 [bank.js](guide/bank.js) 的题目数组末尾追加条目，用 difficulty 字段标注难度（1 简单、2 中等、3 困难）。保留历史 ID，以免读者的收藏失效。
 2. 新增或修改答案时，分别核对四层资料。在 \`references\` 记录名称、网址与层级，源码补充 Git blob，研究补充阅读范围和发现。按顺序填写四个 \`evidence\` 引用及 \`reviewed\` 日期。
 3. 在仓库根目录运行 \`node build.mjs\`。检查生成的主页、专题、精选和资料索引，并核对在线版的期次与统计。主页由脚本生成，调整结构请修改 \`build.mjs\`。
 4. 构建会检查每题的四层引用和日期。复核资料是否切题时，请区分直接依据与相关案例。
@@ -189,7 +207,7 @@ for(const [name,focus,ids] of tracks){
  for(const id of ids){
   const r=rows[id-1],s=sources[r.s];
   assert.equal(s.kind,'社区帖子');
-  guide+='\n<a name="pick'+id+'"></a>\n\n### '+id+' · '+r.q+'\n\n'+r.a+evidence(r)+'\n\n['+s.name+' · '+label(s)+']('+s.url+')\n';
+  guide+='\n<a name="pick'+id+'"></a>\n\n### '+id+' · '+r.q+'\n\n**'+levels[r.difficulty-1]+'**　'+r.a+evidence(r)+'\n\n['+s.name+' · '+label(s)+']('+s.url+')\n';
  }
 }
 writeFileSync('guide/selected.md',guide);

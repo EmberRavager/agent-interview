@@ -62,66 +62,72 @@ Agent Atlas 把国内公开面经里的问题按场景串起来。每一组都�
 
 [查看可运行样例](https://emberravager.github.io/agent-interview/guide/?examples=1) · 在仓库根目录运行 `python3 check_examples.py`，按题号检查算法边界和小规模枚举结果。部分样例只核对预期输出，不验证复杂度或生产可靠性。
 
+## 从简单到困难
+
+[简单 · 327 题](https://emberravager.github.io/agent-interview/guide/?level=easy) → [中等 · 402 题](https://emberravager.github.io/agent-interview/guide/?level=medium) → [困难 · 271 题](https://emberravager.github.io/agent-interview/guide/?level=hard)
+
+简单题练概念和基本流程，中等题练实现与排查，困难题练多重约束下的取舍和验证。难度按答题所需的推理和工程经验划分，供复习参考。全库和专题默认由易到难，同一档内保留原题号。精选与速刷沿用追问顺序。
+
 ## 按考点复习
 
 点击专题可直接阅读 Markdown 版。最后一列给出一道真实收录的题目。
 
 ### Agent 原理与开发 · 228 题
 
-| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |
-| --- | ---: | ---: | --- |
-| [Agent 架构与推理](01_architecture.md) | 38 | 38 | 最大重规划次数如何设定？ |
-| [Agent 编排与框架](21_frameworks.md) | 31 | 31 | Deep Agents 为什么要把模型适配与执行框架解耦？ |
-| [MCP 与工具调用](04_tools.md) | 52 | 52 | 工具结果为什么要单独使用 Tool Message？ |
-| [多智能体协作](08_coordination.md) | 32 | 32 | 怎样让子 Agent 在执行中使用主 Agent 的部分上下文？ |
-| [提示词工程](19_prompts.md) | 16 | 16 | 提示词已要求只输出 JSON，仍混入解释文本怎么办？ |
-| [Harness 与 AI 编程](07_harness.md) | 59 | 59 | 多文件补丁如何避免只改成功一半？ |
+| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Agent 架构与推理](01_architecture.md) | 38 | [19](01_architecture.md#easy) | [12](01_architecture.md#medium) | [7](01_architecture.md#hard) | 最大重规划次数如何设定？ |
+| [Agent 编排与框架](21_frameworks.md) | 31 | [11](21_frameworks.md#easy) | [12](21_frameworks.md#medium) | [8](21_frameworks.md#hard) | Deep Agents 为什么要把模型适配与执行框架解耦？ |
+| [MCP 与工具调用](04_tools.md) | 52 | [26](04_tools.md#easy) | [18](04_tools.md#medium) | [8](04_tools.md#hard) | 工具结果为什么要单独使用 Tool Message？ |
+| [多智能体协作](08_coordination.md) | 32 | [5](08_coordination.md#easy) | [15](08_coordination.md#medium) | [12](08_coordination.md#hard) | 怎样让子 Agent 在执行中使用主 Agent 的部分上下文？ |
+| [提示词工程](19_prompts.md) | 16 | [11](19_prompts.md#easy) | [3](19_prompts.md#medium) | [2](19_prompts.md#hard) | 提示词已要求只输出 JSON，仍混入解释文本怎么办？ |
+| [Harness 与 AI 编程](07_harness.md) | 59 | [14](07_harness.md#easy) | [31](07_harness.md#medium) | [14](07_harness.md#hard) | 多文件补丁如何避免只改成功一半？ |
 
 ### 知识与记忆 · 162 题
 
-| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |
-| --- | ---: | ---: | --- |
-| [RAG 与知识库](02_retrieval.md) | 62 | 62 | Markdown 中的图片和无序列表怎样入库才不拖慢保存？ |
-| [召回与重排](20_ranking.md) | 47 | 47 | 千万级文档检索只调向量库参数为何可能无效？ |
-| [上下文与记忆](03_context.md) | 53 | 53 | 摘要压缩任务交给小模型还是大模型？ |
+| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [RAG 与知识库](02_retrieval.md) | 62 | [18](02_retrieval.md#easy) | [33](02_retrieval.md#medium) | [11](02_retrieval.md#hard) | Markdown 中的图片和无序列表怎样入库才不拖慢保存？ |
+| [召回与重排](20_ranking.md) | 47 | [14](20_ranking.md#easy) | [22](20_ranking.md#medium) | [11](20_ranking.md#hard) | 千万级文档检索只调向量库参数为何可能无效？ |
+| [上下文与记忆](03_context.md) | 53 | [23](03_context.md#easy) | [23](03_context.md#medium) | [7](03_context.md#hard) | 摘要压缩任务交给小模型还是大模型？ |
 
 ### 可靠性与上线 · 162 题
 
-| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |
-| --- | ---: | ---: | --- |
-| [运行时与故障恢复](05_runtime.md) | 39 | 39 | 长任务运行中用户又发来新问题，系统怎么处理？ |
-| [安全权限与隔离](18_security.md) | 30 | 30 | 内容安全评测集怎样避免只测到明显违规文本？ |
-| [评测与优化](06_evaluation.md) | 78 | 78 | 怎样把人工失败归因逐步自动化？ |
-| [部署与可观测性](26_deployment.md) | 15 | 15 | 调用大模型 API 失败，从哪些层面定位？ |
+| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [运行时与故障恢复](05_runtime.md) | 39 | [7](05_runtime.md#easy) | [16](05_runtime.md#medium) | [16](05_runtime.md#hard) | 长任务运行中用户又发来新问题，系统怎么处理？ |
+| [安全权限与隔离](18_security.md) | 30 | [9](18_security.md#easy) | [11](18_security.md#medium) | [10](18_security.md#hard) | 内容安全评测集怎样避免只测到明显违规文本？ |
+| [评测与优化](06_evaluation.md) | 78 | [20](06_evaluation.md#easy) | [36](06_evaluation.md#medium) | [22](06_evaluation.md#hard) | 怎样把人工失败归因逐步自动化？ |
+| [部署与可观测性](26_deployment.md) | 15 | [7](26_deployment.md#easy) | [2](26_deployment.md#medium) | [6](26_deployment.md#hard) | 调用大模型 API 失败，从哪些层面定位？ |
 
 ### 模型与算法 · 119 题
 
-| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |
-| --- | ---: | ---: | --- |
-| [模型与训练](11_models.md) | 22 | 22 | AdamW 为什么把权重衰减从梯度更新中分离？ |
-| [推理与性能优化](17_inference.md) | 15 | 15 | Rollout 使用 GPU 生成，为何利用率仍可能很低？ |
-| [微调与强化学习](23_tuning.md) | 38 | 38 | 为什么 DPO 训练时偏好与非偏好答案的概率可能同时降低？ |
-| [多模态应用](22_multimodal.md) | 44 | 44 | 视觉智能客服从接收图片到给出建议怎样设计？ |
+| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [模型与训练](11_models.md) | 22 | [11](11_models.md#easy) | [5](11_models.md#medium) | [6](11_models.md#hard) | AdamW 为什么把权重衰减从梯度更新中分离？ |
+| [推理与性能优化](17_inference.md) | 15 | [5](17_inference.md#easy) | [4](17_inference.md#medium) | [6](17_inference.md#hard) | Rollout 使用 GPU 生成，为何利用率仍可能很低？ |
+| [微调与强化学习](23_tuning.md) | 38 | [8](23_tuning.md#easy) | [10](23_tuning.md#medium) | [20](23_tuning.md#hard) | 为什么 DPO 训练时偏好与非偏好答案的概率可能同时降低？ |
+| [多模态应用](22_multimodal.md) | 44 | [14](22_multimodal.md#easy) | [17](22_multimodal.md#medium) | [13](22_multimodal.md#hard) | 视觉智能客服从接收图片到给出建议怎样设计？ |
 
 ### 产品与项目 · 107 题
 
-| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |
-| --- | ---: | ---: | --- |
-| [业务场景设计](09_scenarios.md) | 57 | 57 | 商品审核什么时候需要 Agent 而非一次多模态分类？ |
-| [搜索与推荐系统](27_recommendation.md) | 17 | 17 | PyTorch 中怎样实现双塔的批内匹配前向计算？ |
-| [前端与流式交互](25_frontend.md) | 18 | 18 | 检索前要先跑模型改写，用户一直等不到首字怎么办？ |
-| [项目复盘](16_projects.md) | 15 | 15 | 简历写企业级 RAG，需要展示哪些可核实差异？ |
+| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [业务场景设计](09_scenarios.md) | 57 | [10](09_scenarios.md#easy) | [29](09_scenarios.md#medium) | [18](09_scenarios.md#hard) | 商品审核什么时候需要 Agent 而非一次多模态分类？ |
+| [搜索与推荐系统](27_recommendation.md) | 17 | [5](27_recommendation.md#easy) | [3](27_recommendation.md#medium) | [9](27_recommendation.md#hard) | PyTorch 中怎样实现双塔的批内匹配前向计算？ |
+| [前端与流式交互](25_frontend.md) | 18 | [7](25_frontend.md#easy) | [7](25_frontend.md#medium) | [4](25_frontend.md#hard) | 检索前要先跑模型改写，用户一直等不到首字怎么办？ |
+| [项目复盘](16_projects.md) | 15 | [8](16_projects.md#easy) | [4](16_projects.md#medium) | [3](16_projects.md#hard) | 简历写企业级 RAG，需要展示哪些可核实差异？ |
 
 ### 工程基础与手写 · 222 题
 
-| 专题 | 题数 | 已对照四层资料 | 面试问题举例 |
-| --- | ---: | ---: | --- |
-| [服务与工程实践](10_engineering.md) | 34 | 34 | 模型 RPC 耗时长，怎样划分同步和异步调用？ |
-| [数据库与中间件](12_storage.md) | 71 | 71 | 百亿级商品的增删改查如何设计表与索引？ |
-| [Java 与并发](13_java.md) | 31 | 31 | BeanFactory 和 ApplicationContext 的职责有何区别？ |
-| [Python 与异步](24_python.md) | 12 | 12 | Python 与 Java 多线程执行计算任务有何差异？ |
-| [网络与操作系统](14_systems.md) | 23 | 23 | WebRTC 前向纠错挤占带宽时怎样优化？ |
-| [算法与手写题](15_coding.md) | 51 | 51 | 100 元分给 10 人且每人不超过 90 元，如何随机分配？ |
+| 专题 | 题数 | 简单 | 中等 | 困难 | 面试问题举例 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [服务与工程实践](10_engineering.md) | 34 | [11](10_engineering.md#easy) | [15](10_engineering.md#medium) | [8](10_engineering.md#hard) | 模型 RPC 耗时长，怎样划分同步和异步调用？ |
+| [数据库与中间件](12_storage.md) | 71 | [21](12_storage.md#easy) | [25](12_storage.md#medium) | [25](12_storage.md#hard) | 百亿级商品的增删改查如何设计表与索引？ |
+| [Java 与并发](13_java.md) | 31 | [11](13_java.md#easy) | [11](13_java.md#medium) | [9](13_java.md#hard) | BeanFactory 和 ApplicationContext 的职责有何区别？ |
+| [Python 与异步](24_python.md) | 12 | [7](24_python.md#easy) | [5](24_python.md#medium) | — | Python 与 Java 多线程执行计算任务有何差异？ |
+| [网络与操作系统](14_systems.md) | 23 | [15](14_systems.md#easy) | [3](14_systems.md#medium) | [5](14_systems.md#hard) | WebRTC 前向纠错挤占带宽时怎样优化？ |
+| [算法与手写题](15_coding.md) | 51 | [10](15_coding.md#easy) | [30](15_coding.md#medium) | [11](15_coding.md#hard) | 100 元分给 10 人且每人不超过 90 元，如何随机分配？ |
 
 ## 纠错与贡献
 
@@ -130,7 +136,7 @@ Agent Atlas 把国内公开面经里的问题按场景串起来。每一组都�
 <details>
 <summary>维护题库和重新生成文档</summary>
 
-1. 在 [bank.js](bank.js) 的题目数组末尾追加条目，保留历史 ID，以免读者的收藏失效。
+1. 在 [bank.js](bank.js) 的题目数组末尾追加条目，用 difficulty 字段标注难度（1 简单、2 中等、3 困难）。保留历史 ID，以免读者的收藏失效。
 2. 新增或修改答案时，分别核对四层资料。在 `references` 记录名称、网址与层级，源码补充 Git blob，研究补充阅读范围和发现。按顺序填写四个 `evidence` 引用及 `reviewed` 日期。
 3. 在仓库根目录运行 `node build.mjs`。检查生成的主页、专题、精选和资料索引，并核对在线版的期次与统计。主页由脚本生成，调整结构请修改 `build.mjs`。
 4. 构建会检查每题的四层引用和日期。复核资料是否切题时，请区分直接依据与相关案例。

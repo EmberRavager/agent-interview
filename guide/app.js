@@ -1,6 +1,26 @@
 const $ = id=>document.getElementById(id);
 const {rows,cats,sources,tracks,quick}=bank;
-const {references,layers}=bank;
+const {references,layers,levels}=bank;
+const difficultyNames=['全部难度',...levels];
+const levelIds=['','easy','medium','hard'];
+let difficulty=Math.max(0,levelIds.indexOf(new URLSearchParams(location.search).get('level')));
+const levelButtons=difficultyNames.map((name,i)=>{
+ const btn=document.createElement('button');
+ btn.dataset.level=i;
+ btn.append(name,document.createElement('span'));
+ $('levels').append(btn);
+ return btn;
+});
+const orderHint=document.createElement('small');
+$('levels').append(orderHint);
+function setDifficulty(i){
+ difficulty=i;
+ const url=new URL(location.href);
+ if(i)url.searchParams.set('level',levelIds[i]);else url.searchParams.delete('level');
+ try{history.replaceState(null,'',url)}catch{}
+}
+const badge=r=>'<span class="difficulty d'+r.difficulty+'">'+levels[r.difficulty-1]+'</span>';
+
 const review=$('review');
 let examplesOnly=new URLSearchParams(location.search).get('examples')==='1';
 const hasExample=r=>r.evidence.some(k=>references[k].scope==='本地运行');
@@ -24,7 +44,7 @@ const track=$('track');
 tracks.forEach(([name],i)=>track.add(new Option((i+1)+' · '+name,i)));
 const {groups}=bank;
 const newest=rows.filter(r=>r.id>500);
-const full=[...newest,...rows.filter(r=>r.id<=500)];
+const full=rows;
 let route='',limit=50,previous='';
 const chosen=()=>cat<=-2?groups[-2-cat]:null;
 const fits=r=>chosen()?chosen()[1].includes(r.c):cat===-1||cat===r.c;
@@ -108,9 +128,19 @@ function render(){
  const term=query.value.trim().toLowerCase();
  review.setAttribute('aria-pressed',String(examplesOnly));
  review.textContent=(examplesOnly?'✓ 已筛选 · 可运行样例':'只看可运行样例')+' '+examples.length+' 题';
- const available=routeRows().filter(r=>(!examplesOnly||hasExample(r))&&match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ const pool=routeRows().filter(r=>(!examplesOnly||hasExample(r))&&match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ const counts=[0,0,0,0];
+ for(const r of pool)if(fits(r)){counts[0]++;counts[r.difficulty]++}
+ levelButtons.forEach((b,i)=>{
+  b.lastChild.textContent=counts[i];
+  b.setAttribute('aria-pressed',String(difficulty===i));
+ });
+ const curated=route==='pick'||route==='quick';
+ orderHint.textContent=curated?'按追问顺序':'由易到难';
+ const available=difficulty?pool.filter(r=>r.difficulty===difficulty):pool;
  filtered=available.filter(fits);
- const signature=JSON.stringify([examplesOnly,route,track.value,view,cat,post,term,scope.value,company.value]);
+ if(!curated)filtered.sort((a,b)=>a.difficulty-b.difficulty||a.c-b.c||a.id-b.id);
+ const signature=JSON.stringify([difficulty,examplesOnly,route,track.value,view,cat,post,term,scope.value,company.value]);
  if(previous!==signature){limit=route==='pick'?65:50;previous=signature}
  $('more').hidden=filtered.length<=limit;
  $('more').textContent='再看 '+Math.min(50,filtered.length-limit)+' 题 · 余 '+(filtered.length-limit)+' 题';
@@ -124,7 +154,7 @@ function render(){
   const show=opened.has(r.id),d=data[r.id]||{};
   const group=route==='pick'&&tracks.find(t=>t[2].includes(r.id));
   const banner=group&&(!i||!group[2].includes(filtered[i-1].id))?'<div class="group"><strong>'+String(tracks.indexOf(group)+1).padStart(2,'0')+'　'+group[0]+'</strong><div>'+group[1]+'</div></div>':'';
-  return banner+'<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(hasExample(r)?'<span class="research-tag">可运行样例</span>':'')+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
+  return banner+'<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta">'+badge(r)+'<span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(hasExample(r)?'<span class="research-tag">可运行样例</span>':'')+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
  }).join('')||'<div class="empty">这里暂时没有题目。<button data-view="0">返回全部题目</button></div>';
 }
 function page(feed){
@@ -134,7 +164,7 @@ function page(feed){
  $('posts').classList.toggle('active',feed);
 }
 function reset(v=0,c=-1,s='',feed=false){
- reviewMode(false);route='';track.value='';view=v;cat=c;post=s;topic.value=cat;scope.value=company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
+ setDifficulty(0);reviewMode(false);route='';track.value='';view=v;cat=c;post=s;topic.value=cat;scope.value=company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
 }
 $('links').innerHTML=Object.entries(sources).sort((a,b)=>Number(a[1].kind==='面经整理')-Number(b[1].kind==='面经整理')).map(([s,x])=>'<div class="source"><a target="_blank" rel="noopener" href="'+x.url+'"><small>'+label(s)+' · '+x.name+'</small>'+x.title+' ↗</a><button data-source="'+s+'">'+rows.filter(r=>r.s===s).length+' 题 →</button></div>').join('');
 $('library').onclick=()=>reset();
@@ -148,16 +178,17 @@ $('expand').onclick=()=>{limit=Math.max(limit,filtered.length);opened=new Set(fi
 const dialog=document.querySelector('dialog');
 function step(reveal=false){
  const r=queue[at];
- $('session').innerHTML='<div class="step"><strong>随机练习 · '+Math.min(at+1,queue.length)+' / '+queue.length+'</strong><button data-close>退出</button></div>'+(r?'<h2>'+r.q+'</h2><p>'+cats[r.c]+' · '+sources[r.s].name+'</p>'+(reveal?answer(r):'<button class="primary" data-reveal>查看参考回答</button>'):'<h2>本轮完成</h2><p>本轮已掌握 '+queue.filter(r=>match(r,3)).length+' 题，其余已加入待复习。</p><button class="primary" data-close>返回题库</button>');
+ $('session').innerHTML='<div class="step"><strong>随机练习 · '+Math.min(at+1,queue.length)+' / '+queue.length+'</strong><button data-close>退出</button></div>'+(r?'<h2>'+r.q+'</h2><p>'+badge(r)+' · '+cats[r.c]+' · '+sources[r.s].name+'</p>'+(reveal?answer(r):'<button class="primary" data-reveal>查看参考回答</button>'):'<h2>本轮完成</h2><p>本轮已掌握 '+queue.filter(r=>match(r,3)).length+' 题，其余已加入待复习。</p><button class="primary" data-close>返回题库</button>');
 }
 $('practice').onclick=()=>{
  queue=filtered.slice();
  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
- queue=queue.slice(0,10);at=0;step();dialog.showModal();
+ queue=queue.slice(0,10).sort((a,b)=>a.difficulty-b.difficulty);at=0;step();dialog.showModal();
 };
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if('level'in d){setDifficulty(+d.level);render()}
  if('route'in d)setRoute(d.route);
  if('view'in d)reset(+d.view);
  if('cat'in d){

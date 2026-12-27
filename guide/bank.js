@@ -41,7 +41,8 @@ const bank = {
         "bench",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "50",
@@ -55,7 +56,8 @@ const bank = {
         "re",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "59",
@@ -69,7 +71,8 @@ const bank = {
         "re",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "27",
@@ -83,7 +86,8 @@ const bank = {
         "pla",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "27",
@@ -97,7 +101,8 @@ const bank = {
         "ref",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "50",
@@ -111,7 +116,8 @@ const bank = {
         "re",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "50",
@@ -125,7 +131,8 @@ const bank = {
         "tb",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "27",
@@ -139,7 +146,8 @@ const bank = {
         "ref",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "06",
@@ -153,7 +161,8 @@ const bank = {
         "mill",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "58",
@@ -167,7 +176,8 @@ const bank = {
         "re",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "06",
@@ -181,7 +191,8 @@ const bank = {
         "mix",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "06",
@@ -195,7 +206,8 @@ const bank = {
         "mix",
         "mhy"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "06",
@@ -209,7 +221,8 @@ const bank = {
         "beir",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "06",
@@ -223,7 +236,8 @@ const bank = {
         "beir",
         "bmj"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "06",
@@ -237,7 +251,8 @@ const bank = {
         "op",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "55",
@@ -251,7 +266,8 @@ const bank = {
         "rsp",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "63",
@@ -265,7 +281,8 @@ const bank = {
         "rsp",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "63",
@@ -279,7 +296,8 @@ const bank = {
         "ra",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "04",
@@ -293,7 +311,8 @@ const bank = {
         "conf",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "04",
@@ -307,7 +326,8 @@ const bank = {
         "sg",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "07",
@@ -321,7 +341,8 @@ const bank = {
         "lost",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "59",
@@ -335,7 +356,8 @@ const bank = {
         "mg",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "59",
@@ -349,7 +371,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "58",
@@ -363,7 +386,8 @@ const bank = {
         "mg",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "21",
@@ -377,7 +401,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "21",
@@ -391,7 +416,8 @@ const bank = {
         "ga",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "48",
@@ -405,7 +431,8 @@ const bank = {
         "lco",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "15",
@@ -419,7 +446,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "05",
@@ -433,7 +461,8 @@ const bank = {
         "pinstp",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "05",
@@ -447,7 +476,8 @@ const bank = {
         "pinstp",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "48",
@@ -461,7 +491,8 @@ const bank = {
         "mb",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "48",
@@ -475,7 +506,8 @@ const bank = {
         "mb",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "48",
@@ -489,7 +521,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "48",
@@ -503,7 +536,8 @@ const bank = {
         "mch",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "21",
@@ -517,7 +551,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "00",
@@ -531,7 +566,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "50",
@@ -545,7 +581,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "15",
@@ -559,7 +596,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "59",
@@ -573,7 +611,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "59",
@@ -587,7 +626,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "19",
@@ -601,7 +641,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "15",
@@ -615,7 +656,8 @@ const bank = {
         "mill",
         "seata"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "15",
@@ -629,7 +671,8 @@ const bank = {
         "chub",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "15",
@@ -643,7 +686,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "15",
@@ -657,7 +701,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "15",
@@ -671,7 +716,8 @@ const bank = {
         "chub",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "19",
@@ -685,7 +731,8 @@ const bank = {
         "mill",
         "seata"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "59",
@@ -699,7 +746,8 @@ const bank = {
         "ref",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "61",
@@ -713,7 +761,8 @@ const bank = {
         "tb",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "19",
@@ -727,7 +776,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "63",
@@ -741,7 +791,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "06",
@@ -755,7 +806,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "06",
@@ -769,7 +821,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "63",
@@ -783,7 +836,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "63",
@@ -797,7 +851,8 @@ const bank = {
         "judge",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "04",
@@ -811,7 +866,8 @@ const bank = {
         "ra",
         "evdoc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "19",
@@ -825,7 +881,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "19",
@@ -839,7 +896,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "15",
@@ -853,7 +911,8 @@ const bank = {
         "ewp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "21",
@@ -867,7 +926,8 @@ const bank = {
         "eab2",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "27",
@@ -881,7 +941,8 @@ const bank = {
         "pswe",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "20",
@@ -895,7 +956,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "15",
@@ -909,7 +971,8 @@ const bank = {
         "ragents",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "15",
@@ -923,7 +986,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "21",
@@ -937,7 +1001,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "61",
@@ -951,7 +1016,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "58",
@@ -965,7 +1031,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "05",
@@ -979,7 +1046,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "05",
@@ -993,7 +1061,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "00",
@@ -1007,7 +1076,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "63",
@@ -1021,7 +1091,8 @@ const bank = {
         "larg",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "63",
@@ -1035,7 +1106,8 @@ const bank = {
         "ragents",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "63",
@@ -1049,7 +1121,8 @@ const bank = {
         "sw",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "63",
@@ -1063,7 +1136,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "63",
@@ -1077,7 +1151,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "61",
@@ -1091,7 +1166,8 @@ const bank = {
         "larg",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "61",
@@ -1105,7 +1181,8 @@ const bank = {
         "pdojo",
         "zsq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "15",
@@ -1119,7 +1196,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "19",
@@ -1133,7 +1211,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "19",
@@ -1147,7 +1226,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "55",
@@ -1161,7 +1241,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "55",
@@ -1175,7 +1256,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "55",
@@ -1189,7 +1271,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "55",
@@ -1203,7 +1286,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "62",
@@ -1217,7 +1301,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "62",
@@ -1231,7 +1316,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "62",
@@ -1245,7 +1331,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "62",
@@ -1259,7 +1346,8 @@ const bank = {
         "tdvr",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "51",
@@ -1273,7 +1361,8 @@ const bank = {
         "psql",
         "dsql3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "51",
@@ -1287,7 +1376,8 @@ const bank = {
         "psql",
         "dsql3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "58",
@@ -1301,7 +1391,8 @@ const bank = {
         "tweb",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "58",
@@ -1315,7 +1406,8 @@ const bank = {
         "topstream",
         "zfe"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "58",
@@ -1329,7 +1421,8 @@ const bank = {
         "route",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "59",
@@ -1343,7 +1436,8 @@ const bank = {
         "mill",
         "rmq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "59",
@@ -1357,7 +1451,8 @@ const bank = {
         "he",
         "zsent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "21",
@@ -1371,7 +1466,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "06",
@@ -1385,7 +1481,8 @@ const bank = {
         "q",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "63",
@@ -1399,7 +1496,8 @@ const bank = {
         "eab2",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "00",
@@ -1413,7 +1511,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "00",
@@ -1427,7 +1526,8 @@ const bank = {
         "route",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N1",
@@ -1441,7 +1541,8 @@ const bank = {
         "re",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1455,7 +1556,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1469,7 +1571,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1483,7 +1586,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1497,7 +1601,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1511,7 +1616,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1525,7 +1631,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1539,7 +1646,8 @@ const bank = {
         "f",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1553,7 +1661,8 @@ const bank = {
         "he",
         "milb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1567,7 +1676,8 @@ const bank = {
         "long",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1581,7 +1691,8 @@ const bank = {
         "op",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1595,7 +1706,8 @@ const bank = {
         "rsp",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1609,7 +1721,8 @@ const bank = {
         "sg",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N1",
@@ -1623,7 +1736,8 @@ const bank = {
         "sg",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N1",
@@ -1637,7 +1751,8 @@ const bank = {
         "sg",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "N1",
@@ -1651,7 +1766,8 @@ const bank = {
         "f",
         "zh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1665,7 +1781,8 @@ const bank = {
         "f",
         "zh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1679,7 +1796,8 @@ const bank = {
         "f",
         "bmh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N1",
@@ -1693,7 +1811,8 @@ const bank = {
         "ivf",
         "mil"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1707,7 +1826,8 @@ const bank = {
         "f",
         "mil"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1721,7 +1841,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1735,7 +1856,8 @@ const bank = {
         "lme",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1749,7 +1871,8 @@ const bank = {
         "lco",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1763,7 +1886,8 @@ const bank = {
         "mt",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1777,7 +1901,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N1",
@@ -1791,7 +1916,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N1",
@@ -1805,7 +1931,8 @@ const bank = {
         "tb",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1819,7 +1946,8 @@ const bank = {
         "rx",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1833,7 +1961,8 @@ const bank = {
         "re",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1847,7 +1976,8 @@ const bank = {
         "ewp",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1861,7 +1991,8 @@ const bank = {
         "ragents",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1875,7 +2006,8 @@ const bank = {
         "flw",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1889,7 +2021,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1903,7 +2036,8 @@ const bank = {
         "tbe",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1917,7 +2051,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1931,7 +2066,8 @@ const bank = {
         "tb",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1945,7 +2081,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1959,7 +2096,8 @@ const bank = {
         "flw",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -1973,7 +2111,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -1987,7 +2126,8 @@ const bank = {
         "lost",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -2001,7 +2141,8 @@ const bank = {
         "lco",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -2015,7 +2156,8 @@ const bank = {
         "tb",
         "evdoc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -2029,7 +2171,8 @@ const bank = {
         "sw",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -2043,7 +2186,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "N2",
@@ -2057,7 +2201,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N2",
@@ -2071,7 +2216,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -2085,7 +2231,8 @@ const bank = {
         "beir",
         "bgr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -2099,7 +2246,8 @@ const bank = {
         "f",
         "bmh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N2",
@@ -2113,7 +2261,8 @@ const bank = {
         "rsp",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N3",
@@ -2127,7 +2276,8 @@ const bank = {
         "beir",
         "bmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N3",
@@ -2141,7 +2291,8 @@ const bank = {
         "beir",
         "bmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N3",
@@ -2155,7 +2306,8 @@ const bank = {
         "pclip",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N3",
@@ -2169,7 +2321,8 @@ const bank = {
         "pclip",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N3",
@@ -2183,7 +2336,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N3",
@@ -2197,7 +2351,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N3",
@@ -2211,7 +2366,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N3",
@@ -2225,7 +2381,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "N3",
@@ -2239,7 +2396,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "N3",
@@ -2253,7 +2411,8 @@ const bank = {
         "ra",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -2267,7 +2426,8 @@ const bank = {
         "chub",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "02",
@@ -2281,7 +2441,8 @@ const bank = {
         "he",
         "zsent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -2295,7 +2456,8 @@ const bank = {
         "hp2",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -2309,7 +2471,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "02",
@@ -2323,7 +2486,8 @@ const bank = {
         "trp",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -2337,7 +2501,8 @@ const bank = {
         "rqtest",
         "rq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "03",
@@ -2351,7 +2516,8 @@ const bank = {
         "ttcp",
         "znet3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "03",
@@ -2365,7 +2531,8 @@ const bank = {
         "tarp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "08",
@@ -2379,7 +2546,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "08",
@@ -2393,7 +2561,8 @@ const bank = {
         "gp",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "08",
@@ -2407,7 +2576,8 @@ const bank = {
         "gr",
         "bmj"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "09",
@@ -2421,7 +2591,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "09",
@@ -2435,7 +2606,8 @@ const bank = {
         "mill",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "09",
@@ -2449,7 +2621,8 @@ const bank = {
         "re",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "09",
@@ -2463,7 +2636,8 @@ const bank = {
         "tb",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "10",
@@ -2477,7 +2651,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "10",
@@ -2491,7 +2666,8 @@ const bank = {
         "op",
         "zoc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "10",
@@ -2505,7 +2681,8 @@ const bank = {
         "route",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "10",
@@ -2519,7 +2696,8 @@ const bank = {
         "pauto",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "11",
@@ -2533,7 +2711,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "11",
@@ -2547,7 +2726,8 @@ const bank = {
         "ttcp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "11",
@@ -2561,7 +2741,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "12",
@@ -2575,7 +2756,8 @@ const bank = {
         "mill",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "13",
@@ -2589,7 +2771,8 @@ const bank = {
         "rsp",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "13",
@@ -2603,7 +2786,8 @@ const bank = {
         "pla",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "13",
@@ -2617,7 +2801,8 @@ const bank = {
         "mb2",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "13",
@@ -2631,7 +2816,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "13",
@@ -2645,7 +2831,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "14",
@@ -2659,7 +2846,8 @@ const bank = {
         "ac",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "18",
@@ -2673,7 +2861,8 @@ const bank = {
         "patt",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "18",
@@ -2687,7 +2876,8 @@ const bank = {
         "pbl",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "22",
@@ -2701,7 +2891,8 @@ const bank = {
         "tse2",
         "zst"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "22",
@@ -2715,7 +2906,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "22",
@@ -2729,7 +2921,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "22",
@@ -2743,7 +2936,8 @@ const bank = {
         "eab2",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "22",
@@ -2757,7 +2951,8 @@ const bank = {
         "judge",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "22",
@@ -2771,7 +2966,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "22",
@@ -2785,7 +2981,8 @@ const bank = {
         "judge",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "22",
@@ -2799,7 +2996,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "23",
@@ -2813,7 +3011,8 @@ const bank = {
         "rsp",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "23",
@@ -2827,7 +3026,8 @@ const bank = {
         "flw",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "23",
@@ -2841,7 +3041,8 @@ const bank = {
         "mb",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "23",
@@ -2855,7 +3056,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "24",
@@ -2869,7 +3071,8 @@ const bank = {
         "ref",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "24",
@@ -2883,7 +3086,8 @@ const bank = {
         "self",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "24",
@@ -2897,7 +3101,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "26",
@@ -2911,7 +3116,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "26",
@@ -2925,7 +3131,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "26",
@@ -2939,7 +3146,8 @@ const bank = {
         "pdojo",
         "zsq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "26",
@@ -2953,7 +3161,8 @@ const bank = {
         "dpr",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "26",
@@ -2967,7 +3176,8 @@ const bank = {
         "he",
         "mhy"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "26",
@@ -2981,7 +3191,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "28",
@@ -2995,7 +3206,8 @@ const bank = {
         "mix",
         "bmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "28",
@@ -3009,7 +3221,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3023,7 +3236,8 @@ const bank = {
         "ragents",
         "coze"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3037,7 +3251,8 @@ const bank = {
         "re",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3051,7 +3266,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3065,7 +3281,8 @@ const bank = {
         "conf",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "29",
@@ -3079,7 +3296,8 @@ const bank = {
         "tbe",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "29",
@@ -3093,7 +3311,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "29",
@@ -3107,7 +3326,8 @@ const bank = {
         "pinstp",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3121,7 +3341,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3135,7 +3356,8 @@ const bank = {
         "ac",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "29",
@@ -3149,7 +3371,8 @@ const bank = {
         "pwa",
         "zw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "29",
@@ -3163,7 +3386,8 @@ const bank = {
         "pwa",
         "zw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "29",
@@ -3177,7 +3401,8 @@ const bank = {
         "pgame",
         "zgame2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "29",
@@ -3191,7 +3416,8 @@ const bank = {
         "pgame",
         "zgame2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "29",
@@ -3205,7 +3431,8 @@ const bank = {
         "ebp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3219,7 +3446,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "29",
@@ -3233,7 +3461,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "30",
@@ -3247,7 +3476,8 @@ const bank = {
         "lost",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "30",
@@ -3261,7 +3491,8 @@ const bank = {
         "cr",
         "bmj"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "30",
@@ -3275,7 +3506,8 @@ const bank = {
         "sg",
         "mf"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "30",
@@ -3289,7 +3521,8 @@ const bank = {
         "evd",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "30",
@@ -3303,7 +3536,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "31",
@@ -3317,7 +3551,8 @@ const bank = {
         "tb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "31",
@@ -3331,7 +3566,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "31",
@@ -3345,7 +3581,8 @@ const bank = {
         "mb",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "32",
@@ -3359,7 +3596,8 @@ const bank = {
         "ewp",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "32",
@@ -3373,7 +3611,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "32",
@@ -3387,7 +3626,8 @@ const bank = {
         "tb",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "33",
@@ -3401,7 +3641,8 @@ const bank = {
         "act",
         "bytedance_eino_practice"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "33",
@@ -3415,7 +3656,8 @@ const bank = {
         "mill",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "33",
@@ -3429,7 +3671,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "33",
@@ -3443,7 +3686,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "33",
@@ -3457,7 +3701,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "33",
@@ -3471,7 +3716,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "33",
@@ -3485,7 +3731,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "33",
@@ -3499,7 +3746,8 @@ const bank = {
         "ebp",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "33",
@@ -3513,7 +3761,8 @@ const bank = {
         "beir",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "33",
@@ -3527,7 +3776,8 @@ const bank = {
         "f",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "34",
@@ -3541,7 +3791,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "34",
@@ -3555,7 +3806,8 @@ const bank = {
         "rsp",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "34",
@@ -3569,7 +3821,8 @@ const bank = {
         "eab2",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "34",
@@ -3583,7 +3836,8 @@ const bank = {
         "tbe",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "34",
@@ -3597,7 +3851,8 @@ const bank = {
         "tbe",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "34",
@@ -3611,7 +3866,8 @@ const bank = {
         "mill",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "39",
@@ -3625,7 +3881,8 @@ const bank = {
         "mg",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -3639,7 +3896,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "39",
@@ -3653,7 +3911,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -3667,7 +3926,8 @@ const bank = {
         "ptravel",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -3681,7 +3941,8 @@ const bank = {
         "tb",
         "bytedance_eino_practice"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "39",
@@ -3695,7 +3956,8 @@ const bank = {
         "re",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "41",
@@ -3709,7 +3971,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "41",
@@ -3723,7 +3986,8 @@ const bank = {
         "rx",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "41",
@@ -3737,7 +4001,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "41",
@@ -3751,7 +4016,8 @@ const bank = {
         "lco",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "41",
@@ -3765,7 +4031,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "41",
@@ -3779,7 +4046,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "41",
@@ -3793,7 +4061,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "41",
@@ -3807,7 +4076,8 @@ const bank = {
         "mt",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "43",
@@ -3821,7 +4091,8 @@ const bank = {
         "rx",
         "coze"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "43",
@@ -3835,7 +4106,8 @@ const bank = {
         "gr",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -3849,7 +4121,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "45",
@@ -3863,7 +4136,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -3877,7 +4151,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -3891,7 +4166,8 @@ const bank = {
         "mb",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -3905,7 +4181,8 @@ const bank = {
         "tssee",
         "zst"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -3919,7 +4196,8 @@ const bank = {
         "rifs",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -3933,7 +4211,8 @@ const bank = {
         "rifs",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -3947,7 +4226,8 @@ const bank = {
         "lco",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -3961,7 +4241,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -3975,7 +4256,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -3989,7 +4271,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "46",
@@ -4003,7 +4286,8 @@ const bank = {
         "mill",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "46",
@@ -4017,7 +4301,8 @@ const bank = {
         "tb",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "46",
@@ -4031,7 +4316,8 @@ const bank = {
         "ef",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "46",
@@ -4045,7 +4331,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "47",
@@ -4059,7 +4346,8 @@ const bank = {
         "to",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "47",
@@ -4073,7 +4361,8 @@ const bank = {
         "tab",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "47",
@@ -4087,7 +4376,8 @@ const bank = {
         "mix",
         "bmj"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -4101,7 +4391,8 @@ const bank = {
         "lost",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -4115,7 +4406,8 @@ const bank = {
         "mb2",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -4129,7 +4421,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "47",
@@ -4143,7 +4436,8 @@ const bank = {
         "ref",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -4157,7 +4451,8 @@ const bank = {
         "ref",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "47",
@@ -4171,7 +4466,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "56",
@@ -4185,7 +4481,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "56",
@@ -4199,7 +4496,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "56",
@@ -4213,7 +4511,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "56",
@@ -4227,7 +4526,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "56",
@@ -4241,7 +4541,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "56",
@@ -4255,7 +4556,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "56",
@@ -4269,7 +4571,8 @@ const bank = {
         "tb",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "64",
@@ -4283,7 +4586,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "64",
@@ -4297,7 +4601,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "64",
@@ -4311,7 +4616,8 @@ const bank = {
         "tse2",
         "zst"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "64",
@@ -4325,7 +4631,8 @@ const bank = {
         "chub",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "64",
@@ -4339,7 +4646,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "64",
@@ -4353,7 +4661,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "64",
@@ -4367,7 +4676,8 @@ const bank = {
         "tbe",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "64",
@@ -4381,7 +4691,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "66",
@@ -4395,7 +4706,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "66",
@@ -4409,7 +4721,8 @@ const bank = {
         "ebp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "67",
@@ -4423,7 +4736,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "67",
@@ -4437,7 +4751,8 @@ const bank = {
         "ebp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "67",
@@ -4451,7 +4766,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "67",
@@ -4465,7 +4781,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "68",
@@ -4479,7 +4796,8 @@ const bank = {
         "patt",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "68",
@@ -4493,7 +4811,8 @@ const bank = {
         "plor",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "68",
@@ -4507,7 +4826,8 @@ const bank = {
         "pgr",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "68",
@@ -4521,7 +4841,8 @@ const bank = {
         "cr",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "69",
@@ -4535,7 +4856,8 @@ const bank = {
         "tdvr",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "69",
@@ -4549,7 +4871,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "69",
@@ -4563,7 +4886,8 @@ const bank = {
         "tbin",
         "zback"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "69",
@@ -4577,7 +4901,8 @@ const bank = {
         "tbin",
         "zback"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "70",
@@ -4591,7 +4916,8 @@ const bank = {
         "trql",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "70",
@@ -4605,7 +4931,8 @@ const bank = {
         "kstat",
         "rmq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "70",
@@ -4619,7 +4946,8 @@ const bank = {
         "evptest",
         "zst"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "71",
@@ -4633,7 +4961,8 @@ const bank = {
         "tb",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "71",
@@ -4647,7 +4976,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "71",
@@ -4661,7 +4991,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "72",
@@ -4675,7 +5006,8 @@ const bank = {
         "flw",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "72",
@@ -4689,7 +5021,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "72",
@@ -4703,7 +5036,8 @@ const bank = {
         "mg",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "72",
@@ -4717,7 +5051,8 @@ const bank = {
         "mch",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "72",
@@ -4731,7 +5066,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "72",
@@ -4745,7 +5081,8 @@ const bank = {
         "ac",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "72",
@@ -4759,7 +5096,8 @@ const bank = {
         "pswe",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "72",
@@ -4773,7 +5111,8 @@ const bank = {
         "pswe",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "72",
@@ -4787,7 +5126,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "72",
@@ -4801,7 +5141,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "72",
@@ -4815,7 +5156,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "72",
@@ -4829,7 +5171,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "72",
@@ -4843,7 +5186,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "72",
@@ -4857,7 +5201,8 @@ const bank = {
         "mix",
         "mhy"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -4871,7 +5216,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -4885,7 +5231,8 @@ const bank = {
         "ebp",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -4899,7 +5246,8 @@ const bank = {
         "pswe",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -4913,7 +5261,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -4927,7 +5276,8 @@ const bank = {
         "bench",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -4941,7 +5291,8 @@ const bank = {
         "bench",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "73",
@@ -4955,7 +5306,8 @@ const bank = {
         "ragents",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -4969,7 +5321,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -4983,7 +5336,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -4997,7 +5351,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -5011,7 +5366,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -5025,7 +5381,8 @@ const bank = {
         "flw",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -5039,7 +5396,8 @@ const bank = {
         "flw",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -5053,7 +5411,8 @@ const bank = {
         "ref",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "73",
@@ -5067,7 +5426,8 @@ const bank = {
         "tb",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "73",
@@ -5081,7 +5441,8 @@ const bank = {
         "pla",
         "bytedance_eino_practice"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "74",
@@ -5095,7 +5456,8 @@ const bank = {
         "lme",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "74",
@@ -5109,7 +5471,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "75",
@@ -5123,7 +5486,8 @@ const bank = {
         "lco",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "75",
@@ -5137,7 +5501,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "81",
@@ -5151,7 +5516,8 @@ const bank = {
         "our",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "23",
@@ -5165,7 +5531,8 @@ const bank = {
         "mymy",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "23",
@@ -5179,7 +5546,8 @@ const bank = {
         "sqet",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "23",
@@ -5193,7 +5561,8 @@ const bank = {
         "tre",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "23",
@@ -5207,7 +5576,8 @@ const bank = {
         "rqtest",
         "rmq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "24",
@@ -5221,7 +5591,8 @@ const bank = {
         "mymy",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "33",
@@ -5235,7 +5606,8 @@ const bank = {
         "tmyl",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "36",
@@ -5249,7 +5621,8 @@ const bank = {
         "trl",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "39",
@@ -5263,7 +5636,8 @@ const bank = {
         "rifs",
         "rzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "39",
@@ -5277,7 +5651,8 @@ const bank = {
         "rifs",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "39",
@@ -5291,7 +5666,8 @@ const bank = {
         "trl",
         "zali"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -5305,7 +5681,8 @@ const bank = {
         "re2",
         "zali"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -5319,7 +5696,8 @@ const bank = {
         "tmyl",
         "myt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -5333,7 +5711,8 @@ const bank = {
         "tmyl",
         "myt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "39",
@@ -5347,7 +5726,8 @@ const bank = {
         "sqet",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "39",
@@ -5361,7 +5741,8 @@ const bank = {
         "rifs",
         "zmy2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -5375,7 +5756,8 @@ const bank = {
         "rqtest",
         "rmq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -5389,7 +5771,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -5403,7 +5786,8 @@ const bank = {
         "rifs",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "45",
@@ -5417,7 +5801,8 @@ const bank = {
         "rifs",
         "mqzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "45",
@@ -5431,7 +5816,8 @@ const bank = {
         "rifs",
         "seata"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "46",
@@ -5445,7 +5831,8 @@ const bank = {
         "trb3",
         "rq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "46",
@@ -5459,7 +5846,8 @@ const bank = {
         "tka",
         "rq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -5473,7 +5861,8 @@ const bank = {
         "clickt",
         "chiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -5487,7 +5876,8 @@ const bank = {
         "rifs",
         "rzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "47",
@@ -5501,7 +5891,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "70",
@@ -5515,7 +5906,8 @@ const bank = {
         "tka",
         "rq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "70",
@@ -5529,7 +5921,8 @@ const bank = {
         "trp",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "70",
@@ -5543,7 +5936,8 @@ const bank = {
         "sqet",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "70",
@@ -5557,7 +5951,8 @@ const bank = {
         "mymy",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "70",
@@ -5571,7 +5966,8 @@ const bank = {
         "sqet",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "13",
@@ -5585,7 +5981,8 @@ const bank = {
         "jdkpj",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "13",
@@ -5599,7 +5996,8 @@ const bank = {
         "jobt",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -5613,7 +6011,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -5627,7 +6026,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "45",
@@ -5641,7 +6041,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "45",
@@ -5655,7 +6056,8 @@ const bank = {
         "jmt",
         "jgcol"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "45",
@@ -5669,7 +6071,8 @@ const bank = {
         "jmapt",
         "jgcol"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "46",
@@ -5683,7 +6086,8 @@ const bank = {
         "jmapt",
         "jgcol"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "46",
@@ -5697,7 +6101,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "46",
@@ -5711,7 +6116,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "49",
@@ -5725,7 +6131,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "49",
@@ -5739,7 +6146,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "49",
@@ -5753,7 +6161,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "49",
@@ -5767,7 +6176,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "70",
@@ -5781,7 +6191,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "70",
@@ -5795,7 +6206,8 @@ const bank = {
         "jobt",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "70",
@@ -5809,7 +6221,8 @@ const bank = {
         "jtt",
         "jgs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "70",
@@ -5823,7 +6236,8 @@ const bank = {
         "jtt",
         "jgs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "21",
@@ -5837,7 +6251,8 @@ const bank = {
         "tspr",
         "jgs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "02",
@@ -5851,7 +6266,8 @@ const bank = {
         "tproc",
         "zos2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -5865,7 +6281,8 @@ const bank = {
         "scp",
         "zos2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -5879,7 +6296,8 @@ const bank = {
         "scp",
         "jos"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -5893,7 +6311,8 @@ const bank = {
         "ttcp",
         "znet2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "02",
@@ -5907,7 +6326,8 @@ const bank = {
         "ttcp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "02",
@@ -5921,7 +6341,8 @@ const bank = {
         "qpt",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "02",
@@ -5935,7 +6356,8 @@ const bank = {
         "tepoll",
         "jos"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "02",
@@ -5949,7 +6371,8 @@ const bank = {
         "tpipe",
         "jos"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "39",
@@ -5963,7 +6386,8 @@ const bank = {
         "ttcp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -5977,7 +6401,8 @@ const bank = {
         "ttcp",
         "znet2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "39",
@@ -5991,7 +6416,8 @@ const bank = {
         "tproc",
         "jos"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "47",
@@ -6005,7 +6431,8 @@ const bank = {
         "tweb",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "47",
@@ -6019,7 +6446,8 @@ const bank = {
         "tart",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "49",
@@ -6033,7 +6461,8 @@ const bank = {
         "scp",
         "zos2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "49",
@@ -6047,7 +6476,8 @@ const bank = {
         "scp",
         "jos"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "49",
@@ -6061,7 +6491,8 @@ const bank = {
         "tls2",
         "znet3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "70",
@@ -6075,7 +6506,8 @@ const bank = {
         "dapp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "107",
@@ -6089,7 +6521,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "107",
@@ -6103,7 +6536,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "107",
@@ -6117,7 +6551,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "107",
@@ -6131,7 +6566,8 @@ const bank = {
         "flw",
         "seata"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "107",
@@ -6145,7 +6581,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "107",
@@ -6159,7 +6596,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "107",
@@ -6173,7 +6611,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "107",
@@ -6187,7 +6626,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "107",
@@ -6201,7 +6641,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "107",
@@ -6215,7 +6656,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "112",
@@ -6229,7 +6671,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "112",
@@ -6243,7 +6686,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "112",
@@ -6257,7 +6701,8 @@ const bank = {
         "long",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "112",
@@ -6271,7 +6716,8 @@ const bank = {
         "pkv",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "112",
@@ -6285,7 +6731,8 @@ const bank = {
         "mymy",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "112",
@@ -6299,7 +6746,8 @@ const bank = {
         "tmyl",
         "myt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "112",
@@ -6313,7 +6761,8 @@ const bank = {
         "chub",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "112",
@@ -6327,7 +6776,8 @@ const bank = {
         "rifs",
         "seata"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "112",
@@ -6341,7 +6791,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "112",
@@ -6355,7 +6806,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "116",
@@ -6369,7 +6821,8 @@ const bank = {
         "route",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "116",
@@ -6383,7 +6836,8 @@ const bank = {
         "tb",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "116",
@@ -6397,7 +6851,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "116",
@@ -6411,7 +6866,8 @@ const bank = {
         "pmo",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "116",
@@ -6425,7 +6881,8 @@ const bank = {
         "plor",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "116",
@@ -6439,7 +6896,8 @@ const bank = {
         "judge",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "119",
@@ -6453,7 +6911,8 @@ const bank = {
         "tb",
         "coze"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "119",
@@ -6467,7 +6926,8 @@ const bank = {
         "flw",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "119",
@@ -6481,7 +6941,8 @@ const bank = {
         "topstream",
         "zfe"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "119",
@@ -6495,7 +6956,8 @@ const bank = {
         "tmcp",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "119",
@@ -6509,7 +6971,8 @@ const bank = {
         "re2",
         "zsent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "119",
@@ -6523,7 +6986,8 @@ const bank = {
         "mt",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "119",
@@ -6537,7 +7001,8 @@ const bank = {
         "mill",
         "zmy2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "122",
@@ -6551,7 +7016,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "124",
@@ -6565,7 +7031,8 @@ const bank = {
         "pinst",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "124",
@@ -6579,7 +7046,8 @@ const bank = {
         "pdpo",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "124",
@@ -6593,7 +7061,8 @@ const bank = {
         "patt",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "124",
@@ -6607,7 +7076,8 @@ const bank = {
         "patt",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "124",
@@ -6621,7 +7091,8 @@ const bank = {
         "tta",
         "zpy"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "124",
@@ -6635,7 +7106,8 @@ const bank = {
         "pfto",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "126",
@@ -6649,7 +7121,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "126",
@@ -6663,7 +7136,8 @@ const bank = {
         "judge",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "126",
@@ -6677,7 +7151,8 @@ const bank = {
         "self",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "103",
@@ -6691,7 +7166,8 @@ const bank = {
         "tre",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "103",
@@ -6705,7 +7181,8 @@ const bank = {
         "rifs",
         "mqzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "02",
@@ -6719,7 +7196,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "03",
@@ -6733,7 +7211,8 @@ const bank = {
         "our",
         "zam"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "23",
@@ -6747,7 +7226,8 @@ const bank = {
         "our",
         "ztree"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "24",
@@ -6761,7 +7241,8 @@ const bank = {
         "our",
         "ztree"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "30",
@@ -6775,7 +7256,8 @@ const bank = {
         "our",
         "zsort"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "30",
@@ -6789,7 +7271,8 @@ const bank = {
         "our",
         "zarr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "31",
@@ -6803,7 +7286,8 @@ const bank = {
         "our",
         "zqalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "31",
@@ -6817,7 +7301,8 @@ const bank = {
         "our",
         "zsum"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "103",
@@ -6831,7 +7316,8 @@ const bank = {
         "our",
         "zhs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "104",
@@ -6845,7 +7331,8 @@ const bank = {
         "our",
         "zsort"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "104",
@@ -6859,7 +7346,8 @@ const bank = {
         "our",
         "zsort"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "33",
@@ -6873,7 +7361,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "36",
@@ -6887,7 +7376,8 @@ const bank = {
         "our",
         "zalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "36",
@@ -6901,7 +7391,8 @@ const bank = {
         "our",
         "zalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "39",
@@ -6915,7 +7406,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "41",
@@ -6929,7 +7421,8 @@ const bank = {
         "our",
         "zback"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "72",
@@ -6943,7 +7436,8 @@ const bank = {
         "our",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "112",
@@ -6957,7 +7451,8 @@ const bank = {
         "our",
         "zlis"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "112",
@@ -6971,7 +7466,8 @@ const bank = {
         "our",
         "zlis"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "119",
@@ -6985,7 +7481,8 @@ const bank = {
         "our",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "122",
@@ -6999,7 +7496,8 @@ const bank = {
         "our",
         "zkmp"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "124",
@@ -7013,7 +7511,8 @@ const bank = {
         "our",
         "ztree"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "126",
@@ -7027,7 +7526,8 @@ const bank = {
         "our",
         "ztree"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "101",
@@ -7041,7 +7541,8 @@ const bank = {
         "lme",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "101",
@@ -7055,7 +7556,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "101",
@@ -7069,7 +7571,8 @@ const bank = {
         "ac",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "101",
@@ -7083,7 +7586,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "105",
@@ -7097,7 +7601,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "105",
@@ -7111,7 +7616,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "106",
@@ -7125,7 +7631,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "109",
@@ -7139,7 +7646,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "109",
@@ -7153,7 +7661,8 @@ const bank = {
         "rx",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "109",
@@ -7167,7 +7676,8 @@ const bank = {
         "rx",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "110",
@@ -7181,7 +7691,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "110",
@@ -7195,7 +7706,8 @@ const bank = {
         "tse5",
         "zst"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "110",
@@ -7209,7 +7721,8 @@ const bank = {
         "ef",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "111",
@@ -7223,7 +7736,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "111",
@@ -7237,7 +7751,8 @@ const bank = {
         "pweb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "113",
@@ -7251,7 +7766,8 @@ const bank = {
         "our",
         "zalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "113",
@@ -7265,7 +7781,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "113",
@@ -7279,7 +7796,8 @@ const bank = {
         "pbe",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "117",
@@ -7293,7 +7811,8 @@ const bank = {
         "ewp",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7307,7 +7826,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7321,7 +7841,8 @@ const bank = {
         "ir",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7335,7 +7856,8 @@ const bank = {
         "he",
         "milb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7349,7 +7871,8 @@ const bank = {
         "evd",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7363,7 +7886,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "117",
@@ -7377,7 +7901,8 @@ const bank = {
         "pprm",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7391,7 +7916,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "117",
@@ -7405,7 +7931,8 @@ const bank = {
         "larg",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "121",
@@ -7419,7 +7946,8 @@ const bank = {
         "ragft",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "121",
@@ -7433,7 +7961,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "121",
@@ -7447,7 +7976,8 @@ const bank = {
         "bge",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "121",
@@ -7461,7 +7991,8 @@ const bank = {
         "ra",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "121",
@@ -7475,7 +8006,8 @@ const bank = {
         "ac",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "121",
@@ -7489,7 +8021,8 @@ const bank = {
         "self",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "121",
@@ -7503,7 +8036,8 @@ const bank = {
         "he",
         "milb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R5",
@@ -7517,7 +8051,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R5",
@@ -7531,7 +8066,8 @@ const bank = {
         "ref",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R5",
@@ -7545,7 +8081,8 @@ const bank = {
         "pswe",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R5",
@@ -7559,7 +8096,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R5",
@@ -7573,7 +8111,8 @@ const bank = {
         "skp",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R5",
@@ -7587,7 +8126,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R15",
@@ -7601,7 +8141,8 @@ const bank = {
         "dpr",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R15",
@@ -7615,7 +8156,8 @@ const bank = {
         "bge",
         "bgr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R15",
@@ -7629,7 +8171,8 @@ const bank = {
         "f",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R15",
@@ -7643,7 +8186,8 @@ const bank = {
         "f",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R16",
@@ -7657,7 +8201,8 @@ const bank = {
         "tmyp",
         "zcn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R16",
@@ -7671,7 +8216,8 @@ const bank = {
         "trc",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R16",
@@ -7685,7 +8231,8 @@ const bank = {
         "q",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R16",
@@ -7699,7 +8246,8 @@ const bank = {
         "self",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R16",
@@ -7713,7 +8261,8 @@ const bank = {
         "beir",
         "bgr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R16",
@@ -7727,7 +8276,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R31",
@@ -7741,7 +8291,8 @@ const bank = {
         "op",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R34",
@@ -7755,7 +8306,8 @@ const bank = {
         "ga",
         "zsq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R48",
@@ -7769,7 +8321,8 @@ const bank = {
         "kea",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R50",
@@ -7783,7 +8336,8 @@ const bank = {
         "rifs",
         "mqzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R50",
@@ -7797,7 +8351,8 @@ const bank = {
         "mill",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R50",
@@ -7811,7 +8366,8 @@ const bank = {
         "pwa",
         "zw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R50",
@@ -7825,7 +8381,8 @@ const bank = {
         "trp",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R50",
@@ -7839,7 +8396,8 @@ const bank = {
         "tproc",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R62",
@@ -7853,7 +8411,8 @@ const bank = {
         "tre",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R62",
@@ -7867,7 +8426,8 @@ const bank = {
         "tre",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R62",
@@ -7881,7 +8441,8 @@ const bank = {
         "tre",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R62",
@@ -7895,7 +8456,8 @@ const bank = {
         "trc",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R62",
@@ -7909,7 +8471,8 @@ const bank = {
         "rsent",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 564,
@@ -7923,7 +8486,8 @@ const bank = {
         "ragents",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R62",
@@ -7937,7 +8501,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R62",
@@ -7951,7 +8516,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R63",
@@ -7965,7 +8531,8 @@ const bank = {
         "rx",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R63",
@@ -7979,7 +8546,8 @@ const bank = {
         "sg",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R63",
@@ -7993,7 +8561,8 @@ const bank = {
         "skp",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R63",
@@ -8007,7 +8576,8 @@ const bank = {
         "our",
         "zlis"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R64",
@@ -8021,7 +8591,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R65",
@@ -8035,7 +8606,8 @@ const bank = {
         "re",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R68",
@@ -8049,7 +8621,8 @@ const bank = {
         "conf",
         "mf"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R68",
@@ -8063,7 +8636,8 @@ const bank = {
         "q",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R68",
@@ -8077,7 +8651,8 @@ const bank = {
         "self",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R68",
@@ -8091,7 +8666,8 @@ const bank = {
         "gr",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R68",
@@ -8105,7 +8681,8 @@ const bank = {
         "chub",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R68",
@@ -8119,7 +8696,8 @@ const bank = {
         "our",
         "zqalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R75",
@@ -8133,7 +8711,8 @@ const bank = {
         "pdojo",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R77",
@@ -8147,7 +8726,8 @@ const bank = {
         "mb2",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R88",
@@ -8161,7 +8741,8 @@ const bank = {
         "mt",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R88",
@@ -8175,7 +8756,8 @@ const bank = {
         "mt",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R88",
@@ -8189,7 +8771,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R89",
@@ -8203,7 +8786,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R89",
@@ -8217,7 +8801,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R91",
@@ -8231,7 +8816,8 @@ const bank = {
         "tgg",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R91",
@@ -8245,7 +8831,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R92",
@@ -8259,7 +8846,8 @@ const bank = {
         "tfli",
         "fl3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R92",
@@ -8273,7 +8861,8 @@ const bank = {
         "tfli",
         "fl3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R92",
@@ -8287,7 +8876,8 @@ const bank = {
         "tes",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R92",
@@ -8301,7 +8891,8 @@ const bank = {
         "trc",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R92",
@@ -8315,7 +8906,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R92",
@@ -8329,7 +8921,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R93",
@@ -8343,7 +8936,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R94",
@@ -8357,7 +8951,8 @@ const bank = {
         "ef",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R94",
@@ -8371,7 +8966,8 @@ const bank = {
         "op",
         "zoc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R94",
@@ -8385,7 +8981,8 @@ const bank = {
         "f",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R94",
@@ -8399,7 +8996,8 @@ const bank = {
         "hns",
         "bmh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R97",
@@ -8413,7 +9011,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R99",
@@ -8427,7 +9026,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R99",
@@ -8441,7 +9041,8 @@ const bank = {
         "ewp",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R99",
@@ -8455,7 +9056,8 @@ const bank = {
         "tb",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R107",
@@ -8469,7 +9071,8 @@ const bank = {
         "mb",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R107",
@@ -8483,7 +9086,8 @@ const bank = {
         "pkv",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R107",
@@ -8497,7 +9101,8 @@ const bank = {
         "hns",
         "bmh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R107",
@@ -8511,7 +9116,8 @@ const bank = {
         "neg",
         "bgt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R107",
@@ -8525,7 +9131,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R107",
@@ -8539,7 +9146,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R108",
@@ -8553,7 +9161,8 @@ const bank = {
         "patt",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R108",
@@ -8567,7 +9176,8 @@ const bank = {
         "lost",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R108",
@@ -8581,7 +9191,8 @@ const bank = {
         "our",
         "mhy"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R109",
@@ -8595,7 +9206,8 @@ const bank = {
         "rifs",
         "rq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R109",
@@ -8609,7 +9221,8 @@ const bank = {
         "our",
         "zsort"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R110",
@@ -8623,7 +9236,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R110",
@@ -8637,7 +9251,8 @@ const bank = {
         "lost",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R110",
@@ -8651,7 +9266,8 @@ const bank = {
         "tgg",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R110",
@@ -8665,7 +9281,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R110",
@@ -8679,7 +9296,8 @@ const bank = {
         "tgg",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R110",
@@ -8693,7 +9311,8 @@ const bank = {
         "larg",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R110",
@@ -8707,7 +9326,8 @@ const bank = {
         "pswe",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R118",
@@ -8721,7 +9341,8 @@ const bank = {
         "tb",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R118",
@@ -8735,7 +9356,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R118",
@@ -8749,7 +9371,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R118",
@@ -8763,7 +9386,8 @@ const bank = {
         "judge",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R118",
@@ -8777,7 +9401,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R118",
@@ -8791,7 +9416,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R119",
@@ -8805,7 +9431,8 @@ const bank = {
         "pftg",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R119",
@@ -8819,7 +9446,8 @@ const bank = {
         "pytests",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R119",
@@ -8833,7 +9461,8 @@ const bank = {
         "pfto",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R119",
@@ -8847,7 +9476,8 @@ const bank = {
         "ac",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R119",
@@ -8861,7 +9491,8 @@ const bank = {
         "ebp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R120",
@@ -8875,7 +9506,8 @@ const bank = {
         "mb",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R120",
@@ -8889,7 +9521,8 @@ const bank = {
         "our",
         "zarr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R121",
@@ -8903,7 +9536,8 @@ const bank = {
         "tpg",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R121",
@@ -8917,7 +9551,8 @@ const bank = {
         "ptgent",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R121",
@@ -8931,7 +9566,8 @@ const bank = {
         "mill",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R121",
@@ -8945,7 +9581,8 @@ const bank = {
         "mt",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R121",
@@ -8959,7 +9596,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R121",
@@ -8973,7 +9611,8 @@ const bank = {
         "he",
         "zfe"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R121",
@@ -8987,7 +9626,8 @@ const bank = {
         "he",
         "zfe"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R121",
@@ -9001,7 +9641,8 @@ const bank = {
         "lost",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R121",
@@ -9015,7 +9656,8 @@ const bank = {
         "our",
         "zhs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R123",
@@ -9029,7 +9671,8 @@ const bank = {
         "sqet",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R123",
@@ -9043,7 +9686,8 @@ const bank = {
         "chub",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R129",
@@ -9057,7 +9701,8 @@ const bank = {
         "tmyl",
         "myt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R129",
@@ -9071,7 +9716,8 @@ const bank = {
         "tka",
         "rq3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R129",
@@ -9085,7 +9731,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R129",
@@ -9099,7 +9746,8 @@ const bank = {
         "pweb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R129",
@@ -9113,7 +9761,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R129",
@@ -9127,7 +9776,8 @@ const bank = {
         "eab2",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R129",
@@ -9141,7 +9791,8 @@ const bank = {
         "pkv",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R129",
@@ -9155,7 +9806,8 @@ const bank = {
         "our",
         "ztree"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R134",
@@ -9169,7 +9821,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R134",
@@ -9183,7 +9836,8 @@ const bank = {
         "rsp",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R134",
@@ -9197,7 +9851,8 @@ const bank = {
         "tb",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R134",
@@ -9211,7 +9866,8 @@ const bank = {
         "route",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R134",
@@ -9225,7 +9881,8 @@ const bank = {
         "mill",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R134",
@@ -9239,7 +9896,8 @@ const bank = {
         "rifs",
         "mqzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R143",
@@ -9253,7 +9911,8 @@ const bank = {
         "our",
         "zalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R143",
@@ -9267,7 +9926,8 @@ const bank = {
         "ptknn",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R144",
@@ -9281,7 +9941,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R144",
@@ -9295,7 +9956,8 @@ const bank = {
         "re",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R144",
@@ -9309,7 +9971,8 @@ const bank = {
         "our",
         "zgraph"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R147",
@@ -9323,7 +9986,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R147",
@@ -9337,7 +10001,8 @@ const bank = {
         "jat",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R147",
@@ -9351,7 +10016,8 @@ const bank = {
         "jgt",
         "jgcguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R147",
@@ -9365,7 +10031,8 @@ const bank = {
         "tpk2",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R147",
@@ -9379,7 +10046,8 @@ const bank = {
         "rifs",
         "mqzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R147",
@@ -9393,7 +10061,8 @@ const bank = {
         "ra",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R147",
@@ -9407,7 +10076,8 @@ const bank = {
         "he",
         "milb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R147",
@@ -9421,7 +10091,8 @@ const bank = {
         "pvoice",
         "rtc3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R149",
@@ -9435,7 +10106,8 @@ const bank = {
         "mg",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R149",
@@ -9449,7 +10121,8 @@ const bank = {
         "tb",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R149",
@@ -9463,7 +10136,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R150",
@@ -9477,7 +10151,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9491,7 +10166,8 @@ const bank = {
         "pqt",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9505,7 +10181,8 @@ const bank = {
         "pkv",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9519,7 +10196,8 @@ const bank = {
         "pqt",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R157",
@@ -9533,7 +10211,8 @@ const bank = {
         "plor",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R157",
@@ -9547,7 +10226,8 @@ const bank = {
         "ptlst",
         "zlstm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R157",
@@ -9561,7 +10241,8 @@ const bank = {
         "patt",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9575,7 +10256,8 @@ const bank = {
         "patt",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R157",
@@ -9589,7 +10271,8 @@ const bank = {
         "pbe",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9603,7 +10286,8 @@ const bank = {
         "pmo",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9617,7 +10301,8 @@ const bank = {
         "pmo",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9631,7 +10316,8 @@ const bank = {
         "pinst",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9645,7 +10331,8 @@ const bank = {
         "pinst",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9659,7 +10346,8 @@ const bank = {
         "pdpo",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9673,7 +10361,8 @@ const bank = {
         "pmo",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R157",
@@ -9687,7 +10376,8 @@ const bank = {
         "pgr",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9701,7 +10391,8 @@ const bank = {
         "pinst",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9715,7 +10406,8 @@ const bank = {
         "pbert",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9729,7 +10421,8 @@ const bank = {
         "pdap",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9743,7 +10436,8 @@ const bank = {
         "pdap",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9757,7 +10451,8 @@ const bank = {
         "pdap",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R157",
@@ -9771,7 +10466,8 @@ const bank = {
         "pwa",
         "zw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R157",
@@ -9785,7 +10481,8 @@ const bank = {
         "pwa",
         "zw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9799,7 +10496,8 @@ const bank = {
         "pwa",
         "zw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R157",
@@ -9813,7 +10511,8 @@ const bank = {
         "judge",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R158",
@@ -9827,7 +10526,8 @@ const bank = {
         "f",
         "bgr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R158",
@@ -9841,7 +10541,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R158",
@@ -9855,7 +10556,8 @@ const bank = {
         "op",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 703,
@@ -9869,7 +10571,8 @@ const bank = {
         "op",
         "zoc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R158",
@@ -9883,7 +10586,8 @@ const bank = {
         "ra",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R158",
@@ -9897,7 +10601,8 @@ const bank = {
         "he",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R158",
@@ -9911,7 +10616,8 @@ const bank = {
         "our",
         "zback"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R160",
@@ -9925,7 +10631,8 @@ const bank = {
         "judge",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R161",
@@ -9939,7 +10646,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R161",
@@ -9953,7 +10661,8 @@ const bank = {
         "ragents",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R161",
@@ -9967,7 +10676,8 @@ const bank = {
         "mill",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R161",
@@ -9981,7 +10691,8 @@ const bank = {
         "mill",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R161",
@@ -9995,7 +10706,8 @@ const bank = {
         "tmyl",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R161",
@@ -10009,7 +10721,8 @@ const bank = {
         "trl",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R161",
@@ -10023,7 +10736,8 @@ const bank = {
         "tse2",
         "zst"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R161",
@@ -10037,7 +10751,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R161",
@@ -10051,7 +10766,8 @@ const bank = {
         "lost",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R164",
@@ -10065,7 +10781,8 @@ const bank = {
         "lco",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R164",
@@ -10079,7 +10796,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R166",
@@ -10093,7 +10811,8 @@ const bank = {
         "tzpt",
         "zko5"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R166",
@@ -10107,7 +10826,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R166",
@@ -10121,7 +10841,8 @@ const bank = {
         "pdojo",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R166",
@@ -10135,7 +10856,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R166",
@@ -10149,7 +10871,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R166",
@@ -10163,7 +10886,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R170",
@@ -10177,7 +10901,8 @@ const bank = {
         "ewp",
         "tiz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R171",
@@ -10191,7 +10916,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R171",
@@ -10205,7 +10931,8 @@ const bank = {
         "ragft",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R171",
@@ -10219,7 +10946,8 @@ const bank = {
         "sg",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R171",
@@ -10233,7 +10961,8 @@ const bank = {
         "pbert",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R171",
@@ -10247,7 +10976,8 @@ const bank = {
         "ragft",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R171",
@@ -10261,7 +10991,8 @@ const bank = {
         "beir",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R177",
@@ -10275,7 +11006,8 @@ const bank = {
         "f",
         "cnm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R177",
@@ -10289,7 +11021,8 @@ const bank = {
         "self",
         "graph_or_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R178",
@@ -10303,7 +11036,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R178",
@@ -10317,7 +11051,8 @@ const bank = {
         "lme",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R185",
@@ -10331,7 +11066,8 @@ const bank = {
         "ka",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R185",
@@ -10345,7 +11081,8 @@ const bank = {
         "ka",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R185",
@@ -10359,7 +11096,8 @@ const bank = {
         "ka",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R185",
@@ -10373,7 +11111,8 @@ const bank = {
         "ka",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R185",
@@ -10387,7 +11126,8 @@ const bank = {
         "ka",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R185",
@@ -10401,7 +11141,8 @@ const bank = {
         "flw",
         "bytedance_eino_practice"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R185",
@@ -10415,7 +11156,8 @@ const bank = {
         "re",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R185",
@@ -10429,7 +11171,8 @@ const bank = {
         "pkv",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R185",
@@ -10443,7 +11186,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R186",
@@ -10457,7 +11201,8 @@ const bank = {
         "rsp",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R190",
@@ -10471,7 +11216,8 @@ const bank = {
         "tab",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R198",
@@ -10485,7 +11231,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R198",
@@ -10499,7 +11246,8 @@ const bank = {
         "ac",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R198",
@@ -10513,7 +11261,8 @@ const bank = {
         "bge",
         "bgr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R198",
@@ -10527,7 +11276,8 @@ const bank = {
         "mill",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R198",
@@ -10541,7 +11291,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R199",
@@ -10555,7 +11306,8 @@ const bank = {
         "mg",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R202",
@@ -10569,7 +11321,8 @@ const bank = {
         "cr",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R203",
@@ -10583,7 +11336,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R203",
@@ -10597,7 +11351,8 @@ const bank = {
         "pauto",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R203",
@@ -10611,7 +11366,8 @@ const bank = {
         "gr",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R203",
@@ -10625,7 +11381,8 @@ const bank = {
         "ga",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R203",
@@ -10639,7 +11396,8 @@ const bank = {
         "pweb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R204",
@@ -10653,7 +11411,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R204",
@@ -10667,7 +11426,8 @@ const bank = {
         "beir",
         "bmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R204",
@@ -10681,7 +11441,8 @@ const bank = {
         "ewp",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R204",
@@ -10695,7 +11456,8 @@ const bank = {
         "sqet",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R204",
@@ -10709,7 +11471,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R216",
@@ -10723,7 +11486,8 @@ const bank = {
         "our",
         "zstack"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R216",
@@ -10737,7 +11501,8 @@ const bank = {
         "our",
         "zgraph"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R216",
@@ -10751,7 +11516,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 767,
@@ -10765,7 +11531,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R216",
@@ -10779,7 +11546,8 @@ const bank = {
         "rifs",
         "rzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R216",
@@ -10793,7 +11561,8 @@ const bank = {
         "trl",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R216",
@@ -10807,7 +11576,8 @@ const bank = {
         "tdvr",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R217",
@@ -10821,7 +11591,8 @@ const bank = {
         "mt",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R217",
@@ -10835,7 +11606,8 @@ const bank = {
         "mch",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R218",
@@ -10849,7 +11621,8 @@ const bank = {
         "tab",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R218",
@@ -10863,7 +11636,8 @@ const bank = {
         "pdojo",
         "zsq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R218",
@@ -10877,7 +11651,8 @@ const bank = {
         "pdojo",
         "zsq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R220",
@@ -10891,7 +11666,8 @@ const bank = {
         "mch",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R220",
@@ -10905,7 +11681,8 @@ const bank = {
         "mch",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R220",
@@ -10919,7 +11696,8 @@ const bank = {
         "mb",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R220",
@@ -10933,7 +11711,8 @@ const bank = {
         "tbe",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R220",
@@ -10947,7 +11726,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R223",
@@ -10961,7 +11741,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 782,
@@ -10975,7 +11756,8 @@ const bank = {
         "trql",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 783,
@@ -10989,7 +11771,8 @@ const bank = {
         "pin",
         "zrec3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 784,
@@ -11003,7 +11786,8 @@ const bank = {
         "psas",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R223",
@@ -11017,7 +11801,8 @@ const bank = {
         "pbl",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R223",
@@ -11031,7 +11816,8 @@ const bank = {
         "pbl",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 787,
@@ -11045,7 +11831,8 @@ const bank = {
         "our",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R228",
@@ -11059,7 +11846,8 @@ const bank = {
         "eab2",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R228",
@@ -11073,7 +11861,8 @@ const bank = {
         "pfroute",
         "zpy"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R228",
@@ -11087,7 +11876,8 @@ const bank = {
         "pfto",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R228",
@@ -11101,7 +11891,8 @@ const bank = {
         "pad",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R228",
@@ -11115,7 +11906,8 @@ const bank = {
         "tbe",
         "zscope"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R237",
@@ -11129,7 +11921,8 @@ const bank = {
         "our",
         "zhs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R237",
@@ -11143,7 +11936,8 @@ const bank = {
         "dapp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R237",
@@ -11157,7 +11951,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R237",
@@ -11171,7 +11966,8 @@ const bank = {
         "tbe",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 797,
@@ -11185,7 +11981,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R241",
@@ -11199,7 +11996,8 @@ const bank = {
         "mt",
         "bmt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 799,
@@ -11213,7 +12011,8 @@ const bank = {
         "phal",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R261",
@@ -11227,7 +12026,8 @@ const bank = {
         "ebp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R268",
@@ -11241,7 +12041,8 @@ const bank = {
         "psql",
         "dsql3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R268",
@@ -11255,7 +12056,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R268",
@@ -11269,7 +12071,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R268",
@@ -11283,7 +12086,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R268",
@@ -11297,7 +12101,8 @@ const bank = {
         "tb",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R268",
@@ -11311,7 +12116,8 @@ const bank = {
         "pinst",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R268",
@@ -11325,7 +12131,8 @@ const bank = {
         "pgr",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R268",
@@ -11339,7 +12146,8 @@ const bank = {
         "pimp",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 809,
@@ -11353,7 +12161,8 @@ const bank = {
         "tconf",
         "zna"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 810,
@@ -11367,7 +12176,8 @@ const bank = {
         "pinst",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R270",
@@ -11381,7 +12191,8 @@ const bank = {
         "sg",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R270",
@@ -11395,7 +12206,8 @@ const bank = {
         "our",
         "zalg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11409,7 +12221,8 @@ const bank = {
         "pytests",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11423,7 +12236,8 @@ const bank = {
         "pytests",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R278",
@@ -11437,7 +12251,8 @@ const bank = {
         "tmyl",
         "myt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R278",
@@ -11451,7 +12266,8 @@ const bank = {
         "mymy",
         "my3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11465,7 +12281,8 @@ const bank = {
         "trp",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11479,7 +12296,8 @@ const bank = {
         "flw",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11493,7 +12311,8 @@ const bank = {
         "ga",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11507,7 +12326,8 @@ const bank = {
         "conf",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R278",
@@ -11521,7 +12341,8 @@ const bank = {
         "sg",
         "mf"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R278",
@@ -11535,7 +12356,8 @@ const bank = {
         "pdojo",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R278",
@@ -11549,7 +12371,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R290",
@@ -11563,7 +12386,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R291",
@@ -11577,7 +12401,8 @@ const bank = {
         "judge",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R291",
@@ -11591,7 +12416,8 @@ const bank = {
         "judge",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R291",
@@ -11605,7 +12431,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R291",
@@ -11619,7 +12446,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R291",
@@ -11633,7 +12461,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R291",
@@ -11647,7 +12476,8 @@ const bank = {
         "lost",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R291",
@@ -11661,7 +12491,8 @@ const bank = {
         "our",
         "zh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R305",
@@ -11675,7 +12506,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R306",
@@ -11689,7 +12521,8 @@ const bank = {
         "he",
         "dmc"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R306",
@@ -11703,7 +12536,8 @@ const bank = {
         "ac",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R306",
@@ -11717,7 +12551,8 @@ const bank = {
         "ref",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R306",
@@ -11731,7 +12566,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R306",
@@ -11745,7 +12581,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R306",
@@ -11759,7 +12596,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R306",
@@ -11773,7 +12611,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R306",
@@ -11787,7 +12626,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R307",
@@ -11801,7 +12641,8 @@ const bank = {
         "he",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R307",
@@ -11815,7 +12656,8 @@ const bank = {
         "tmyl",
         "myt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R307",
@@ -11829,7 +12671,8 @@ const bank = {
         "our",
         "zsort"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 844,
@@ -11843,7 +12686,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 845,
@@ -11857,7 +12701,8 @@ const bank = {
         "ptravel",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11871,7 +12716,8 @@ const bank = {
         "psas",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R312",
@@ -11885,7 +12731,8 @@ const bank = {
         "psas",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11899,7 +12746,8 @@ const bank = {
         "psas",
         "zrec3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11913,7 +12761,8 @@ const bank = {
         "ptig",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11927,7 +12776,8 @@ const bank = {
         "q",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11941,7 +12791,8 @@ const bank = {
         "dpr",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R312",
@@ -11955,7 +12806,8 @@ const bank = {
         "dpr",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R312",
@@ -11969,7 +12821,8 @@ const bank = {
         "ptig",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11983,7 +12836,8 @@ const bank = {
         "psas",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R312",
@@ -11997,7 +12851,8 @@ const bank = {
         "sg",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R319",
@@ -12011,7 +12866,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R319",
@@ -12025,7 +12881,8 @@ const bank = {
         "ir",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R321",
@@ -12039,7 +12896,8 @@ const bank = {
         "tb",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R326",
@@ -12053,7 +12911,8 @@ const bank = {
         "plor",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R326",
@@ -12067,7 +12926,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R326",
@@ -12081,7 +12941,8 @@ const bank = {
         "phal",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R326",
@@ -12095,7 +12956,8 @@ const bank = {
         "pva",
         "zvae3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R326",
@@ -12109,7 +12971,8 @@ const bank = {
         "ptlst",
         "zloss"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R326",
@@ -12123,7 +12986,8 @@ const bank = {
         "psparse",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R326",
@@ -12137,7 +13001,8 @@ const bank = {
         "our",
         "zrand4"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R326",
@@ -12151,7 +13016,8 @@ const bank = {
         "our",
         "zsort"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "id": 867,
@@ -12165,7 +13031,8 @@ const bank = {
         "tb",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 868,
@@ -12179,7 +13046,8 @@ const bank = {
         "trql",
         "rz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R330",
@@ -12193,7 +13061,8 @@ const bank = {
         "lme",
         "dm"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 870,
@@ -12207,7 +13076,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R330",
@@ -12221,7 +13091,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12235,7 +13106,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R340",
@@ -12249,7 +13121,8 @@ const bank = {
         "sw",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12263,7 +13136,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R340",
@@ -12277,7 +13151,8 @@ const bank = {
         "rifs",
         "deerr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12291,7 +13166,8 @@ const bank = {
         "tfork",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12305,7 +13181,8 @@ const bank = {
         "tspr",
         "jgs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12319,7 +13196,8 @@ const bank = {
         "pfroute",
         "zpth"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12333,7 +13211,8 @@ const bank = {
         "pftg",
         "py3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R340",
@@ -12347,7 +13226,8 @@ const bank = {
         "our",
         "zll"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R368",
@@ -12361,7 +13241,8 @@ const bank = {
         "psql",
         "dsql3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R368",
@@ -12375,7 +13256,8 @@ const bank = {
         "psql",
         "dsql3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R368",
@@ -12389,7 +13271,8 @@ const bank = {
         "tab",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R368",
@@ -12403,7 +13286,8 @@ const bank = {
         "q",
         "mf"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12417,7 +13301,8 @@ const bank = {
         "tb",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12431,7 +13316,8 @@ const bank = {
         "sg",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R372",
@@ -12445,7 +13331,8 @@ const bank = {
         "beir",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12459,7 +13346,8 @@ const bank = {
         "ptig",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R372",
@@ -12473,7 +13361,8 @@ const bank = {
         "pin",
         "zrec"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12487,7 +13376,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12501,7 +13391,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12515,7 +13406,8 @@ const bank = {
         "tbe",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12529,7 +13421,8 @@ const bank = {
         "dapp",
         "jnet"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R372",
@@ -12543,7 +13436,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R372",
@@ -12557,7 +13451,8 @@ const bank = {
         "act",
         "coze"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 896,
@@ -12571,7 +13466,8 @@ const bank = {
         "tio",
         "iotz"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R373",
@@ -12585,7 +13481,8 @@ const bank = {
         "tspr",
         "jgs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R373",
@@ -12599,7 +13496,8 @@ const bank = {
         "jgt",
         "jgcguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R388",
@@ -12613,7 +13511,8 @@ const bank = {
         "op",
         "min"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R388",
@@ -12627,7 +13526,8 @@ const bank = {
         "psql",
         "dsql3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R389",
@@ -12641,7 +13541,8 @@ const bank = {
         "pkv",
         "zmo"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R389",
@@ -12655,7 +13556,8 @@ const bank = {
         "ragents",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 903,
@@ -12669,7 +13571,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 904,
@@ -12683,7 +13586,8 @@ const bank = {
         "pvoice",
         "rtc3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 905,
@@ -12697,7 +13601,8 @@ const bank = {
         "pqt",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 906,
@@ -12711,7 +13616,8 @@ const bank = {
         "tb",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12725,7 +13631,8 @@ const bank = {
         "pweb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12739,7 +13646,8 @@ const bank = {
         "pweb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12753,7 +13661,8 @@ const bank = {
         "topstream",
         "zfe"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12767,7 +13676,8 @@ const bank = {
         "pweb",
         "zui"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R402",
@@ -12781,7 +13691,8 @@ const bank = {
         "flw",
         "zgo2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12795,7 +13706,8 @@ const bank = {
         "tgg",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R402",
@@ -12809,7 +13721,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12823,7 +13736,8 @@ const bank = {
         "skp",
         "eg"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R402",
@@ -12837,7 +13751,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R404",
@@ -12851,7 +13766,8 @@ const bank = {
         "ragents",
         "mqzh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R404",
@@ -12865,7 +13781,8 @@ const bank = {
         "larg",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 918,
@@ -12879,7 +13796,8 @@ const bank = {
         "re",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R415",
@@ -12893,7 +13811,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R415",
@@ -12907,7 +13826,8 @@ const bank = {
         "pclip",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R415",
@@ -12921,7 +13841,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R415",
@@ -12935,7 +13856,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R415",
@@ -12949,7 +13871,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R415",
@@ -12963,7 +13886,8 @@ const bank = {
         "larg",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R415",
@@ -12977,7 +13901,8 @@ const bank = {
         "lme",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R415",
@@ -12991,7 +13916,8 @@ const bank = {
         "jtest",
         "jpool3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R415",
@@ -13005,7 +13931,8 @@ const bank = {
         "ref",
         "eino_adk_excel_agent"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R417",
@@ -13019,7 +13946,8 @@ const bank = {
         "tjq",
         "jguide"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R417",
@@ -13033,7 +13961,8 @@ const bank = {
         "our",
         "zrand2"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R417",
@@ -13047,7 +13976,8 @@ const bank = {
         "tmyp",
         "zcn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R417",
@@ -13061,7 +13991,8 @@ const bank = {
         "ra",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R425",
@@ -13075,7 +14006,8 @@ const bank = {
         "sg",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R425",
@@ -13089,7 +14021,8 @@ const bank = {
         "sw",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R425",
@@ -13103,7 +14036,8 @@ const bank = {
         "ebp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R425",
@@ -13117,7 +14051,8 @@ const bank = {
         "skp",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R427",
@@ -13131,7 +14066,8 @@ const bank = {
         "reactt",
         "react3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R427",
@@ -13145,7 +14081,8 @@ const bank = {
         "trct",
         "vue3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 938,
@@ -13159,7 +14096,8 @@ const bank = {
         "tspr",
         "jgs"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R433",
@@ -13173,7 +14111,8 @@ const bank = {
         "pgsp",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R433",
@@ -13187,7 +14126,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R433",
@@ -13201,7 +14141,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R439",
@@ -13215,7 +14156,8 @@ const bank = {
         "pinstp",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R439",
@@ -13229,7 +14171,8 @@ const bank = {
         "rsp",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R439",
@@ -13243,7 +14186,8 @@ const bank = {
         "flw",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 945,
@@ -13257,7 +14201,8 @@ const bank = {
         "route",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R443",
@@ -13271,7 +14216,8 @@ const bank = {
         "rsp",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R443",
@@ -13285,7 +14231,8 @@ const bank = {
         "op",
         "kn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R443",
@@ -13299,7 +14246,8 @@ const bank = {
         "q",
         "cnq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R443",
@@ -13313,7 +14261,8 @@ const bank = {
         "he",
         "zfe"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R443",
@@ -13327,7 +14276,8 @@ const bank = {
         "ra",
         "cnr"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "id": 951,
@@ -13341,7 +14291,8 @@ const bank = {
         "dapp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "id": 952,
@@ -13355,7 +14306,8 @@ const bank = {
         "fft",
         "ff3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 953,
@@ -13369,7 +14321,8 @@ const bank = {
         "mill",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R484",
@@ -13383,7 +14336,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R484",
@@ -13397,7 +14351,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R484",
@@ -13411,7 +14366,8 @@ const bank = {
         "pqw",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R484",
@@ -13425,7 +14381,8 @@ const bank = {
         "psa",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R484",
@@ -13439,7 +14396,8 @@ const bank = {
         "prope",
         "zlearn"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R484",
@@ -13453,7 +14411,8 @@ const bank = {
         "pswi",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R485",
@@ -13467,7 +14426,8 @@ const bank = {
         "pad",
         "zopt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R485",
@@ -13481,7 +14441,8 @@ const bank = {
         "pgr",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R485",
@@ -13495,7 +14456,8 @@ const bank = {
         "fft",
         "ff3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R485",
@@ -13509,7 +14471,8 @@ const bank = {
         "ffta",
         "ff3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R485",
@@ -13523,7 +14486,8 @@ const bank = {
         "fft",
         "ff3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R485",
@@ -13537,7 +14501,8 @@ const bank = {
         "fft",
         "ff3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R485",
@@ -13551,7 +14516,8 @@ const bank = {
         "ffth",
         "ff3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R485",
@@ -13565,7 +14531,8 @@ const bank = {
         "trtc",
         "rtc3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R485",
@@ -13579,7 +14546,8 @@ const bank = {
         "trtc",
         "rtc3"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R494",
@@ -13593,7 +14561,8 @@ const bank = {
         "pgr",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R494",
@@ -13607,7 +14576,8 @@ const bank = {
         "pppo",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R494",
@@ -13621,7 +14591,8 @@ const bank = {
         "pppo",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R494",
@@ -13635,7 +14606,8 @@ const bank = {
         "pgae",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R494",
@@ -13649,7 +14621,8 @@ const bank = {
         "pimp",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R494",
@@ -13663,7 +14636,8 @@ const bank = {
         "pimp",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 975,
@@ -13677,7 +14651,8 @@ const bank = {
         "mill",
         "eino"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R499",
@@ -13691,7 +14666,8 @@ const bank = {
         "ref",
         "dt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R499",
@@ -13705,7 +14681,8 @@ const bank = {
         "tb",
         "eino_adk0_1"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R499",
@@ -13719,7 +14696,8 @@ const bank = {
         "route",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R499",
@@ -13733,7 +14711,8 @@ const bank = {
         "mix",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R499",
@@ -13747,7 +14726,8 @@ const bank = {
         "gr",
         "kag"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R509",
@@ -13761,7 +14741,8 @@ const bank = {
         "pvi",
         "zvid"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R514",
@@ -13775,7 +14756,8 @@ const bank = {
         "pragcode",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R514",
@@ -13789,7 +14771,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R514",
@@ -13803,7 +14786,8 @@ const bank = {
         "sw",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R514",
@@ -13817,7 +14801,8 @@ const bank = {
         "tgg",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R514",
@@ -13831,7 +14816,8 @@ const bank = {
         "pswe",
         "zcode"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R514",
@@ -13845,7 +14831,8 @@ const bank = {
         "pdojo",
         "zsb"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R515",
@@ -13859,7 +14846,8 @@ const bank = {
         "phal",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R515",
@@ -13873,7 +14861,8 @@ const bank = {
         "pprm",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R515",
@@ -13887,7 +14876,8 @@ const bank = {
         "pimp",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R515",
@@ -13901,7 +14891,8 @@ const bank = {
         "pdpo",
         "zpt"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R515",
@@ -13915,7 +14906,8 @@ const bank = {
         "pkv",
         "zrl"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R515",
@@ -13929,7 +14921,8 @@ const bank = {
         "f",
         "bmh"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "id": 994,
@@ -13943,7 +14936,8 @@ const bank = {
         "eab2",
         "qwen"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 1
     },
     {
       "s": "R528",
@@ -13957,7 +14951,8 @@ const bank = {
         "ewp",
         "evw"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 3
     },
     {
       "s": "R528",
@@ -13971,7 +14966,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R528",
@@ -13985,7 +14981,8 @@ const bank = {
         "eab2",
         "eva"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R533",
@@ -13999,7 +14996,8 @@ const bank = {
         "ragents",
         "d"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R533",
@@ -14013,7 +15011,8 @@ const bank = {
         "lost",
         "deers"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     },
     {
       "s": "R533",
@@ -14027,7 +15026,8 @@ const bank = {
         "phal",
         "zq"
       ],
-      "reviewed": "2026-12-27"
+      "reviewed": "2026-12-27",
+      "difficulty": 2
     }
   ],
   "sources": {
@@ -19805,5 +20805,10 @@ const bank = {
     "开源实现",
     "论文与评测",
     "国内开发实践"
+  ],
+  "levels": [
+    "简单",
+    "中等",
+    "困难"
   ]
 };

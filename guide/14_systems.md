@@ -2,9 +2,15 @@
 
 [专题目录](README.md) · [面经来源](sources.md)
 
-## 166　客户端和服务端跨网关，一次 curl 请求如何往返？
+[简单 · 15 题](#easy) → [中等 · 3 题](#medium) → [困难 · 5 题](#hard)
 
-**AI 参考回答**　解析域名，按路由将包交给下一跳，建立连接并按需协商 TLS，服务端处理后按返回路由响应。
+<a name="easy"></a>
+
+## 简单 · 15 题
+
+### 166　客户端和服务端跨网关，一次 curl 请求如何往返？
+
+**简单 · AI 参考回答**　解析域名，按路由将包交给下一跳，建立连接并按需协商 TLS，服务端处理后按返回路由响应。
 
 **回答依据 · 2026-12-27**
 
@@ -15,9 +21,9 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-second-round-2923110/)
 
-## 167　ARP 解决哪一段寻址问题？
+### 167　ARP 解决哪一段寻址问题？
 
-**AI 参考回答**　在本地 IPv4 链路内把下一跳地址解析为 MAC。跨网段时查询网关而非远端主机。
+**简单 · AI 参考回答**　在本地 IPv4 链路内把下一跳地址解析为 MAC。跨网段时查询网关而非远端主机。
 
 **回答依据 · 2026-12-27**
 
@@ -28,9 +34,9 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-second-round-2923110/)
 
-## 180　单向传输 100ms、服务端处理 70ms，一次 HTTP 请求多久？
+### 180　单向传输 100ms、服务端处理 70ms，一次 HTTP 请求多久？
 
-**AI 参考回答**　已建连接、对称链路且忽略传输体积时约 270ms。新连接还需计算握手成本。
+**简单 · AI 参考回答**　已建连接、对称链路且忽略传输体积时约 270ms。新连接还需计算握手成本。
 
 **回答依据 · 2026-12-27**
 
@@ -41,9 +47,9 @@
 
 [科大讯飞 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/iflytek-agent-development-2918952/)
 
-## 416　进程和线程的资源隔离有何不同？
+### 416　进程和线程的资源隔离有何不同？
 
-**AI 参考回答**　进程通常拥有独立地址空间，同一进程的线程共享堆和文件描述符，各有栈与寄存器状态。
+**简单 · AI 参考回答**　进程通常拥有独立地址空间，同一进程的线程共享堆和文件描述符，各有栈与寄存器状态。
 
 **回答依据 · 2026-12-27**
 
@@ -54,9 +60,9 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
 
-## 417　为什么线程切换通常比跨进程切换便宜？
+### 417　为什么线程切换通常比跨进程切换便宜？
 
-**AI 参考回答**　同进程切换通常不换地址空间，能减少页表相关开销，但调度与缓存扰动仍存在。
+**简单 · AI 参考回答**　同进程切换通常不换地址空间，能减少页表相关开销，但调度与缓存扰动仍存在。
 
 **回答依据 · 2026-12-27**
 
@@ -67,9 +73,9 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
 
-## 418　内核态和用户态的边界是什么？
+### 418　内核态和用户态的边界是什么？
 
-**AI 参考回答**　处理器权限级别限制特权操作。用户程序通过系统调用等受控入口请求内核服务。
+**简单 · AI 参考回答**　处理器权限级别限制特权操作。用户程序通过系统调用等受控入口请求内核服务。
 
 **回答依据 · 2026-12-27**
 
@@ -80,9 +86,9 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
 
-## 419　TCP 建连为什么需要三次握手？
+### 419　TCP 建连为什么需要三次握手？
 
-**AI 参考回答**　客户端发 SYN，服务端用 SYN 加 ACK 确认客户端序号并给出自己的初始序号。第三次 ACK 让服务端知道自己的序号也被收到，避免把过期 SYN 当作已建连接。
+**简单 · AI 参考回答**　客户端发 SYN，服务端用 SYN 加 ACK 确认客户端序号并给出自己的初始序号。第三次 ACK 让服务端知道自己的序号也被收到，避免把过期 SYN 当作已建连接。
 
 **回答依据 · 2026-12-27**
 
@@ -93,61 +99,9 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
 
-## 420　TCP 拥塞控制如何调整发送速度？
+### 424　TCP 为什么会出现粘包和半包？
 
-**AI 参考回答**　按网络反馈调节拥塞窗口，典型过程包括慢启动、拥塞避免和丢包恢复，具体行为取决于算法。
-
-**回答依据 · 2026-12-27**
-
-- 官方文档与工程博客　[TCP 拥塞控制](https://www.rfc-editor.org/rfc/rfc5681.txt)
-- 开源实现　[Linux TCP](https://github.com/torvalds/linux/blob/v6.6/net/ipv4/tcp_input.c)
-- 论文与评测　[Linux TCP 传输基准](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/tcp_mmap.c)（测试选读）区分发送、接收与复制开销，用于对照字节流传输效果。
-- 国内开发实践　[JavaGuide 网络](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/other-network-questions.md)
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
-
-## 421　UDP 上怎样实现可靠传输？
-
-**AI 参考回答**　应用层增加包序号、确认、重传和去重，根据需求实现排序、流量控制与拥塞控制。可优先评估 QUIC，实时媒体则先判断过期数据是否值得重传。
-
-**回答依据 · 2026-12-27**
-
-- 官方文档与工程博客　[RFC9000 QUIC](https://www.rfc-editor.org/rfc/rfc9000.txt)
-- 开源实现　[quic-go ACK 和丢包](https://github.com/quic-go/quic-go/blob/master/internal/ackhandler/sent_packet_handler.go)
-- 论文与评测　[quic-go 重传测试](https://github.com/quic-go/quic-go/blob/master/internal/ackhandler/sent_packet_handler_test.go)（测试选读）检查丢包检测和确认处理。
-- 国内开发实践　[JavaGuide 网络](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/other-network-questions.md)
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
-
-## 422　epoll 怎样支持 I/O 多路复用？
-
-**AI 参考回答**　应用注册关注的文件描述符，内核维护就绪事件，等待调用批量返回可处理项。
-
-**回答依据 · 2026-12-27**
-
-- 官方文档与工程博客　[Linux epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)
-- 开源实现　[Linux eventpoll](https://github.com/torvalds/linux/blob/master/fs/eventpoll.c)
-- 论文与评测　[Linux epoll 唤醒测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c)（测试选读）对照不同等待者与就绪通知。
-- 国内开发实践　[JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
-
-## 423　零拷贝减少了哪些开销？
-
-**AI 参考回答**　以 sendfile 为例，数据可从内核文件缓存进入网络发送路径，减少用户态往返拷贝与系统调用。
-
-**回答依据 · 2026-12-27**
-
-- 官方文档与工程博客　[Linux sendfile](https://man7.org/linux/man-pages/man2/sendfile.2.html)
-- 开源实现　[Linux sendfile](https://github.com/torvalds/linux/blob/master/fs/read_write.c)
-- 论文与评测　[Linux splice 测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/splice/short_splice_read.sh)（测试选读）跨文件和管道传输要检查实际读取量。
-- 国内开发实践　[JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
-
-[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
-
-## 424　TCP 为什么会出现粘包和半包？
-
-**AI 参考回答**　TCP 提供字节流，不保留应用消息边界。接收方要按长度或分隔协议增量组帧。
+**简单 · AI 参考回答**　TCP 提供字节流，不保留应用消息边界。接收方要按长度或分隔协议增量组帧。
 
 **回答依据 · 2026-12-27**
 
@@ -158,9 +112,9 @@
 
 [度小满 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/duxiaoman-backend-first-round-2913246/)
 
-## 425　TCP 连接关闭后为何保留 TIME_WAIT？
+### 425　TCP 连接关闭后为何保留 TIME_WAIT？
 
-**AI 参考回答**　主动关闭端通常等待 2MSL，以重发最后的确认并让旧报文过期。若对端重发 FIN，仍能回复 ACK。
+**简单 · AI 参考回答**　主动关闭端通常等待 2MSL，以重发最后的确认并让旧报文过期。若对端重发 FIN，仍能回复 ACK。
 
 **回答依据 · 2026-12-27**
 
@@ -171,22 +125,9 @@
 
 [度小满 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/duxiaoman-backend-first-round-2913246/)
 
-## 426　写时复制为什么能节省内存？
+### 427　经典 WebSocket 如何通过 HTTP 升级连接？
 
-**AI 参考回答**　多个使用者先共享只读页面，有一方写入时才复制相应页面，避免提前复制全部数据。
-
-**回答依据 · 2026-12-27**
-
-- 官方文档与工程博客　[Linux clone](https://man7.org/linux/man-pages/man2/clone.2.html)
-- 开源实现　[Linux fork](https://github.com/torvalds/linux/blob/master/kernel/fork.c)
-- 论文与评测　[Linux 写时复制自测](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/mm/cow.c)（测试选读）检查映射共享与私有写入的隔离行为。
-- 国内开发实践　[JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
-
-[度小满 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/duxiaoman-backend-first-round-2913246/)
-
-## 427　经典 WebSocket 如何通过 HTTP 升级连接？
-
-**AI 参考回答**　客户端以 HTTP/1.1 发起 Upgrade 握手，服务端验证后返回 101 和确认字段，之后交换双向帧。
+**简单 · AI 参考回答**　客户端以 HTTP/1.1 发起 Upgrade 握手，服务端验证后返回 101 和确认字段，之后交换双向帧。
 
 **回答依据 · 2026-12-27**
 
@@ -197,9 +138,9 @@
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
 
-## 428　为什么登录系统分 Access Token 和 Refresh Token？
+### 428　为什么登录系统分 Access Token 和 Refresh Token？
 
-**AI 参考回答**　短期访问凭证用于日常请求，刷新凭证只用于续期，可独立轮换、撤销和保护。
+**简单 · AI 参考回答**　短期访问凭证用于日常请求，刷新凭证只用于续期，可独立轮换、撤销和保护。
 
 **回答依据 · 2026-12-27**
 
@@ -210,9 +151,9 @@
 
 [美团 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/meituan-fullstack-intern-first-round-2924710/)
 
-## 429　进程之间有哪些通信方式？
+### 429　进程之间有哪些通信方式？
 
-**AI 参考回答**　本机可用管道、消息队列、共享内存和 Unix 域套接字，跨机器通常用网络套接字。
+**简单 · AI 参考回答**　本机可用管道、消息队列、共享内存和 Unix 域套接字，跨机器通常用网络套接字。
 
 **回答依据 · 2026-12-27**
 
@@ -223,9 +164,9 @@
 
 [水滴公司 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shuidi-ai-fullstack-first-round-2930334/)
 
-## 430　管道通信有什么特点？
+### 430　管道通信有什么特点？
 
-**AI 参考回答**　匿名管道通常提供单向字节流，缓冲容量有限，读写需要处理阻塞与关闭，常用于有亲缘关系的进程。
+**简单 · AI 参考回答**　匿名管道通常提供单向字节流，缓冲容量有限，读写需要处理阻塞与关闭，常用于有亲缘关系的进程。
 
 **回答依据 · 2026-12-27**
 
@@ -236,9 +177,9 @@
 
 [水滴公司 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shuidi-ai-fullstack-first-round-2930334/)
 
-## 431　TCP 的可靠传输等于通信安全吗？
+### 431　TCP 的可靠传输等于通信安全吗？
 
-**AI 参考回答**　序号、确认和重传用于可靠交付，不能单独保证身份认证和保密性。敏感传输应使用 TLS。
+**简单 · AI 参考回答**　序号、确认和重传用于可靠交付，不能单独保证身份认证和保密性。敏感传输应使用 TLS。
 
 **回答依据 · 2026-12-27**
 
@@ -249,9 +190,9 @@
 
 [水滴公司 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/shuidi-ai-fullstack-first-round-2930334/)
 
-## 432　RPC 把一次远程调用拆成哪些步骤？
+### 432　RPC 把一次远程调用拆成哪些步骤？
 
-**AI 参考回答**　客户端序列化请求并选择服务实例，网络传输后服务端分派执行，再返回结果。需处理超时与失败。
+**简单 · AI 参考回答**　客户端序列化请求并选择服务实例，网络传输后服务端分派执行，再返回结果。需处理超时与失败。
 
 **回答依据 · 2026-12-27**
 
@@ -262,9 +203,39 @@
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-first-2949341/)
 
-## 794　内部服务该选 HTTP 接口还是 RPC 框架？
+<a name="medium"></a>
 
-**AI 参考回答**　先区分传输与调用抽象，RPC 也能走 HTTP。跨团队开放接口看兼容性，强契约内部调用看代码生成和治理。
+## 中等 · 3 题
+
+### 422　epoll 怎样支持 I/O 多路复用？
+
+**中等 · AI 参考回答**　应用注册关注的文件描述符，内核维护就绪事件，等待调用批量返回可处理项。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Linux epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)
+- 开源实现　[Linux eventpoll](https://github.com/torvalds/linux/blob/master/fs/eventpoll.c)
+- 论文与评测　[Linux epoll 唤醒测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c)（测试选读）对照不同等待者与就绪通知。
+- 国内开发实践　[JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
+
+### 426　写时复制为什么能节省内存？
+
+**中等 · AI 参考回答**　多个使用者先共享只读页面，有一方写入时才复制相应页面，避免提前复制全部数据。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Linux clone](https://man7.org/linux/man-pages/man2/clone.2.html)
+- 开源实现　[Linux fork](https://github.com/torvalds/linux/blob/master/kernel/fork.c)
+- 论文与评测　[Linux 写时复制自测](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/mm/cow.c)（测试选读）检查映射共享与私有写入的隔离行为。
+- 国内开发实践　[JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
+
+[度小满 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/duxiaoman-backend-first-round-2913246/)
+
+### 794　内部服务该选 HTTP 接口还是 RPC 框架？
+
+**中等 · AI 参考回答**　先区分传输与调用抽象，RPC 也能走 HTTP。跨团队开放接口看兼容性，强契约内部调用看代码生成和治理。
 
 **回答依据 · 2026-12-27**
 
@@ -275,9 +246,52 @@
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-938174888861253632/)
 
-## 967　WebRTC 的实时媒体链路由哪些部分组成？
+<a name="hard"></a>
 
-**AI 参考回答**　信令交换会话信息，ICE 选择路径，DTLS-SRTP 保护媒体，RTP 与 RTCP 承载数据及质量反馈。
+## 困难 · 5 题
+
+### 420　TCP 拥塞控制如何调整发送速度？
+
+**困难 · AI 参考回答**　按网络反馈调节拥塞窗口，典型过程包括慢启动、拥塞避免和丢包恢复，具体行为取决于算法。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[TCP 拥塞控制](https://www.rfc-editor.org/rfc/rfc5681.txt)
+- 开源实现　[Linux TCP](https://github.com/torvalds/linux/blob/v6.6/net/ipv4/tcp_input.c)
+- 论文与评测　[Linux TCP 传输基准](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/tcp_mmap.c)（测试选读）区分发送、接收与复制开销，用于对照字节流传输效果。
+- 国内开发实践　[JavaGuide 网络](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/other-network-questions.md)
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
+
+### 421　UDP 上怎样实现可靠传输？
+
+**困难 · AI 参考回答**　应用层增加包序号、确认、重传和去重，根据需求实现排序、流量控制与拥塞控制。可优先评估 QUIC，实时媒体则先判断过期数据是否值得重传。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[RFC9000 QUIC](https://www.rfc-editor.org/rfc/rfc9000.txt)
+- 开源实现　[quic-go ACK 和丢包](https://github.com/quic-go/quic-go/blob/master/internal/ackhandler/sent_packet_handler.go)
+- 论文与评测　[quic-go 重传测试](https://github.com/quic-go/quic-go/blob/master/internal/ackhandler/sent_packet_handler_test.go)（测试选读）检查丢包检测和确认处理。
+- 国内开发实践　[JavaGuide 网络](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/other-network-questions.md)
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
+
+### 423　零拷贝减少了哪些开销？
+
+**困难 · AI 参考回答**　以 sendfile 为例，数据可从内核文件缓存进入网络发送路径，减少用户态往返拷贝与系统调用。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Linux sendfile](https://man7.org/linux/man-pages/man2/sendfile.2.html)
+- 开源实现　[Linux sendfile](https://github.com/torvalds/linux/blob/master/fs/read_write.c)
+- 论文与评测　[Linux splice 测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/splice/short_splice_read.sh)（测试选读）跨文件和管道传输要检查实际读取量。
+- 国内开发实践　[JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)
+
+[字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-volcano-engine-agent-autumn-first-round-2923108/)
+
+### 967　WebRTC 的实时媒体链路由哪些部分组成？
+
+**困难 · AI 参考回答**　信令交换会话信息，ICE 选择路径，DTLS-SRTP 保护媒体，RTP 与 RTCP 承载数据及质量反馈。
 
 **回答依据 · 2026-12-27**
 
@@ -288,9 +302,9 @@
 
 [京东 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jd-llm-algorithm-934254714856669184/)
 
-## 968　WebRTC 前向纠错挤占带宽时怎样优化？
+### 968　WebRTC 前向纠错挤占带宽时怎样优化？
 
-**AI 参考回答**　依据丢包、往返时间和可用码率动态调整冗余比例，留出媒体预算，并比较卡顿和恢复率。
+**困难 · AI 参考回答**　依据丢包、往返时间和可用码率动态调整冗余比例，留出媒体预算，并比较卡顿和恢复率。
 
 **回答依据 · 2026-12-27**
 
