@@ -46,3 +46,26 @@ writeFileSync('README.md',intro);
 writeFileSync('guide/README.md',intro.replaceAll('](guide/',']('));
 writeFileSync('guide/sources.md',links+'\n部分原帖检索线索来自 [Agent Interview Hub](https://github.com/Zchary1106/agent-interview-hub) 和 [Agent 岗位面试题解](https://github.com/yimengyisheng/agent-interview-qa)。\n');
 console.log(rows.length,all.length,cats.length);
+
+const {tracks,quick}=JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
+const picked=tracks.flatMap(t=>t[2]);
+assert.equal(new Set(picked).size,65);
+assert.equal(new Set(quick).size,15);
+assert(quick.every(id=>picked.includes(id)));
+assert(tracks.every(t=>t[2].some(id=>quick.includes(id))));
+assert.equal(new Set(picked.map(id=>rows[id-1].s)).size,20);
+let guide='# Agent 工程师面试精选\n\n从 20 篇社区帖子选出 65 道题，按工程场景串联。除注明同一篇的案例外，分组为编辑编排，不代表面试顺序或出现频率。回答由 AI 撰写。\n\n## 考前速刷 15 题\n\n';
+for(const id of quick)guide+='- ['+rows[id-1].q+'](#pick'+id+')\n';
+for(const [name,focus,ids] of tracks){
+ guide+='\n## '+name+'\n\n'+focus+'\n';
+ for(const id of ids){
+  const r=rows[id-1],s=sources[r.s];
+  assert.equal(s.kind,'社区帖子');
+  guide+='\n<a name="pick'+id+'"></a>\n\n### '+id+' · '+r.q+'\n\n'+r.a+'\n\n['+s.name+' · '+label(s)+']('+s.url+')\n';
+ }
+}
+writeFileSync('guide/selected.md',guide);
+for(const path of ['README.md','guide/README.md']){
+ const prefix=path==='README.md'?'guide/':'';
+ writeFileSync(path,readFileSync(path,'utf8').replace('## 按考点复习','## 从这里开始\n\n[考前速刷 15 题与精选 65 题]('+prefix+'selected.md) · 从 20 篇社区帖子中选取可追溯、有工程取舍的题，按 10 组场景练习。网页默认打开精选，可切换至完整题库。\n\n## 按考点复习'));
+}

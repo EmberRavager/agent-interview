@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent Atlas · 国内 Agent 面试题库</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -43,8 +43,10 @@
 <button class="primary" id="practice">随机练习 10 题　→</button>
 </section>
 <section id="browse">
+<div class="routes"><button data-route="pick">精选 65</button><button data-route="quick">考前速刷 15</button><button data-route="">完整题库 500</button></div>
+<div id="trackbar"><select id="track" aria-label="精选分组"><option value="">全部 10 组</option></select><span id="hint"></span></div>
 <div class="filters"><label><span id="glass"></span><input id="query" type="search" placeholder="搜索题目、公司或关键词" aria-label="搜索"><kbd>/</kbd></label>
-<select id="scope" aria-label="收录范围"><option value="">全部题目</option><option value="new">本期新增</option><option>社区帖子</option><option>面经整理</option></select>
+<select id="scope" aria-label="收录范围"><option value="">全部来源</option><option value="new">本期新增</option><option>社区帖子</option><option>面经整理</option></select>
 <select id="company" aria-label="公司"></select>
 <select id="topic" aria-label="专题"></select></div>
 <div class="line"><h2 id="heading"></h2><button id="expand">展开全部答案</button></div>
@@ -54,5 +56,5 @@
 <footer>来源包括牛客、LINUX DO 原帖及面灵面经二次整理，AI 简答仅供参考。<a href="https://github.com/EmberRavager/agent-interview/issues/new">反馈纠错 ↗</a></footer>
 </main></div>
 <dialog><div id="session"></div></dialog>
-<script src="bank.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="bank.js?v=4"></script><script src="app.js?v=4"></script>
 </body></html>

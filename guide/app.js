@@ -1,5 +1,25 @@
 const $ = id=>document.getElementById(id);
-const {rows,cats,sources}=bank;
+const {rows,cats,sources,tracks,quick}=bank;
+const picks=tracks.flatMap(t=>t[2]);
+const byId=new Map(rows.map(r=>[r.id,r]));
+const track=$('track');
+tracks.forEach(([name],i)=>track.add(new Option((i+1)+' · '+name,i)));
+let route='pick';
+function setRoute(value){
+ route=value;track.value='';scope.value='';company.value='';topic.value=-1;
+ cat=-1;view=0;post='';query.value='';opened.clear();page(false);render();
+}
+function routeRows(){
+ document.querySelectorAll('[data-route]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.route===route)));
+ $('trackbar').hidden=!route;
+ track.hidden=route!=='pick';
+ scope.hidden=!!route;
+ $('hint').textContent=route==='quick'?'覆盖 10 组的关键问题。每题先口述，再展开核对。':'来自 20 篇社区帖子，按考点串联追问。';
+ const active=track.value===''?picks:tracks[+track.value][2];
+ return route?(route==='quick'?quick:active).map(n=>byId.get(n)):rows;
+}
+track.onchange=()=>{opened.clear();company.value=query.value='';topic.value=cat=-1;render()};
+
 const paths=[
 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
 'M6 3h12v18l-6-4-6 4z',
@@ -36,7 +56,7 @@ function sidebar(){
  $('stats').textContent='已掌握 '+total+' / '+rows.length;
  $('pct').textContent=pct+'%';
  document.querySelector('.ring').style.setProperty('--pct',pct+'%');
- $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(view===i&&!post&&cat<0&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
+ $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(!route&&view===i&&!post&&cat<0&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
  $('topics').innerHTML=cats.map((s,i)=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+s+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('');
 }
 function answer(r){
@@ -45,16 +65,18 @@ function answer(r){
 }
 function render(){
  const term=query.value.trim().toLowerCase();
- filtered=rows.filter(r=>match(r,view)&&(!scope.value||(scope.value==='new'?r.id>100:sources[r.s].kind===scope.value))&&(!post||post===r.s)&&(cat<0||cat===r.c)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ filtered=routeRows().filter(r=>match(r,view)&&(!scope.value||(scope.value==='new'?r.id>100:sources[r.s].kind===scope.value))&&(!post||post===r.s)&&(cat<0||cat===r.c)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
  sidebar();
- $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':cat>=0?cats[cat]:views[view])+'<span>'+filtered.length+' 题</span>';
+ $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':cat>=0?cats[cat]:route==='pick'?'精选面试题':route==='quick'?'考前速刷':views[view])+'<span>'+filtered.length+' 题</span>';
  $('expand').hidden=!filtered.length;
  $('expand').textContent=filtered.every(r=>opened.has(r.id))?'收起全部答案':'展开全部答案';
  $('practice').disabled=!filtered.length;
  $('practice').textContent=filtered.length?'随机练习 '+Math.min(filtered.length,10)+' 题　→':'暂无可练题目';
- $('list').innerHTML=filtered.map(r=>{
+ $('list').innerHTML=filtered.map((r,i)=>{
   const show=opened.has(r.id),d=data[r.id]||{};
-  return '<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
+  const group=route==='pick'&&tracks.find(t=>t[2].includes(r.id));
+  const banner=group&&(!i||!group[2].includes(filtered[i-1].id))?'<div class="group"><strong>'+String(tracks.indexOf(group)+1).padStart(2,'0')+'　'+group[0]+'</strong><div>'+group[1]+'</div></div>':'';
+  return banner+'<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
  }).join('')||'<div class="empty">这里暂时没有题目。<button data-view="0">返回全部题目</button></div>';
 }
 function page(feed){
@@ -64,10 +86,10 @@ function page(feed){
  $('posts').classList.toggle('active',feed);
 }
 function reset(v=0,c=-1,s='',feed=false){
- view=v;cat=c;post=s;topic.value=cat;scope.value=company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
+ route='';track.value='';view=v;cat=c;post=s;topic.value=cat;scope.value=company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
 }
 $('links').innerHTML=Object.entries(sources).sort((a,b)=>Number(a[1].kind==='面经整理')-Number(b[1].kind==='面经整理')).map(([s,x])=>'<div class="source"><a target="_blank" rel="noopener" href="'+x.url+'"><small>'+label(s)+' · '+x.name+'</small>'+x.title+' ↗</a><button data-source="'+s+'">'+rows.filter(r=>r.s===s).length+' 题 →</button></div>').join('');
-$('library').onclick=()=>reset();
+$('library').onclick=()=>setRoute('pick');
 $('posts').onclick=()=>reset(0,-1,'',true);
 scope.onchange=()=>{post='';render()};
 company.onchange=()=>{post='';render()};
@@ -87,6 +109,7 @@ $('practice').onclick=()=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
+ if('route'in d)setRoute(d.route);
  if('view'in d)reset(+d.view);
  if('cat'in d)reset(0,+d.cat);
  if(d.source)reset(0,-1,d.source);

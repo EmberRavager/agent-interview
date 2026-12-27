@@ -34,3 +34,14 @@ dialog{width:min(560px,94vw);padding:24px;color:inherit;max-height:90dvh;overflo
 #scope{max-width:145px}
 @media(max-width:960px){.filters{flex-wrap:wrap;gap:7px}.filters label{flex-basis:100%}#scope,#company,#topic{flex:1;min-width:0;max-width:none;padding:0 5px;font-size:12px}}
 @media(max-width:450px){#hero p{letter-spacing:-.35px}.meta{row-gap:4px}.t10,.t12,.t14{background:#e5f7f3;color:#147766}}
+
+.routes{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:14px 0}
+.routes button{padding:10px 0;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+.routes button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+#trackbar:not([hidden]){display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+#track{max-width:100%;height:39px}
+.group{background:#edf3ff;padding:14px 20px;color:#415778;font-size:13px;border-block:1px solid #d8e5fc}
+.group strong{font-size:16px;color:#2047a3}
+.group div{margin-top:4px}
+[hidden]{display:none!important}
+@media(max-width:680px){.routes{gap:0;justify-content:space-between;font-size:13px}#trackbar:not([hidden]){gap:6px}#track{width:100%}.group{padding:12px}.group strong{font-size:15px}}
