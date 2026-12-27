@@ -1,139 +1,37 @@
-# 04 · Agent Runtime 与 Durable Execution
+# 任务恢复与并发写入
 
-> 目标：从“会调用模型”升级到“能实现一个可恢复、可扩展的 Agent Runtime”。
+第 01 期 · [分类目录](README.md) · [全部题目](09_interview_roadmap.md)
 
-## 1. Run 和 Job 为什么要分开
+<a name="q13"></a>
 
-```text
-Run = 用户视角的一次任务
-Job = 为推进 Run 而产生的一次可调度执行
-```
+## 13　创建工单超时，重启后能直接再建一张吗？
 
-一个 Run 可能经历多个 Job：首次执行、工具完成后的 resume、人工审批后的 resume、失败重试等。
+**AI 参考回答**　先按发送前保存的业务请求号查工单。已创建就补记结果，支持幂等时可用原键重试。若查询有延迟且无法去重，先对账，避免重复创建。
 
-这样可以避免把一次长任务绑定在单个进程生命周期上。
+[题源 · Agent Interview Hub 第 25 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E7%8A%B6%E6%80%81%E4%B8%8E%E6%81%A2%E5%A4%8D%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L15)
 
-## 2. 推荐状态机
+<a name="q14"></a>
 
-```text
-PENDING
-  ↓
-RUNNING
-  ├─ WAITING_TOOL
-  ├─ WAITING_INPUT
-  ├─ WAITING_APPROVAL
-  ├─ RETRYING
-  └─ PAUSED
-  ↓
-SUCCEEDED / FAILED / CANCELLED / TIMED_OUT
-```
+## 14　旧 Worker 卡住后又恢复了，怎么防止它覆盖新结果？
 
-状态必须可持久化，不能只放内存。
+**AI 参考回答**　每次接管都递增租约编号，写入时由存储层原子校验编号和租约有效性。旧编号写入失败就停止执行。外部操作还需单独做幂等。
 
-## 3. Durable Execution
+[题源 · Agent Interview Hub 第 28 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E7%8A%B6%E6%80%81%E4%B8%8E%E6%81%A2%E5%A4%8D%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L96)
 
-核心目标：
+<a name="q15"></a>
 
-> 任务执行到第 N 步机器挂了，恢复时从正确边界继续，而不是从头重跑。
+## 15　第六步执行时进程崩了，如何判断从哪里继续？
 
-需要：
+**AI 参考回答**　读取持久化的步骤记录，复用已完成步骤的输出。第六步若可能已产生外部影响，先查回执，再决定补记、重试或人工核对。
 
-- checkpoint
-- deterministic step boundary
-- execution ledger
-- resume token / generation
-- persisted state
-- idempotent side effects
+[题源 · Agent Interview Hub 第 34 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E7%8A%B6%E6%80%81%E4%B8%8E%E6%81%A2%E5%A4%8D%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L258)
 
-## 4. Checkpoint 存什么
+<a name="q16"></a>
 
-至少包括：
+## 16　用户点了取消，为什么后台还可能继续执行？
 
-- config snapshot
-- current step / turn
-- relevant context state
-- tool call state
-- completed side effects
-- budget usage
-- pending approval / input
-- retry metadata
+**AI 参考回答**　取消信号到达前，请求可能已经发出。先持久化取消意图，禁止调度新步骤，再通知下游取消。已受理的动作要查最终状态，必要时补偿。
 
-不要简单序列化整个 Python 对象图作为唯一恢复机制。
+[题源 · Agent Interview Hub 第 33 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E7%8A%B6%E6%80%81%E4%B8%8E%E6%81%A2%E5%A4%8D%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L231)
 
-## 5. Worker Queue
-
-典型结构：
-
-```text
-API → Run Store → Job Queue → Worker Pool → Runtime
-```
-
-Worker 领取任务时关注：
-
-- atomic claim
-- lease
-- heartbeat
-- visibility timeout
-- retry count
-- dead letter
-
-## 6. Lease 与 Fencing Token
-
-Lease 解决“谁当前拥有任务”；Fencing Token 解决“旧 Worker 复活后继续写”的问题。
-
-每次重新领取任务生成更大的 generation/token，写状态时校验 token，只允许最新 owner 写入。
-
-## 7. Exactly-once 怎么回答
-
-不要轻易说“实现 exactly-once execution”。分布式环境更现实的是：
-
-```text
-at-least-once execution
-+ idempotency
-+ deduplication
-= exactly-once effect（业务效果尽量一次）
-```
-
-## 8. Cancellation
-
-取消不是改一个数据库状态就结束。
-
-需要传播到：
-
-- model request
-- tool call
-- sandbox process
-- child job
-- downstream task
-
-同时避免已完成副作用被错误“回滚”。
-
-## 9. Backpressure
-
-1000 个请求同时进来，不等于要立刻启动 1000 个模型调用。
-
-需要：
-
-- admission control
-- queue limit
-- tenant quota
-- concurrency limit
-- priority / fairness
-- rate limit
-- degradation
-
-## 10. 高频面试题
-
-1. Run 和 Job 为什么分开？
-2. 长任务如何 checkpoint / resume？
-3. Worker 挂了怎么恢复？
-4. Lease 和 heartbeat 有什么区别？
-5. Fencing Token 解决什么问题？
-6. 如何避免重复消费造成副作用？
-7. exactly-once 为什么难？
-8. 1000 个 Agent 请求同时提交怎么办？
-9. SSE 断开后为什么 Run 不应该停止？
-
-## 11. 学完标准
-
-你应该能画出一套 `Run + Job + Queue + Worker + Checkpoint + Ledger + Lease + Resume` 架构，并解释每个失败场景如何恢复。
+[下一组 · Coding Agent 与研发实践](05_harness_coding_agents.md)

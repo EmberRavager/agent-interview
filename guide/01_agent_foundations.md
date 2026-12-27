@@ -1,113 +1,37 @@
-# 01 · Agent 基础与模型能力
+# Agent 设计与多智能体
 
-> 目标：理解 2026 年的 Agent 到底是什么，不再从框架名和 Pattern 名开始学习。
+第 01 期 · [分类目录](README.md) · [全部题目](09_interview_roadmap.md)
 
-## 1. Agent 的最小定义
+<a name="q01"></a>
 
-Agent = **模型决策 + 状态 + 工具 + 执行循环 + 停止条件**。
+## 01　退款审批流程固定，还需要 Agent 吗？
 
-```text
-Input
-  ↓
-Build Context
-  ↓
-Model decides
-  ├─ final answer → stop
-  └─ tool call
-       ↓
-    execute tool
-       ↓
-    append observation
-       ↓
-    next turn
-```
+**AI 参考回答**　规则明确的金额校验、审批和退款由代码执行。只有读懂自由文本、补问缺失信息等步骤需要模型判断，这样每次退款都能追溯。
 
-普通 Chat Completion 主要完成一次生成；Agent Runtime 则要管理多轮决策、动作和状态。
+[题源 · Agent Interview Questions 第 1 题](https://github.com/oujingzhou/agent-interview-questions/blob/9b5656e2a366b34d3cc8ca47a5dfd65ef03f8ff5/README.md#L47)
 
-## 2. 2026 年模型能力重点
+<a name="q02"></a>
 
-必须理解：
+## 02　一个模型能兼任多个角色，什么时候值得拆成多 Agent？
 
-- reasoning / non-reasoning model
-- structured outputs
-- tool calling
-- multimodal input
-- long context
-- prompt caching
-- streaming
-- model routing
-- latency / cost / quality trade-off
+**AI 参考回答**　先用单 Agent 做基线。子任务能独立验收、需要不同权限或可并行时再拆，比较同一批任务的成功率、耗时和成本，算上协调开销。
 
-不需要死背模型发布日期和榜单。
+[题源 · Agent 岗位面试题解 第 3 题](https://github.com/yimengyisheng/agent-interview-qa/blob/d4ab317d71dba3afd3aca69b45a6b1f2b1eb4cac/docs/01-agent-architecture.md#L25)
 
-## 3. ReAct 还重要吗？
+<a name="q03"></a>
 
-重要的是思想，不是模板。
+## 03　Agent 换着关键词查同一件事，怎样让它停下来？
 
-ReAct 的核心是：
+**AI 参考回答**　比较最近几轮新增的证据和任务进度。连续无进展就换数据源或向用户澄清，达到时间或费用上限时停止，并说明还缺什么。
 
-```text
-reason → act → observe → continue
-```
+[题源 · Agent Interview Questions 第 6 题](https://github.com/oujingzhou/agent-interview-questions/blob/9b5656e2a366b34d3cc8ca47a5dfd65ef03f8ff5/README.md#L199)
 
-现在很多模型和 SDK 已经原生支持工具循环，因此不需要手写一大段 `Thought/Action/Observation` Prompt。面试时应强调：**Pattern 是控制流思想，Runtime 才是工程实现。**
+<a name="q04"></a>
 
-## 4. Planner 要不要单独存在？
+## 04　模型说任务完成了，系统凭什么相信它？
 
-不是默认需要。
+**AI 参考回答**　把目标写成可检查的条件。例如订票要查订单号、乘客和出票状态。缺少回执时保留待核验状态，不能只看模型最后一句话。
 
-优先级：
+[题源 · Agent Interview Questions 第 5 题](https://github.com/oujingzhou/agent-interview-questions/blob/9b5656e2a366b34d3cc8ca47a5dfd65ef03f8ff5/README.md#L185)
 
-1. 单模型直接决策
-2. 必要时生成短计划
-3. 复杂长任务再拆 Planner / Executor
-4. 真有独立领域或安全边界时再考虑 Multi-Agent
-
-## 5. Structured Output 为什么重要
-
-生产系统不要依赖“模型大概会输出 JSON”。
-
-需要：
-
-- schema validation
-- enum / required fields
-- parse failure handling
-- retry with correction
-- versioned contract
-
-## 6. Agent Loop 的关键边界
-
-必须限制：
-
-- `max_turns`
-- token budget
-- time budget
-- tool call budget
-- cost budget
-- recursion / delegation depth
-
-否则 Agent 很容易进入无限循环或成本失控。
-
-## 7. Streaming 的正确理解
-
-Streaming 是交互通道，不应该成为任务生命周期本身。
-
-```text
-Run lifecycle ≠ SSE connection lifecycle
-```
-
-SSE 断开后，长任务通常应该继续运行；客户端重新连接后通过事件回放或状态查询恢复观察。
-
-## 8. 高频面试题
-
-1. Agent 和 Chatbot 的本质区别是什么？
-2. Agent Loop 怎么设计？
-3. ReAct 现在还有没有必要？
-4. 为什么要限制 max turns？
-5. Structured Output 为什么比自然语言解析可靠？
-6. Streaming 为什么不能和任务生命周期绑定？
-7. Planner 什么时候需要、什么时候是过度设计？
-
-## 9. 学完标准
-
-你应该能不用 LangChain / CrewAI，自己写出一个包含 `model → tool → observation → next turn` 的最小 Agent Runtime。
+[下一组 · 上下文、记忆与 RAG](02_context_engineering.md)

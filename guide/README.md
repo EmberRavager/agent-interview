@@ -1,50 +1,26 @@
-# Agent Engineering Handbook · 2026
+# Agent 面试题精选
 
-> 更新时间：2026-09-03
+定期检索 GitHub、公开面经和技术社区里的 AI Agent 面试题。按考点去重，保留题目出处，每道题下面给一段适合面试口述的 AI 参考回答。
 
-这套资料已经完全重构，不再保留旧的“150+ 面试题百科”结构。
+**第 01 期 · 2026-12-27**　从 3 个公开 GitHub 题库选编 32 题，分为 8 类。题干按考点改写，场景细节有调整。答案由 AI 独立撰写，供复习讨论。
 
-## 学习地图
+[在线搜索与自测](https://emberravager.github.io/agent-interview/guide/) · [全部题目索引](09_interview_roadmap.md) · [选题说明与来源](00_overview.md)
 
-```text
-01 Agent Foundations
-        ↓
-02 Context Engineering
-        ↓
-03 Tools / MCP / Skills / A2A
-        ↓
-04 Runtime / Durable Execution
-        ↓
-05 Harness / Coding / Computer Use
-        ↓
-06 Safety / Permission / HITL
-        ↓
-07 Observability / Evals
-        ↓
-08 Production System Design
-        ↓
-09 Interview Roadmap
-```
+## 按主题复习
 
-## 章节入口
+| 分类 | 题号 | 试答一题 |
+| --- | --- | --- |
+| [Agent 设计与多智能体](01_agent_foundations.md) | 01–04 | 退款审批流程固定，还需要 Agent 吗？ |
+| [上下文、记忆与 RAG](02_context_engineering.md) | 05–08 | 知识库能搜到意思相近的段落，却找不到具体型号，怎么改？ |
+| [工具调用、MCP 与 Skills](03_tools_protocols.md) | 09–12 | 工具参数完全符合 JSON Schema，为什么还要拦截？ |
+| [任务恢复与并发写入](04_runtime_durable_execution.md) | 13–16 | 用户点了取消，为什么后台还可能继续执行？ |
+| [Coding Agent 与研发实践](05_harness_coding_agents.md) | 17–20 | Coding Agent 改完文件以后，下一轮依据什么行动？ |
+| [权限、审批与数据隔离](06_safety_permission_hitl.md) | 21–24 | 用户批准发邮件后，模型又换了收件人，原批准还有效吗？ |
+| [评测与故障归因](07_observability_evals.md) | 25–28 | 简历写准确率从 70% 升到 90%，面试官会要哪些证据？ |
+| [流式交互、容量与成本](08_production_system_design.md) | 29–32 | 怎样降低 Agent 成本，又能证明效果没变差？ |
 
-- [00 · 总览](00_overview.md)
-- [01 · Agent 基础与模型能力](01_agent_foundations.md)
-- [02 · Context Engineering](02_context_engineering.md)
-- [03 · Tools、MCP、Skills 与 A2A](03_tools_protocols.md)
-- [04 · Agent Runtime 与 Durable Execution](04_runtime_durable_execution.md)
-- [05 · Harness、Coding Agent 与 Computer Use](05_harness_coding_agents.md)
-- [06 · Safety、Permission 与 HITL](06_safety_permission_hitl.md)
-- [07 · Observability、Tracing 与 Evals](07_observability_evals.md)
-- [08 · Production System Design](08_production_system_design.md)
-- [09 · 2026 面试路线与技术雷达](09_interview_roadmap.md)
+## 更新计划
 
-## 学习原则
+计划每两周检索一次公开资料。优先收录有具体场景、能区分不同解法的问题。重复考点合并，新追问补入原题，修订时记录日期与出处。各期保留独立版本，方便回看。
 
-1. 先理解控制流和系统边界，再学框架 API。
-2. RAG、Multi-Agent、Fine-tuning 都不是默认中心。
-3. Tool 必须和权限、幂等、重试、审计一起学。
-4. 长任务必须考虑 checkpoint / resume。
-5. Coding / Browser Agent 必须强调 sandbox 与 verification。
-6. 所有线上失败都应该进入 Eval Flywheel。
-7. 最终用 completion rate、latency、cost、reliability 和 safety 衡量系统。
+欢迎[提交面试题或纠错](https://github.com/EmberRavager/agent-interview/issues/new)。请附岗位、题意、追问或公开链接，隐去个人和公司保密信息。

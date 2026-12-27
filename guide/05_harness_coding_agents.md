@@ -1,139 +1,37 @@
-# 05 · Harness、Coding Agent 与 Computer Use
+# Coding Agent 与研发实践
 
-> 目标：理解 2026 年高自治 Agent 的关键不只是模型，而是模型之外的 Harness。
+第 01 期 · [分类目录](README.md) · [全部题目](09_interview_roadmap.md)
 
-## 1. Harness Engineering
+<a name="q17"></a>
 
-Harness = Agent 工作环境 + 规则 + 工具 + 验证 + 恢复机制。
+## 17　Coding Agent 改完文件以后，下一轮依据什么行动？
 
-典型组成：
+**AI 参考回答**　读取变更差异，执行与需求相关的测试，再依据失败信息定位原因。满足验收条件就结束，多次修复无进展时保留现场并报告阻塞点。
 
-```text
-repo / workspace instructions
-+ skills
-+ tools
-+ sandbox
-+ filesystem
-+ shell
-+ browser
-+ tests / lint / build
-+ checkpoints
-+ progress artifacts
-+ session handoff
-```
+[题源 · Agent 岗位面试题解 第 2 题](https://github.com/yimengyisheng/agent-interview-qa/blob/d4ab317d71dba3afd3aca69b45a6b1f2b1eb4cac/docs/02-ai-coding-tools.md#L18)
 
-高质量 Harness 能显著减少模型迷路、重复搜索和无验证修改。
+<a name="q18"></a>
 
-## 2. Coding Agent 的闭环
+## 18　AI 写的代码测试全绿，Review 时还看什么？
 
-```text
-Understand
-→ Search
-→ Read
-→ Plan
-→ Edit
-→ Test
-→ Inspect failure
-→ Repair
-→ Review diff
-```
+**AI 参考回答**　先核对需求和实际改动范围，再查权限边界、异常路径和数据兼容性。特别检查测试是否也被改弱，用独立用例复现原问题。
 
-关键不在“一次生成正确代码”，而在持续执行和验证。
+[题源 · Agent 岗位面试题解 第 3 题](https://github.com/yimengyisheng/agent-interview-qa/blob/d4ab317d71dba3afd3aca69b45a6b1f2b1eb4cac/docs/03-ai-workflow.md#L19)
 
-## 3. Repository Instructions
+<a name="q19"></a>
 
-Coding Agent 需要明确项目级约束：
+## 19　让 AI 测试登录页面，看到成功提示就算通过吗？
 
-- architecture boundaries
-- commands
-- style / lint
-- test strategy
-- forbidden areas
-- dependency policy
-- definition of done
+**AI 参考回答**　还要验证登录后的受限页面能访问、刷新后状态正确，并补测错误密码和会话失效。测试账号和数据单独隔离，避免影响真实用户。
 
-AGENTS.md / repo instructions 的价值在于让不同 Agent 获取稳定的项目规则，而不是每轮重新 Prompt。
+[题源 · Agent 岗位面试题解 第 7 题](https://github.com/yimengyisheng/agent-interview-qa/blob/d4ab317d71dba3afd3aca69b45a6b1f2b1eb4cac/docs/03-ai-workflow.md#L51)
 
-## 4. Search Before Write
+<a name="q20"></a>
 
-大型代码库里，直接改代码通常是不可靠的。
+## 20　怎么证明 AI 编程真的节省了团队时间？
 
-建议：
+**AI 参考回答**　按任务类型和复杂度分组，对比从接单到合并的中位耗时，同时跟踪评审工时、返工和线上缺陷。样本太少时只报告观察结果。
 
-1. 找入口
-2. 找调用链
-3. 找 contract / schema
-4. 找类似实现
-5. 找 tests
-6. 再修改
+[题源 · Agent 岗位面试题解 第 5 题](https://github.com/yimengyisheng/agent-interview-qa/blob/d4ab317d71dba3afd3aca69b45a6b1f2b1eb4cac/docs/03-ai-workflow.md#L35)
 
-## 5. Sandbox
-
-Sandbox 至少考虑：
-
-- filesystem isolation
-- process isolation
-- network policy
-- resource quota
-- secret isolation
-- workspace snapshot
-- cleanup
-
-执行 Shell 的 Agent 本质上已经获得了“程序权限”，不能只靠 Prompt 约束。
-
-## 6. Browser / Computer Use
-
-Computer Use 的核心难点是：
-
-```text
-perception → grounding → action → verification
-```
-
-观察信号可能包括：
-
-- screenshot
-- DOM
-- accessibility tree
-- URL
-- focused element
-- page state
-
-## 7. Verification
-
-任何高价值动作都应该验证结果：
-
-- URL 是否变化
-- DOM 是否出现目标状态
-- toast 是否成功
-- 文件是否生成
-- 数据是否写入
-- test 是否通过
-
-“执行了 click”不是成功，“目标状态被验证”才是成功。
-
-## 8. Progress Artifact
-
-长任务不要只依赖上下文记忆。可以持久化：
-
-- todo / plan
-- completed steps
-- discovered facts
-- changed files
-- test results
-- unresolved blockers
-
-这对 compaction、handoff、resume 都很重要。
-
-## 9. 高频面试题
-
-1. Harness Engineering 是什么？
-2. Coding Agent 为什么要 Search Before Write？
-3. 怎么让 AI 写代码更可靠？
-4. Sandbox 应隔离什么？
-5. Browser Agent 的 grounding 为什么难？
-6. 为什么动作后验证很重要？
-7. 长 Coding Agent 如何跨 session 继续？
-
-## 10. 学完标准
-
-你应该能设计一个具备 workspace、shell、file edit、test、snapshot 和验证闭环的 Coding Agent Harness。
+[下一组 · 权限、审批与数据隔离](06_safety_permission_hitl.md)

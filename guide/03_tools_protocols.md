@@ -1,142 +1,37 @@
-# 03 · Tools、MCP、Skills 与 A2A
+# 工具调用、MCP 与 Skills
 
-> 目标：理解 Agent 如何安全、标准化地连接外部能力，以及 Tool、Skill、MCP、A2A 各自解决什么问题。
+第 01 期 · [分类目录](README.md) · [全部题目](09_interview_roadmap.md)
 
-## 1. Tool Calling 不是“函数名 + JSON”
+<a name="q09"></a>
 
-一个生产级 Tool 至少包含：
+## 09　Function Calling、MCP 和 Skill 在一次任务里各管什么？
 
-```text
-name
-+ description
-+ input schema
-+ output contract
-+ auth scope
-+ timeout
-+ retry policy
-+ idempotency policy
-+ side-effect level
-+ audit metadata
-```
+**AI 参考回答**　模型用 Function Calling 表达调用意图，应用可通过 MCP 发现和调用外部工具。Skill 封装某类任务的步骤与资源，例如按团队规范审查代码。
 
-## 2. Tool Schema 设计
+[题源 · Agent 岗位面试题解 第 5 题](https://github.com/yimengyisheng/agent-interview-qa/blob/d4ab317d71dba3afd3aca69b45a6b1f2b1eb4cac/docs/02-ai-coding-tools.md#L63)
 
-好的 schema：
+<a name="q10"></a>
 
-- 字段少而明确
-- enum 替代自由文本
-- required 清晰
-- description 描述业务含义
-- 不让模型生成服务器可以自己推导的字段
-- 副作用参数显式化
+## 10　工具从 10 个涨到 1000 个，每轮都要把说明发给模型吗？
 
-Tool 选错或参数错，很多时候不是模型问题，而是 schema / description 设计问题。
+**AI 参考回答**　先按用户权限过滤，再按任务检索少量候选，只加载候选的完整参数定义。用标注任务检查正确工具能否入选，再衡量节省的 token。
 
-## 3. Timeout / Retry / Idempotency
+[题源 · Agent Interview Hub 第 14 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E5%B7%A5%E5%85%B7%E4%B8%8EMCP%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L42)
 
-重试前先分类：
+<a name="q11"></a>
 
-- transient：网络抖动、429、临时 5xx → 可以退避重试
-- permanent：参数错误、权限不足 → 不应盲重试
-- unknown outcome：请求超时但外部动作可能已成功 → 必须先查状态/幂等
+## 11　工具参数完全符合 JSON Schema，为什么还要拦截？
 
-副作用 Tool 应带 `idempotency_key` 或业务唯一键。
+**AI 参考回答**　格式正确只说明数据形状合规。服务端仍要验证资源归属、金额上限和当前业务状态，例如用户不能靠传入别人的订单号申请退款。
 
-## 4. MCP 在 2026 年怎么理解
+[题源 · Agent Interview Hub 第 17 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E5%B7%A5%E5%85%B7%E4%B8%8EMCP%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L123)
 
-MCP 是 Agent ↔ Tool / Data / App 的标准连接层。
+<a name="q12"></a>
 
-2026-07-28 规范的重要变化：
+## 12　三个工具可以并行调用，其中一个失败了，要全部重跑吗？
 
-- protocol core 转向 stateless
-- request 自描述
-- header-based routing
-- list result caching
-- authorization hardening
-- extensions 正式化
-- Tasks 进入 extension
-- legacy HTTP+SSE、Roots、Sampling、Logging 进入弃用路线
+**AI 参考回答**　先看依赖关系。保留仍有效的成功结果，只重试可安全重试的失败分支。缺失必要数据就暂停下游，可选数据缺失则明确标注。
 
-因此，生产 MCP Server 的设计应该更像普通可水平扩展 HTTP 服务，而不是依赖隐式 transport session。
+[题源 · Agent Interview Hub 第 23 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E5%B7%A5%E5%85%B7%E4%B8%8EMCP%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L285)
 
-## 5. MCP 与 Function Calling
-
-```text
-Function Calling = 模型如何表达“我要调用工具”
-MCP = Agent Runtime 如何发现、连接和调用外部能力
-```
-
-两者不是竞争关系。
-
-## 6. Skills
-
-Skill 更适合封装“如何完成一类任务”的可复用知识：
-
-```text
-instructions
-+ scripts
-+ examples
-+ templates
-+ domain resources
-```
-
-Tool 是原子动作；Skill 是任务方法和能力包。
-
-## 7. A2A
-
-A2A 是 Agent ↔ Agent 的互操作协议，重点是：
-
-- discovery
-- capability description
-- delegation
-- task lifecycle
-- streaming / async operation
-- enterprise interoperability
-
-2026 年更适合把它理解成**横向 Agent 协作层**；MCP 是**纵向工具连接层**。
-
-## 8. Multi-Agent 什么时候值得做
-
-只有存在明确收益时：
-
-- independent context
-- domain specialization
-- security boundary
-- parallel exploration
-- cross-team / cross-vendor ownership
-
-否则优先单 Agent + Tools / Skills。
-
-## 9. Tool Gateway
-
-企业 Agent 平台建议统一 Tool Gateway：
-
-```text
-Agent Runtime
-   ↓
-Tool Gateway
-   ├─ schema validation
-   ├─ auth
-   ├─ rate limit
-   ├─ timeout / retry
-   ├─ audit
-   ├─ approval
-   └─ protocol adapters / MCP
-```
-
-不要让每个 Agent 自己实现安全和重试。
-
-## 10. 高频面试题
-
-1. Function Calling 和 MCP 有什么区别？
-2. MCP 2026 stateless core 带来什么工程变化？
-3. Tool 怎么做幂等？
-4. Tool 超时但不知道是否成功怎么办？
-5. Skill 和 Tool 的区别是什么？
-6. A2A 和 MCP 各解决什么问题？
-7. 什么时候 Multi-Agent 是过度设计？
-8. 为什么企业需要 Tool Gateway？
-
-## 11. 学完标准
-
-你应该能设计一个有 schema、鉴权、重试、幂等、审计、审批能力的 Tool Gateway，并清楚 MCP / Skills / A2A 放在哪一层。
+[下一组 · 任务恢复与并发写入](04_runtime_durable_execution.md)

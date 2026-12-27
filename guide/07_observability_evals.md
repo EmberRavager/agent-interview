@@ -1,144 +1,37 @@
-# 07 · Observability、Tracing 与 Evals
+# 评测与故障归因
 
-> 目标：知道 Agent 为什么失败，并把失败转成可持续改进资产。
+第 01 期 · [分类目录](README.md) · [全部题目](09_interview_roadmap.md)
 
-## 1. Agent Trace 应该长什么样
+<a name="q25"></a>
 
-```text
-Run
-├─ context build
-├─ model turn
-│  ├─ input summary / hash
-│  ├─ output
-│  └─ token / latency / model
-├─ tool call
-│  ├─ args
-│  ├─ result
-│  ├─ latency
-│  └─ retry
-├─ handoff
-├─ approval
-├─ checkpoint / resume
-└─ final result
-```
+## 25　换了更强的模型，任务成功率却下降，先查什么？
 
-只打印日志远远不够。
+**AI 参考回答**　固定样本、工具和配置，对比新旧执行轨迹的第一个分歧。先排查参数解析、工具选择和截断，再单独调整一个变量验证原因。
 
-## 2. 关键指标
+[题源 · Agent Interview Hub 第 69 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%BD%92%E5%9B%A0%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L69)
 
-至少准备：
+<a name="q26"></a>
 
-- Task Completion Rate
-- First-Pass Success Rate
-- Tool Success Rate
-- Avg Turns / Steps
-- Retry Rate
-- Replan Rate
-- Resume Success Rate
-- Human Takeover Rate
-- P50 / P95 Latency
-- Cost per Task
-- Unsafe Action Block Rate
+## 26　怎么把一次线上失败变成以后能反复跑的测试？
 
-## 3. Failure Taxonomy
+**AI 参考回答**　脱敏保存输入、配置和关键工具返回，用模拟服务重放。把预期结果和禁止动作写成断言，先让旧版本复现失败，再验证修复。
 
-线上失败要分类，不然无法优化：
+[题源 · Agent Interview Hub 第 70 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%BD%92%E5%9B%A0%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L96)
 
-- model reasoning error
-- context missing / stale / conflict
-- wrong tool selection
-- invalid tool args
-- tool infrastructure failure
-- permission failure
-- state / resume failure
-- grounding failure
-- policy block
-- user input insufficient
+<a name="q27"></a>
 
-## 4. Eval 不只是“答案准确率”
+## 27　简历写准确率从 70% 升到 90%，面试官会要哪些证据？
 
-Agent Eval 要评：
+**AI 参考回答**　交代样本量、抽样方法、正确判定标准和测试集是否独立。用同一批样本复测两版，给出分场景结果，并说明增加了 20 个百分点。
 
-- final answer quality
-- task completion
-- tool selection
-- tool args
-- trajectory quality
-- number of unnecessary steps
-- safety
-- latency
-- cost
+[题源 · Agent Interview Hub 第 75 题](https://github.com/Zchary1106/agent-interview-hub/blob/e5b92617455e5ecc105162a22a42796c3041162d/%E9%80%9A%E7%94%A8%E7%9F%A5%E8%AF%86/2026-10-%E8%AF%84%E6%B5%8B%E4%B8%8E%E5%BD%92%E5%9B%A0%E9%9D%A2%E8%AF%95%E9%A2%98%E4%B8%8E%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.md#L231)
 
-## 5. Offline Eval
+<a name="q28"></a>
 
-适合：
+## 28　用另一个大模型给答案打分，怎么知道它评得准？
 
-- prompt/context 改动回归
-- model upgrade
-- tool schema change
-- routing strategy change
-- safety policy change
+**AI 参考回答**　先用人工复核样本校准评分规则，交换候选答案顺序检查位置偏差。能用程序判定的项目直接写断言，争议样本交给人复核。
 
-评测集优先来自真实失败案例，而不是只靠人工想象。
+[题源 · Agent Interview Questions 第 41 题](https://github.com/oujingzhou/agent-interview-questions/blob/9b5656e2a366b34d3cc8ca47a5dfd65ef03f8ff5/README.md#L505)
 
-## 6. Online Eval
-
-生产观察：
-
-- canary
-- A/B
-- sampled human review
-- user feedback
-- shadow traffic
-- anomaly detection
-
-不要仅因为离线分数提高就全量上线。
-
-## 7. Eval Flywheel
-
-```text
-Production Failure
-→ classify
-→ add eval case
-→ reproduce
-→ fix
-→ regression eval
-→ canary
-→ production
-```
-
-这是 Agent 系统持续变好的核心闭环。
-
-## 8. Replay
-
-理想的 Trace 应尽量支持：
-
-- 重建当时配置版本
-- 重建输入与关键 Context
-- 重放 Tool 结果或使用 mock
-- 对比不同 model / prompt / policy
-
-Replay 对线上事故定位和 Eval 数据生成都非常重要。
-
-## 9. LLM-as-Judge
-
-可以用，但不能迷信：
-
-- judge 本身需要校准
-- 高风险指标要有人类 gold set
-- 结构化任务优先 deterministic evaluator
-- judge prompt / model 也要版本化
-
-## 10. 高频面试题
-
-1. Agent 可观测性和普通服务有什么不同？
-2. 怎么衡量 Agent 是否真的变好了？
-3. Eval 数据从哪里来？
-4. LLM-as-Judge 有什么问题？
-5. 为什么要保存 trajectory？
-6. Prompt 改完如何避免回归？
-7. Replay 系统怎么设计？
-
-## 11. 学完标准
-
-你应该能把一次线上失败从 Trace 中定位到具体层，并把它沉淀成一个以后自动回归的 Eval Case。
+[下一组 · 流式交互、容量与成本](08_production_system_design.md)
