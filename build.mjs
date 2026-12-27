@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 
 const {rows,cats,sources,groups,references,layers} = JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
 const slugs='architecture retrieval context tools runtime evaluation harness coordination scenarios engineering models storage java systems coding projects inference security prompts ranking frameworks multimodal tuning python frontend deployment recommendation'.split(' ');
@@ -14,6 +15,9 @@ rows.forEach((r,i)=>{
   assert(r.a && r.q && sources[r.s] && cats[r.c]);
   assert(!/[<>]/.test(r.q+r.a));
 });
+// Only the unchanged, explicitly listed legacy Q&A may remain pending.
+const pendingBaseline=JSON.parse(readFileSync('legacy-answers.json','utf8'));
+const fingerprint=r=>createHash('sha256').update(JSON.stringify([r.id,r.q,r.a])).digest('hex');
 const reviewed=rows.filter(r=>r.evidence);
 const refs=Object.values(references);
 assert.equal(layers.length,4);
@@ -25,7 +29,11 @@ for (const x of refs) {
 }
 for(const r of rows){
   assert.equal(Boolean(r.evidence),Boolean(r.reviewed));
-  if(!r.evidence)continue;
+  if(!r.evidence){
+    assert.equal(fingerprint(r),pendingBaseline[r.id],
+      '题号 '+r.id+' 的新增或修改需补充四层 evidence 和 reviewed 日期');
+    continue;
+  }
   assert.deepEqual(r.evidence.map(k=>references[k]?.layer),[0,1,2,3],String(r.id));
   assert.equal(new Date(r.reviewed).toISOString().slice(0,10),r.reviewed);
 }
@@ -70,7 +78,7 @@ topics.forEach(i=>{
   writeFileSync(path,content);
 });
 }
-intro+='\n## 更新记录与收录规则\n\n- 第 03 期新增 500 道（501–1000），全库按 6 个方向、27 个专题重新编排，原题号及收藏记录保留。\n- 第 02 期新增 400 道（101–500），新增模型与训练、数据库与中间件、Java 与并发、网络与操作系统、算法与手写题、项目复盘。工程基础题来自涉及 Agent 的开发、全栈及算法等岗位面经。\n- 第 01 期收录 100 道（001–100），原有题号保持不变。\n\n计划每两周检索一次公开面经，优先更新过时答案、补充新考点和核对原帖。合并同类问题，保留改变解法的追问，不收录自拟预测题。投稿请提供公开出处和问题位置，隐去个人隐私和保密内容。\n\n维护时在 [bank.js](guide/bank.js) 末尾追加题目，保留历史 ID。运行 node build.mjs 校验数据并同步 Markdown，再核对网页页头的期次和统计。\n';
+intro+='\n## 更新记录与收录规则\n\n- 第 03 期新增 500 道（501–1000），全库按 6 个方向、27 个专题重新编排，原题号及收藏记录保留。\n- 第 02 期新增 400 道（101–500），新增模型与训练、数据库与中间件、Java 与并发、网络与操作系统、算法与手写题、项目复盘。工程基础题来自涉及 Agent 的开发、全栈及算法等岗位面经。\n- 第 01 期收录 100 道（001–100），原有题号保持不变。\n\n计划每两周检索一次公开面经，优先更新过时答案、补充新考点和核对原帖。合并同类问题，保留改变解法的追问，不收录自拟预测题。投稿请提供公开出处和问题位置，隐去个人隐私和保密内容。\n\n新增或改写时先查阅四层材料，区分资料结论与自己的工程建议。在 references 记录资料名、URL 与层级，源码注明 Git blob，研究注明阅读范围及结论。每题按顺序填写四个 evidence 引用及 reviewed 日期。legacy-answers.json 仅记录本期尚未复核的原始问答指纹，不能用更新指纹跳过调研。构建校验检查字段和指纹，资料是否切题仍需逐条审核。\n\n维护时在 [bank.js](guide/bank.js) 末尾追加题目，保留历史 ID。运行 node build.mjs 校验数据并同步 Markdown，再核对网页页头的期次和统计。\n';
 let log='# 回答的技术资料索引\n\n[专题目录](README.md) · [面经出处](sources.md)\n\n每题按四类资料分别核对技术机制、具体实现、研究边界和国内项目的应用方式。论文摘要只支持摘要明确给出的结论。开源实现记录 Git blob ID，可比对同一路径的文件是否已变更。各层资料可能来自同一团队，不能视为四次独立验证。\n';
 layers.forEach((name,i)=>{
  log+='\n## '+name+'\n\n';
