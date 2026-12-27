@@ -4,372 +4,806 @@
 
 ## 015　Markdown、TXT 和 PDF 的切块策略有什么差别？
 
-**AI 参考回答**　Markdown 优先保留标题层级，TXT 按段落和句子分组，PDF 先恢复阅读顺序与表格，附页码用于回溯。
+**AI 参考回答**　Markdown 先保留标题路径、列表和代码围栏，TXT 以段落和句子递归拆分。PDF 先判断文字层和版面，扫描页需 OCR，多栏要恢复阅读顺序。最后按模型预算合并，保留页码或原文偏移。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932295617999622144?sourceSSR=post)
 
 ## 016　Markdown 没有标题，怎么切分？
 
-**AI 参考回答**　先按空行、列表和代码围栏分段，再按长度合并短段。过长段按句子拆分，保留少量重叠并用真实查询验证。
+**AI 参考回答**　先识别列表、代码块和段落，用空行、句号等逐级拆长段，短段在预算内合并。若无明显边界，可试相邻句的语义变化切分，再用跨段问题比较证据覆盖率和解析耗时。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 递归切分与中文标点](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
+- 开源实现　[LangChain · 按分隔符递归拆分](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/character.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [美团 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938539937836683264?sourceSSR=post)
 
 ## 017　项目里的 chunk size 是怎么定的？
 
-**AI 参考回答**　选几档长度和重叠比例做对照，固定检索与生成预算，比较证据完整性、召回率和答案质量，按文档类型选取。
+**AI 参考回答**　先从业务问题反推最小完整证据是句子、条款还是一节。用实际分词器统计长度，固定检索器和最终输入预算，比较几档块长和重叠量。按证据命中、答案质量与索引成本选择。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
 ## 018　RAG 召回差时，排查顺序是什么？
 
-**AI 参考回答**　用有标准证据的失败样本逐层看。原文有、切块缺，查解析和分块。块在库里但没进候选，查过滤与召回。候选有、最终没有，查重排和截断。证据已入上下文才查生成。
+**AI 参考回答**　选一批漏答问题，先确认原文存在且解析没有丢失，再检查块边界和权限。用精确搜索排除近似索引误差，随后对比原查询与改写、各路候选和最终排序，定位正确证据第一次消失的位置。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
+- 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/931897509520109568?sourceSSR=post)
 
 ## 019　检索到两段相互矛盾的材料，模型该信哪段？
 
-**AI 参考回答**　核对来源权威性、生效范围和时间，优先使用适用的有效版本。仍冲突就并列证据并明确不确定点。
+**AI 参考回答**　先核对适用对象、版本和生效时间，排除场景不同导致的表面冲突。再按业务定义的权威来源优先级取证。两条同等有效又相互冲突时，列出原文与差异，请求澄清，相关性分数不能裁决事实。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+- 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939580601693229056?sourceSSR=post)
 
 ## 020　知识库更新后，怎样判定旧内容应该失效？
 
-**AI 参考回答**　按文档 ID 和版本维护有效记录，用内容摘要识别变化。切换到新版本后过滤旧块，再清理索引和缓存。
+**AI 参考回答**　区分内容被替代、删除和历史版本仍有效三种情况。用稳定来源 ID 跟踪版本和生效区间，新版本可检索后再清理失效片段与缓存。历史查询按指定日期读取，权限撤销立即生效。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939580601693229056?sourceSSR=post)
 
 ## 108　如何描述 RAG 项目的数据规模？
 
-**AI 参考回答**　分别报告原始文档数、切块数、向量维度、索引大小和日增量，区分测试与线上规模。
+**AI 参考回答**　分开报原始文件数与体积、解析后的有效文本量、去重后的片段数和向量维度。用向量条数乘维度及每维字节数估算原始空间，另列索引、元数据和副本。给出统计时间及日增量。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 国内开发实践　[Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 109　一次 RAG 检索需要多久，如何测量？
 
-**AI 参考回答**　区分查询编码、召回、融合和重排。给出并发量、冷热缓存条件及 P50、P95 实测值。
+**AI 参考回答**　先说明计时边界。可从收到问题到返回可用证据，分段记录改写、向量化、排队、搜索和重排。按并发与缓存命中分组报 P50、P95、P99 及失败率。并行步骤按实际关键路径计时。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)
+- 开源实现　[LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（正文选读）
+- 国内开发实践　[Milvus 2.2 历史压测 · 副本、并发与延迟](https://milvus.io/docs/zh/benchmark.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 110　资料很少，还有必要搭建 RAG 吗？
 
-**AI 参考回答**　小而稳定的资料可直接放入上下文。按权限筛选、频繁更新或需要精确引用时再考虑检索。
+**AI 参考回答**　若内容短、稳定、同一权限且能放进上下文，先试直接提供全文。频繁更新、跨权限或反复付出大量输入成本时再加检索。用同一批问题比较准确率、延迟和费用，小库也可以先用关键词搜索。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LangChain · 检索后压缩](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/contextual_compression.py)
+- 论文与评测　[长上下文与 RAG 的成本和质量比较](https://arxiv.org/abs/2407.16833)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 111　下载原始资料后，入库前先做什么？
 
-**AI 参考回答**　核对来源与使用权限，解析格式并去噪去重，保留文件标识、版本和原始位置。
+**AI 参考回答**　先确认来源、授权、版本和可读性，隔离空文件、重复和解析失败项。按格式提取正文，抽查乱码、表格、阅读顺序与页眉噪声。保留原件及清洗记录，后续漏召能回溯到具体版本。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 112　完成清洗和切块后如何入库？
 
-**AI 参考回答**　为块分配稳定 ID，补充元数据，批量编码并写索引。核对数量和抽样查询结果后发布。
+**AI 参考回答**　给文档和块分配稳定 ID，带上来源、版本、权限和原文位置。批量计算向量并写入索引，同时保存原文映射。核对块数、向量维度与可检索性后再对外可见，失败批次按 ID 重试。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 113　怎么让新增数据动态进入知识库？
 
-**AI 参考回答**　用变更事件或增量扫描触发异步处理，按文档版本幂等写入并追踪失败项。
+**AI 参考回答**　上传或变更触发异步任务，先比较来源 ID 与内容指纹，只处理新增和改变的内容。任务可重试且写入幂等，更新完成后清理失效块。定期对账可发现丢失的删除事件。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 114　怎样检查知识库的 Metadata 是否正确？
 
-**AI 参考回答**　校验必填字段和枚举，抽样回查原文，重点核对来源、页码、时间与访问范围。
+**AI 参考回答**　先校验必填字段、类型与引用关系，再从原件抽查租户、产品、版本和日期。用同文不同权限、同名不同版本的正反用例检查过滤结果，特别关注缺字段时是否错误地放宽范围。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 115　更新索引怎样避免停服？
 
-**AI 参考回答**　后台构建新索引并补齐期间增量，验证后原子切换别名，暂留旧版本供回滚。
+**AI 参考回答**　在新索引完成全量构建，追平增量写入后对比文档数与典型查询。用同一请求切换读别名，检查动作结果并保留旧索引供回退。别名切换解决读路径切换，写入同步仍要另做。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Elastic · 多动作别名切换](https://www.elastic.co/docs/manage-data/data-store/aliases)
+- 开源实现　[Elasticsearch · applyAliasActions](https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/cluster/metadata/MetadataIndexAliasesService.java)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/962049068715220992?sourceSSR=post)
 
 ## 149　不同分块方案如何横向比较？
 
-**AI 参考回答**　固定语料、查询、模型和上下文总预算，对比证据覆盖、回答正确率与检索成本。
+**AI 参考回答**　用原文证据区间做标注，避免切块一变金标 ID 就失效。同一问题集分别比较固定 K 与固定 token 预算下的覆盖、噪声和回答正确率，另外量化重叠带来的索引膨胀。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
+- 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [未披露 · 牛客 · 帖子](https://www.nowcoder.com/discuss/959423549393965056?sourceSSR=post)
 
 ## 159　Recall@K、首个命中排名和证据完整性各看什么？
 
-**AI 参考回答**　依次衡量相关项覆盖、首个有效结果出现多早、支持结论的证据是否齐全。
+**AI 参考回答**　Recall@K 看前 K 条找回了多少标注证据。首个相关结果的名次看用户多早能看到有用内容，多题可用 MRR。一个答案若依赖多个条件，还要检查必要事实是否全部得到支持。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
+- 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [快手 · 牛客 · 帖子](https://www.nowcoder.com/discuss/954012052081606656?sourceSSR=post)
 
 ## 169　项目里的知识图谱如何构建？
 
-**AI 参考回答**　确定实体和关系类型，抽取后做实体对齐与去重，将关系连同原文证据写入图存储。
+**AI 参考回答**　从业务问题定义实体类型、关系方向和唯一标识，抽取实体关系后做别名归并与冲突检查。每条边保留来源片段和版本，支持从图回查原文。抽样核验边的正确率，再测多跳问题。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
+- 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
+- 论文与评测　[LightRAG · 两级图检索](https://arxiv.org/abs/2410.05779)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-agent-dev-first-round-2916102/)
 
 ## 170　怎样比较图谱增强和普通 RAG？
 
-**AI 参考回答**　固定语料、模型和预算，分别评测单跳与多跳问题的证据覆盖、正确率、成本和延迟。
+**AI 参考回答**　将评测分为单点事实、多跳关系和全局归纳，固定语料、生成模型与输入预算。分别比较文本检索和图增强的正确率、证据覆盖、延迟与建图成本。全局摘要的收益不一定迁移到单点问答。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Microsoft GraphRAG · 全局和局部查询](https://microsoft.github.io/graphrag/query/overview/)
+- 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
+- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/abs/2404.16130)（摘要）
+- 国内开发实践　[Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)
 
 [携程 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/ctrip-agent-dev-first-round-2916102/)
 
 ## 183　按标题分块后大小悬殊，怎么办？
 
-**AI 参考回答**　过长章节按段落再拆，过短同级块合并，并为每块保留标题路径。
+**AI 参考回答**　对长章节继续按子标题和段落拆分，每块继承完整标题路径。过短章节只在同一主题与权限范围内合并。表格和代码优先保留结构，超预算时拆成能独立解释的小单元。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[LangChain · Markdown 标题与段落合并](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/markdown.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [九方智投 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/jiufangzhitou-agent-dev-first-round-2916834/)
 
 ## 188　文档引用怎样精确定位到页面高亮？
 
-**AI 参考回答**　解析时保存页码和文本偏移或坐标，引用返回版本与片段 ID，前端映射到对应页面。
+**AI 参考回答**　建立从片段到文档版本、页码和原文区间的映射。模型返回证据 ID，服务端先取原文再定位。重复文字要靠页内位置消歧，跨行证据保留多个高亮区域。文档已更新时回到引用的版本。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
+- 开源实现　[PyMuPDF · search_for 和高亮标注](https://github.com/pymupdf/PyMuPDF/blob/main/src/__init__.py)
+- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/abs/2305.14627)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [金蝶 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kingdee-agent-dev-first-round-2914937/)
 
 ## 199　完整 RAG 链路包含哪些步骤？
 
-**AI 参考回答**　离线解析、切块、编码和索引，在线理解问题、检索、重排、组装证据、生成并核对引用。
+**AI 参考回答**　离线解析文档、切块、记录权限与来源，构建关键词或向量索引。在线解析问题，限定可见范围后召回、融合、重排，再按预算装配证据。生成答案附引用，记录各阶段命中和延迟便于复盘。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-ai-agent-development-first-round-2927700/)
 
 ## 204　业务知识何时放 RAG，何时写进 Skill？
 
-**AI 参考回答**　常变、量大或需溯源的事实用检索，稳定的执行流程和判断规范放 Skill。
+**AI 参考回答**　规章、价格和版本说明等事实适合检索。多个步骤可重复执行、输入输出明确的操作可封装为 Skill。比如退款流程由技能安排，具体退费条件实时查政策，最终写操作还需服务端授权。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
+- 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-backend-intern-group-information-system-first-round-00e3488329c041c5a5a357c14ce138b4/)
 
 ## 205　未经整理的外部文档如何切块？
 
-**AI 参考回答**　识别文档类型，清理页眉噪声，恢复段落与表格结构，再按语义边界和长度分块。
+**AI 参考回答**　先从少量样本识别格式与结构，去除页眉、导航等重复噪声，保留标题、列表、图表说明及段落顺序。按内容类型切分并标出解析置信度，低质量页先修复，避免把错误结构带入向量库。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-backend-intern-group-information-system-first-round-00e3488329c041c5a5a357c14ce138b4/)
 
 ## 211　让 LLM 修正文本，如何防止误改原文？
 
-**AI 参考回答**　保留原文与变更差异，锁定数字、名称等关键字段，低置信度修改交人工确认。
+**AI 参考回答**　保存原始文本和坐标，把模型修正作为单独版本。要求输出可定位的局部差异，对金额、日期、单位和否定词设置保护。可疑修改交人工核对，引用时允许回看原页。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
+- 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-2928966/)
 
 ## 217　检索资料与模型已有知识冲突怎么办？
 
-**AI 参考回答**　核对资料时效、适用范围与权威性。优先依据可验证证据，存在争议就说明依据与缺口。
+**AI 参考回答**　先判断检索证据是否权威、有效且对应当前对象。对企业制度等有明确来源的问题，要求按有效条款回答并附依据。证据不足或互相矛盾时说明不确定性，不让模型凭熟悉程度选边。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+- 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [网易 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/netease-agent-development-first-round-2927708/)
 
 ## 230　切块过大和过小分别有什么代价？
 
-**AI 参考回答**　大块稀释相关信息、增加上下文开销，小块丢失限定条件，可能需要拼回父段落。
+**AI 参考回答**　小块利于精确定位，却容易把条件和结论拆开。大块保留语境，但可能混入无关内容并占用输入预算。可用小块召回、按需补邻段，在相同 token 预算下比较完整证据覆盖率。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)
+- 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
 
 ## 232　一份文档多个版本同时有效，怎么检索？
 
-**AI 参考回答**　按稳定文档 ID 关联版本与生效区间，依据查询日期和适用对象选版本，引用注明版本号。
+**AI 参考回答**　将适用地区、产品、版本和有效起止时间作为独立字段。先从请求中解析这些约束，再在有效候选内按相关性排序。多个版本都适用且结论不同，就列出版本差异并追问。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
+- 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pdd-agent-first-round-2923332/)
 
 ## 250　Redis 和 Elasticsearch 都能存向量，怎么选？
 
-**AI 参考回答**　按索引容量、内存成本、关键词融合、过滤能力和运维基础压测，关注尾延迟。
+**AI 参考回答**　先看现有数据和查询。Redis 可给哈希或 JSON 字段加向量索引，适合已有在线键值访问的服务。Elasticsearch 可复用全文检索和过滤能力。按真实更新量、过滤选择率、内存和延迟压测两者。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Redis · 向量索引、更新与过滤](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/)
+- 开源实现　[Faiss · IndexFlat 精确搜索接口](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexFlat.h)
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 国内开发实践　[Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-first-round-2929450/)
 
 ## 272　什么查询值得启用图检索？
 
-**AI 参考回答**　涉及多跳关系、上下游依赖或实体路径时使用图遍历，单一事实查询优先走更简单的检索。
+**AI 参考回答**　需要沿多层关系找证据、解释实体间路径，或总结整个语料中的主题时值得评估图检索。单条政策查找先用文本检索。图谱若实体归并或关系抽取不可靠，跨跳推理会放大错误。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Microsoft GraphRAG · 全局和局部查询](https://microsoft.github.io/graphrag/query/overview/)
+- 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
+- 论文与评测　[GraphRAG · 全局问题与社区摘要](https://arxiv.org/abs/2404.16130)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阳光保险 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/sunshine-insurance-ai-app-first-round-2928627/)
 
 ## 321　RAG 如何筛选证据来抑制幻觉？
 
-**AI 参考回答**　过滤过期和无权限资料，用重排与置信阈值保留支持段落，要求关键断言可溯源，证据不足就拒答。
+**AI 参考回答**　先过滤不适用的来源、重复段和过期版本，再按问题拆出必需事实，逐项选择支持片段。生成后检查关键断言与引用是否对应，缺少证据时补检索或保留未回答项。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+- 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
+- 论文与评测　[CRAG · 评估和修正检索](https://arxiv.org/abs/2401.15884)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/small-company-agent-first-2949406/)
 
 ## 445　长上下文模型会取代 RAG 吗？
 
-**AI 参考回答**　长窗口能读更多候选，检索仍负责权限、更新、来源定位与成本控制。两者可以配合。
+**AI 参考回答**　长窗口适合全文能装下且需要跨段综合的任务。相关对照实验中，预算充足时长上下文平均表现更好，RAG 成本较低。实际还要考虑数据更新、权限与延迟，可按问题和文档大小路由。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LlamaIndex · 分数过滤、相邻节点和长上下文排序](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/postprocessor/node.py)
+- 论文与评测　[长上下文与 RAG 的成本和质量比较](https://arxiv.org/abs/2407.16833)（摘要）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [小红书 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/xiaohongshu-agent-dev-first-round-939625907017224192/)
 
 ## 475　Agent 在哪一轮触发 RAG 更合理？
 
-**AI 参考回答**　涉及外部事实或现有证据不足时触发。结合当前子目标改写查询，重排后仅回填有效证据。
+**AI 参考回答**　先判断当前缺少哪项信息。明确依赖制度文档的请求可在首轮检索，只有执行后才知道错误码的任务应在观察到结果后再查。已有有效证据时复用，目标或版本变化时重新检索。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [DeepSeek · 牛客 · 帖子](https://www.nowcoder.com/discuss/960160839963545600?sourceSSR=post)
 
 ## 528　知识库场景为什么用 RAG 而不直接微调？
 
-**AI 参考回答**　事实频繁变化且要求引用时优先检索。若问题是固定行为或输出习惯，再评估微调。
+**AI 参考回答**　频繁变化且需要引用的事实优先放检索库，便于更新、撤销和追溯。微调可用来改善格式、术语理解和任务行为。相关研究比较的是无监督微调与 RAG，不能据此推断所有微调都无效。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
+- 论文与评测　[RAG 与无监督微调的知识更新对照](https://arxiv.org/abs/2312.05934)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 529　表格跨页时如何切分才能保留语义？
 
-**AI 参考回答**　识别重复表头，按行组切分并保留列名、单位和页码，跨页合并前检查表结构一致性。
+**AI 参考回答**　先根据表名、列数、表头和页面位置判定是否为续表，确认后再合并跨页行。按完整行切块，并重复必要的列名、单位和分组标题。保留原页坐标，防止相邻的不同表格被错接。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[Docling · 按预算切表并带回表头](https://github.com/docling-project/docling-core/blob/main/docling_core/transforms/chunker/hybrid_chunker.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 530　换 Embedding 模型需要重建全部向量吗？
 
-**AI 参考回答**　新旧向量空间不兼容时必须重算，维度相同也不能保证兼容。双索引验证后再切换。
+**AI 参考回答**　如果新旧模型不共享同一向量空间，即使维度相同也要重算文档向量。原文和未变化的切块通常可以复用。建新索引并让查询使用匹配的编码器，验证后切换，保留旧模型与索引用于回滚。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[FlagEmbedding · 查询编码和向量归一化](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/inference/embedder/encoder_only/base.py)
+- 论文与评测　[BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/abs/2402.03216)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 531　没有人工标注集如何估计召回质量？
 
-**AI 参考回答**　汇集多路检索候选并抽样人工判定，以小规模标注集估算。点击和引用只能当弱标签。
+**AI 参考回答**　从已知文档生成可核对的问题，把来源片段作为弱标签，再对真实流量分层抽检。可观察已知证据的命中和回答支持度，但没有完整相关集合时不能宣称测得真实全量召回率。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)
+- 开源实现　[Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)
+- 论文与评测　[RAGAS · 检索与生成分开评估](https://arxiv.org/abs/2309.15217)（摘要）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 532　如何发现引用链接存在但并不支持答案？
 
-**AI 参考回答**　把结论拆成原子断言，逐条核对对应证据片段和版本，分别统计引用覆盖率与支持率。
+**AI 参考回答**　将答案拆成可验证的断言，逐条只对照它引用的段落，判断支持、矛盾或信息不足。特别核对数字、否定条件与适用范围。引用是否存在、是否支持结论和是否覆盖全部关键事实要分别统计。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+- 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
+- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/abs/2305.14627)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 533　什么条件下知识库问答才算用到了 Agent？
 
-**AI 参考回答**　关键看能否根据反馈选择补检、改写、澄清等动作。固定检索后生成的链路通常就是普通 RAG。
+**AI 参考回答**　如果应用固定执行检索再生成，这是两步流程。若模型能根据问题和中间证据决定是否检索、改写、换工具或结束，就具有智能体决策。查看执行轨迹能比只看用了哪个框架更准确地判断。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)
+- 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 534　并发和文档量同时增长十倍，先压测哪一步？
 
-**AI 参考回答**　分开扩大索引和请求量，观测检索尾延迟、重排队列、模型限额与内存，再做联合压测。
+**AI 参考回答**　先打基线，再分别放大语料量和并发量，最后叠加。语料变大重点看索引内存和扫描量，并发增加重点看队列、连接池与推理批次。比较相同召回目标下的吞吐、超时率和尾延迟。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)
+- 开源实现　[Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)
+- 论文与评测　[The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/)（正文选读）
+- 国内开发实践　[Milvus 2.2 历史压测 · 副本、并发与延迟](https://milvus.io/docs/zh/benchmark.md)
 
 [字节跳动 · 牛客 · 帖子](https://www.nowcoder.com/discuss/964912869420568576?sourceSSR=post)
 
 ## 548　RAG 做成固定流程还是可选工具？
 
-**AI 参考回答**　每次都需要权威依据时强制检索。任务多样且可判断知识缺口时按需调用，同时测漏检率。
+**AI 参考回答**　每次回答都必须引用规定的场景，可把检索设为固定步骤，降低漏查风险。混合闲聊、查询和执行的助手可按需调用。对合规类任务额外检查证据，统计该查未查和不必要调用的比例。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)
+- 论文与评测　[Self-RAG · 按需检索与自评](https://arxiv.org/abs/2310.11511)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
 
 ## 549　Embedding、重排和主模型怎样分别选型？
 
-**AI 参考回答**　用证据召回评估编码器，前排相关性评估重排，答案支持度评估主模型，再联合检查成本与延迟。
+**AI 参考回答**　用真实任务把三段分开测。嵌入看候选覆盖和编码开销，重排在固定候选上看重要证据能否前移，生成在固定证据上看正确性与忠实度。最后联合测首字延迟和每次成功回答成本。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)
+- 开源实现　[FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)
+- 论文与评测　[BEIR · 跨领域检索与计算代价](https://arxiv.org/abs/2104.08663)（摘要）
+- 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qt-team-ai-app-rd-2950090/)
 
 ## 553　提取知识库关键词时用算法还是大模型？
 
-**AI 参考回答**　固定术语用词典与统计方法，隐含概念可让模型补充，比较检索增益、错误扩写与成本。
+**AI 参考回答**　若关键词必须出现在原文，可先从候选短语做统计筛选或用嵌入排序。需要归一行业别称或概括主题时再试模型，区分抽取词和生成词。以人工相关性及检索增益决定额外费用是否值得。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[KeyBERT · 关键词候选与嵌入](https://maartengr.github.io/KeyBERT/)
+- 开源实现　[KeyBERT · extract_keywords](https://github.com/MaartenGr/KeyBERT/blob/master/keybert/_model.py)
+- 论文与评测　[EmbedRank · 单文档无监督关键短语抽取](https://arxiv.org/abs/1801.04470)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/guangzhou-ai-dev-intern-2947308/)
 
 ## 568　知识持续增长时怎样避免检索质量下降？
 
-**AI 参考回答**　去重和标记生效版本，分业务域建立固定回归集。扩库前后对照旧问题的噪声与新问题的覆盖率。
+**AI 参考回答**　对增量文档去重、标版本并清理失效项。维护固定问题集与新增知识集，分开看旧问题退化和新内容漏召。发现下降时先比对精确检索，再排查相似文档竞争、过滤与索引参数。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-ecommerce-ai-agent-rag-965561258944503808/)
 
 ## 700　文档提前做 Embedding 会改变检索准确率吗？
 
-**AI 参考回答**　相同模型、切块和精确搜索下结果应一致。查差异时先对齐向量版本和归一化，再看近似索引误差。
+**AI 参考回答**　在输入、模型、归一化和数值精度一致时，提前还是临时计算文档向量不会改变精确搜索的理论排序。若结果不同，先排查模型版本、截断和缓存，再检查量化与近似搜索误差。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Milvus · 向量距离和相似度](https://milvus.io/docs/metric.md)
+- 开源实现　[FlagEmbedding · 查询编码和向量归一化](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/inference/embedder/encoder_only/base.py)
+- 论文与评测　[Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1)（正文选读）
+- 国内开发实践　[智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
 
 ## 701　简历版式各异，如何按工作经历建库？
 
-**AI 参考回答**　解析版面，按任职区间抽取公司、岗位和项目，保留原文位置。年限用结构化过滤，经验描述做语义召回。
+**AI 参考回答**　先恢复版面与阅读顺序，把任职区间、企业和岗位绑定到同一段经历，项目描述保留原文位置。按时间和技能条件过滤后做语义匹配，重叠任职区间先合并再算年限，避免重复累计。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
 
 ## 702　模型负责抽取和切块，怎样保证多次处理稳定？
 
-**AI 参考回答**　锁定模型和模板，校验字段、原文偏移与覆盖率，重复跑同批文档比较边界漂移。
+**AI 参考回答**　要求模型返回原文区间和结构字段，用程序检查边界越界、空块、重叠及覆盖。固定模型和模板后重复解析一批复杂样本，对比边界漂移与字段准确率。结构异常时回退到规则切分。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [快手 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/kuaishou-llm-algorithm-intern-sep-952744636378882048/)
 
 ## 716　召回单段后如何补全它所属章节？
 
-**AI 参考回答**　保存章节路径、父节点与段落序号，按预算补标题和相邻段，合并重叠范围。
+**AI 参考回答**　每块保存文档版本、章节路径、父 ID 和段落序号。命中后先取标题，再按预算读取同一章节的前后段。多个命中落在同一父块时合并范围，跨版本或权限边界时停止扩展。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[LangChain · ParentDocumentRetriever 父子 ID 映射](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/parent_document_retriever.py)
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/abs/2307.03172)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [记忆张量 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/memtensor-llm-fullstack-intern-first-round-2940323/)
 
 ## 730　哪些知识值得内化到参数，哪些留在检索端？
 
-**AI 参考回答**　高频、稳定且无需逐条溯源的模式可训练。时效强、敏感或要求引用的事实保留外查。
+**AI 参考回答**　高频、稳定的表达模式和任务步骤可以通过训练改善。经常变化、要求引用或可撤销的具体事实留在检索端。决定是否训练前，比较更新周期、训练费用、线上检索成本和旧知识纠错代价。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)
+- 开源实现　[LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)
+- 论文与评测　[RAG 与无监督微调的知识更新对照](https://arxiv.org/abs/2312.05934)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [拼多多 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/pinduoduo-ai-algorithm-first-round-948587502992977920/)
 
 ## 736　本体化和把业务文档写完整再做 RAG 有何差异？
 
-**AI 参考回答**　本体显式描述实体、关系和约束，可执行关系查询。文本检索适合补充说明，但关系需临时解释。
+**AI 参考回答**　本体显式定义对象类型、关系与约束，能让系统检查关系是否允许并沿关系查询。普通 RAG 可提供丰富说明，但需要临时从文本推断联系。两者可以组合，用结构限定范围，再回原文取证。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
+- 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
+- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/abs/2409.13731)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
 
 ## 737　哪些业务对象值得优先建本体？
 
-**AI 参考回答**　优先选标识稳定、跨流程复用且关系影响决策的对象，用真实业务动作验证关系方向和基数。
+**AI 参考回答**　先列业务中反复出现、跨系统复用且影响决策的对象，例如订单、商品和退款单。确定稳定标识、关系方向和数量约束。用实际查询验证新增关系是否减少歧义，低频描述先留在文档。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
+- 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
+- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/abs/2409.13731)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
 
 ## 738　怎样避免本体维护变成少数人的瓶颈？
 
-**AI 参考回答**　由领域负责人维护各自定义，用自动抽取生成候选，发布前做冲突检测与版本兼容检查。
+**AI 参考回答**　由业务域维护各自定义和典型反例，自动抽取只产生候选。跨域的同名实体、关系变更和约束冲突集中评审。记录版本、来源及受影响查询，发布前回放代表性问题。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)
+- 开源实现　[LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)
+- 论文与评测　[KAG · 领域知识与逻辑推理](https://arxiv.org/abs/2409.13731)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [阿里淘天 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/taotian-ai-agent-first-round-2938066/)
 
 ## 745　文档问答项目只允许单文件上传，扩成多文件要改什么？
 
-**AI 参考回答**　增加文档级标识与权限，独立跟踪解析状态，跨文档检索后按来源去重并定位引用。
+**AI 参考回答**　给文件独立的 ID、权限、版本和解析状态，异步处理并允许单文件重试。跨文件检索先限定授权集合，再合并和去重。回答逐条关联文件与页码，部分文件未完成时明确提示覆盖范围。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [腾讯 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tencent-agent-dev-first-round-946533354818535424/)
 
 ## 747　PDF 识别方案怎么根据文档特点选？
 
-**AI 参考回答**　文本版先测原生提取，扫描件走 OCR，多栏和表格单独测阅读顺序及单元格还原率。
+**AI 参考回答**　先按原生文字、扫描、多栏、公式和表格分层抽样。可读取文字层时先测原生提取，扫描页再用 OCR。比较字符错误、阅读顺序、表格结构和单页耗时，按页面类型路由。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
+- 开源实现　[Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
 
 ## 748　怎样把问答引用精确高亮到 PDF 里的某句话？
 
-**AI 参考回答**　解析时保存句子 ID、页码和坐标框，切块保留映射。回答返回证据 ID，前端按原页坐标绘制。
+**AI 参考回答**　解析时把句子 ID 关联到页码及一个或多个四边形，切块后保留映射。前端按缩放和旋转变换坐标。经过 OCR 或清洗的句子应按原始映射定位，无法可靠对齐时只跳到对应页。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)
+- 开源实现　[PyMuPDF · search_for 和高亮标注](https://github.com/pymupdf/PyMuPDF/blob/main/src/__init__.py)
+- 论文与评测　[ALCE · 引用质量评估](https://arxiv.org/abs/2305.14627)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [通联数据 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/tonglian-data-llm-app-2942873/)
 
 ## 773　CSV 进入知识库时怎样避免列错位和含义丢失？
 
-**AI 参考回答**　用支持转义、引号内换行的解析器，校验列数，给每行附表头、行号和来源。
+**AI 参考回答**　用 CSV 解析器按实际方言处理分隔符、引号和字段内换行。检查重复表头和列数异常，特别留意 DictReader 对多列、缺列的默认处理。保存列名、单位和逻辑行号，不能直接按逗号拆分。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Python · CSV 方言和 DictReader](https://docs.python.org/3/library/csv.html)
+- 开源实现　[CPython · DictReader 多列和缺列处理](https://github.com/python/cpython/blob/main/Lib/csv.py)
+- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/abs/2401.04398)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [阿里巴巴 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/alibaba-qianwen-ai-app-first-round-942167972557119488/)
 
 ## 820　知识库无法清洗且多版本冲突，问答层怎么处理？
 
-**AI 参考回答**　查询时按适用范围、权威性和生效时间过滤，无法消解时并列标出差异和出处。
+**AI 参考回答**　在问答侧增加来源优先级、生效范围和冲突检测。能从时间与对象判定的先过滤，无法判定时并列给出冲突原文并说明需要的条件。用冲突样本检查系统是否会擅自选一个答案。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+- 开源实现　[Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)
+- 论文与评测　[知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/abs/2305.13300)（摘要）
+- 国内开发实践　[OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)
 
 [恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
 
 ## 821　用户明确问旧版本时怎样防止查询改写成最新版本？
 
-**AI 参考回答**　先提取版本号和时间作为硬约束，改写只处理其他语义，召回后复核文档适用区间。
+**AI 参考回答**　从原始问题独立提取版本号和时间条件，作为不可被改写覆盖的过滤约束。语义改写只处理剩余描述。若旧版缺失，返回未找到对应版本，不能默认切换到新政策。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)
+- 开源实现　[LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)
 
 [恒生电子 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/hengsheng-electronics-ai-agent-940029270502424576/)
 
 ## 883　大表格跨越多个 chunk，怎样让单块仍能读懂？
 
-**AI 参考回答**　按行组拆分，重复表头、单位和分组标题，保留原表 ID 与行范围供跨块拼接。
+**AI 参考回答**　尽量按完整行切分，每块附表名、列头、单位和行区间。表格过宽时按列组切，重复主键以便关联。跨块求和或排序应回到完整结构化数据计算，避免只统计召回片段。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[Docling · 按预算切表并带回表头](https://github.com/docling-project/docling-core/blob/main/docling_core/transforms/chunker/hybrid_chunker.py)
+- 论文与评测　[Chain-of-Table · 表格操作与推理](https://arxiv.org/abs/2401.04398)（摘要）
+- 国内开发实践　[MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)
 
 [未披露 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/startup-agent-development-2928246/)
 
 ## 932　研发知识库应该定时还是事件触发更新？
 
-**AI 参考回答**　合并提交、接口发布和工单关闭触发增量索引，定期全量对账，按版本清除删除或过期内容。
+**AI 参考回答**　合并提交、接口发布或文档变更触发增量索引，定时对账补漏。按仓库、分支和提交号记录来源，删除时同步失效旧片段。对发布后多久能搜到新接口设监控，定期回放历史查询。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)
+- 开源实现　[LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)
+- 论文与评测　[FreshQA · 时效性与错误前提](https://arxiv.org/abs/2310.03214)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [百度 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/baidu-agent-backend-third-round-931476137576845312/)
 
 ## 943　RecursiveCharacterTextSplitter 处理中文有哪些注意点？
 
-**AI 参考回答**　按分隔符优先级递归拆超长段，再按预算合并。加入中文句号、分号等边界，长度按目标分词器测。
+**AI 参考回答**　按优先级寻找能拆开文本的分隔符，对超长片段递归使用更细边界，再按长度合并。中文加入句号、问号、分号等，避免只依赖空格。模型预算以 token 计时需配置对应长度函数。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 递归切分与中文标点](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
+- 开源实现　[LangChain · 按分隔符递归拆分](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/character.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)
 
 [哔哩哔哩 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bilibili-ai-agent-development-first-round-933730597812334592/)
 
 ## 946　1000 个 token 按 400 切块，最后 200 要补齐吗？
 
-**AI 参考回答**　若尾段语义完整可独立保留，依赖前文时按句回补并记录重叠，不必强求每块等长。
+**AI 参考回答**　先看尾段能否独立说明问题。完整结论可以单独保留，若开头依赖前文，按句回补必要条件或保存父段引用。400 是上限时无需强行补满，回补过多会让近重复片段挤占候选。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)
+- 论文与评测　[RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1)（正文选读）
+- 国内开发实践　[网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)
 
 ## 947　Markdown 中的图片和无序列表怎样入库才不拖慢保存？
 
-**AI 参考回答**　列表按层级成组，图片先保存链接和替代文本，后台按内容哈希去重解析，完成后更新索引。
+**AI 参考回答**　列表按层级保存父项和子项，图片先记录位置、链接和替代文本。保存正文后以异步任务补 OCR 或图像描述，按图片指纹复用解析结果。索引标明图片状态，便于区分未处理与无内容。
+
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)
+- 开源实现　[LangChain · Markdown 标题与段落合并](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/markdown.py)
+- 论文与评测　[OmniDocBench · 多版式解析评测](https://arxiv.org/abs/2412.07626)（摘要）
+- 国内开发实践　[腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)
 
 [字节跳动 · 面灵面经 · 二次整理](https://mj.mianlingai.com/interview/bytedance-agent-algorithm-second-round-932657562825027584/)
