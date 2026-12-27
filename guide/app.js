@@ -23,28 +23,29 @@ const views=['全部题目','我的收藏','待复习','已掌握'],key='atlas:c
 let data={},view=0,cat=-1,post='',opened=new Set(),filtered=[],queue=[],at=0;
 try{data=JSON.parse(localStorage.getItem(key))||{}}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('local').textContent='存储不可用，进度仅本页有效'}}
+const label=s=>sources[s].kind==='面经整理'?'面灵面经 · 整理页':s==='00'?'LINUX DO · 帖子':'牛客 · 帖子';
 const match=(r,v)=>!v||(v===1?data[r.id]?.star:data[r.id]?.state===v);
 const count=v=>rows.filter(r=>match(r,v)).length;
-const company=$('company'),topic=$('topic'),query=$('query');
+const scope=$('scope'),company=$('company'),topic=$('topic'),query=$('query');
 company.add(new Option('全部公司',''));
 for(const name of new Set(rows.map(r=>sources[r.s].name)))company.add(new Option(name,name));
 topic.add(new Option('全部专题',-1));
 cats.forEach((c,i)=>topic.add(new Option(c,i)));
 function sidebar(){
- const total=count(3);
+ const total=count(3), pct=Math.floor(total*100/rows.length);
  $('stats').textContent='已掌握 '+total+' / '+rows.length;
- $('pct').textContent=total+'%';
- document.querySelector('.ring').style.setProperty('--pct',total+'%');
+ $('pct').textContent=pct+'%';
+ document.querySelector('.ring').style.setProperty('--pct',pct+'%');
  $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(view===i&&!post&&cat<0&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
- $('topics').innerHTML=cats.map((s,i)=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(i+4)+s+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('');
+ $('topics').innerHTML=cats.map((s,i)=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+s+'<em>'+rows.filter(r=>r.c===i).length+'</em></button>').join('');
 }
 function answer(r){
  const state=data[r.id]?.state;
- return '<div class="answer"><b>AI 参考回答</b>'+r.a+'<div class="actions"><a target="_blank" rel="noopener" href="'+sources[r.s].url+'">'+(r.s==='00'?'LINUX DO':'牛客')+' 原帖 ↗</a>'+[2,3].map(n=>'<button data-state="'+n+'" data-id="'+r.id+'" class="'+(state===n?'selected':'')+'">'+(n===2?'待复习':'已掌握')+'</button>').join('')+'</div></div>';
+ return '<div class="answer"><b>AI 参考回答</b>'+r.a+'<div class="actions"><a target="_blank" rel="noopener" href="'+sources[r.s].url+'">'+label(r.s)+' ↗</a>'+[2,3].map(n=>'<button data-state="'+n+'" data-id="'+r.id+'" class="'+(state===n?'selected':'')+'">'+(n===2?'待复习':'已掌握')+'</button>').join('')+'</div></div>';
 }
 function render(){
  const term=query.value.trim().toLowerCase();
- filtered=rows.filter(r=>match(r,view)&&(!post||post===r.s)&&(cat<0||cat===r.c)&&(!company.value||company.value===sources[r.s].name)&&[r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ filtered=rows.filter(r=>match(r,view)&&(!scope.value||(scope.value==='new'?r.id>100:sources[r.s].kind===scope.value))&&(!post||post===r.s)&&(cat<0||cat===r.c)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
  sidebar();
  $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':cat>=0?cats[cat]:views[view])+'<span>'+filtered.length+' 题</span>';
  $('expand').hidden=!filtered.length;
@@ -53,7 +54,7 @@ function render(){
  $('practice').textContent=filtered.length?'随机练习 '+Math.min(filtered.length,10)+' 题　→':'暂无可练题目';
  $('list').innerHTML=filtered.map(r=>{
   const show=opened.has(r.id),d=data[r.id]||{};
-  return '<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
+  return '<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
  }).join('')||'<div class="empty">这里暂时没有题目。<button data-view="0">返回全部题目</button></div>';
 }
 function page(feed){
@@ -63,11 +64,12 @@ function page(feed){
  $('posts').classList.toggle('active',feed);
 }
 function reset(v=0,c=-1,s='',feed=false){
- view=v;cat=c;post=s;topic.value=cat;company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
+ view=v;cat=c;post=s;topic.value=cat;scope.value=company.value=query.value='';opened.clear();page(feed);render();window.scrollTo(0,0);
 }
-$('links').innerHTML=Object.entries(sources).map(([s,x])=>'<div class="source"><a target="_blank" rel="noopener" href="'+x.url+'"><small>'+(s==='00'?'LINUX DO':'牛客')+' · '+x.name+'</small>'+x.title+' ↗</a><button data-source="'+s+'">'+rows.filter(r=>r.s===s).length+' 题 →</button></div>').join('');
+$('links').innerHTML=Object.entries(sources).sort((a,b)=>Number(a[1].kind==='面经整理')-Number(b[1].kind==='面经整理')).map(([s,x])=>'<div class="source"><a target="_blank" rel="noopener" href="'+x.url+'"><small>'+label(s)+' · '+x.name+'</small>'+x.title+' ↗</a><button data-source="'+s+'">'+rows.filter(r=>r.s===s).length+' 题 →</button></div>').join('');
 $('library').onclick=()=>reset();
 $('posts').onclick=()=>reset(0,-1,'',true);
+scope.onchange=()=>{post='';render()};
 company.onchange=()=>{post='';render()};
 topic.onchange=()=>{cat=+topic.value;post='';render()};
 query.oninput=render;
