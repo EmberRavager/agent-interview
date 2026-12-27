@@ -263,7 +263,12 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 例如业务人员原来要描述口径、等人写 SQL、再改筛选条件。让助手负责澄清和查询后，用同一批需求比较从提问到拿到正确结果的时间，同时检查错误率和人工介入率。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain SQL Agent](https://docs.langchain.com/oss/python/langchain/sql-agent)
+- 开源实现　[LangChain 数据库工具](https://github.com/langchain-ai/langchain-community/blob/main/libs/community/langchain_community/utilities/sql_database.py)
+- 论文与评测　[BIRD](https://arxiv.org/abs/2305.03111)（摘要）真实数据库上的文本转 SQL 需考虑值与业务知识。
+- 国内开发实践　[飞致云 SQLBot](https://github.com/dataease/SQLBot/blob/main/README.md)
 
 [58 同城 · 牛客 · 帖子](https://www.nowcoder.com/discuss/941138590514356224?sourceSSR=post)
 
@@ -427,7 +432,12 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 格式正确只说明数据形状合规。服务端仍要验证资源归属、金额上限和当前业务状态，例如用户不能靠传入别人的订单号申请退款。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI 安全](https://developers.openai.com/api/docs/guides/agent-builder-safety/)
+- 开源实现　[OpenAI Agents SDK · 函数工具校验、审批和超时](https://github.com/openai/openai-agents-python/blob/main/src/agents/tool.py)
+- 论文与评测　[AgentDojo](https://arxiv.org/abs/2406.13352)（摘要）评测不可信输入对工具代理安全性及任务效用的影响。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
@@ -437,7 +447,12 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 外部手册只能作为资料。执行层必须独立检查权限和审批状态，模型即使误读文本也不能绕过业务规则。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[OpenAI 安全](https://developers.openai.com/api/docs/guides/agent-builder-safety/)
+- 开源实现　[OpenAI Agents SDK · 函数工具校验、审批和超时](https://github.com/openai/openai-agents-python/blob/main/src/agents/tool.py)
+- 论文与评测　[AgentDojo](https://arxiv.org/abs/2406.13352)（摘要）评测不可信输入对工具代理安全性及任务效用的影响。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932565368587976704?sourceSSR=post)
 
@@ -479,9 +494,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 23 · 压缩提示词怎么写？漏掉关键信息怎么补救？
 
-要求按目标、已确认事实、未决问题、来源分栏，不推测缺失值。用已知关键字段校验摘要，失败时回读原文。
+提示中要求按目标、硬约束、已确认事实、未决项和原文位置输出，缺失写未知。订单号等关键字段另存结构化状态。压缩后比对必填字段，漏项按引用回读原文再生成。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+- 开源实现　[LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)
+- 论文与评测　[Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1)（正文选读）论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。
+- 国内开发实践　[字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)
 
 [京东 · 牛客 · 帖子](https://www.nowcoder.com/discuss/939625784929538048?sourceSSR=post)
 
@@ -741,9 +761,14 @@ BM25 和余弦分数的尺度不同，直接相加会让数值较大的一路占
 
 ### 433 · 三场复盘会要把最长的移到周四并避开客户会，先调哪些工具？
 
-先只读查询复盘列表、时长和相关日历，再用最长会议的参会人与时长找候选空档，确认后改期。
+先查三场复盘的起止时间和时区，按实际时长选最长者。用组织者、参会人及客户会所在日历查周四忙闲，找足够长的连续空档。展示改期影响，确认后再提交更新。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Google Calendar 空闲](https://developers.google.com/calendar/api/v3/reference/freebusy/query)
+- 开源实现　[Calendar API 描述](https://github.com/googleapis/google-api-python-client/blob/main/googleapiclient/discovery_cache/documents/calendar.v3.json)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · Excel Agent 工具执行与纠错](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk_excel_agent/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -768,7 +793,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 复用仍有效的会议列表和参会人，把周四的候选时间作废，新结果须匹配当前计划版本。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Google Calendar](https://developers.google.com/calendar/api/v3/reference/events/update)
+- 开源实现　[Calendar API 描述](https://github.com/googleapis/google-api-python-client/blob/main/googleapiclient/discovery_cache/documents/calendar.v3.json)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -776,9 +806,14 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 ### 435 · 用户确认一小时的会议后，组织者改成了九十分钟，能直接更新吗？
 
-旧确认已不覆盖新时长。重新读取日历，校验冲突，向用户展示变更后再次确认。
+不能直接改。会议从 60 分钟变为 90 分钟会影响空档和确认范围。重新读取事件，按新时长查冲突，展示差异再次确认，提交时用版本条件防止并发覆盖。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Google Calendar 版本](https://developers.google.com/calendar/api/guides/version-resources)
+- 开源实现　[Calendar API 描述](https://github.com/googleapis/google-api-python-client/blob/main/googleapiclient/discovery_cache/documents/calendar.v3.json)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/953777276263333888?sourceSSR=post)
 
@@ -867,7 +902,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 先匹配发布版本和调用栈，再检索关联代码与变更。用最小复现验证假设，证据不足时只给候选位置。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Git 历史](https://git-scm.com/docs/git-log)
+- 开源实现　[Git grep](https://github.com/git/git/blob/master/builtin/grep.c)
+- 论文与评测　[RepoCoder](https://arxiv.org/abs/2303.12570)（摘要）结合迭代检索与跨文件代码生成。
+- 国内开发实践　[通义 Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/README.md)
 
 [百度 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541608092303360?sourceSSR=post)
 
@@ -877,7 +917,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 可用测试在错误目录运行作例子。核对工作目录、命令和实际执行的用例数，再固定项目根目录，零用例时阻止通过。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[SWE-bench · 评测环境与结果分类](https://www.swebench.com/SWE-bench/guides/evaluation/)
+- 开源实现　[SWE-bench · 修复与原有测试结果判定](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py)
+- 论文与评测　[SWE-bench · 真实仓库问题解决](https://arxiv.org/html/2310.06770v1)（正文选读）SWE-bench 同时检查缺陷是否修好以及原来通过的测试是否回退。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [vivo · 牛客 · 帖子](https://www.nowcoder.com/discuss/932016298563809280?sourceSSR=post)
 
@@ -885,9 +930,14 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 ### 65 · 团队使用不同 Coding Agent，如何统一开发规范？
 
-维护一份版本化规则，按工具同步到各自入口。格式、测试和依赖边界交给 CI 检查，避免仅靠模型遵守。
+维护一份版本化团队规则，按不同助手的指令加载方式生成对应入口。用同一个小改动检查各工具能否找到命令和目录限制。格式、测试和依赖边界由 CI 再验证。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Codex 项目指令](https://developers.openai.com/codex/guides/agents-md/)
+- 开源实现　[Pi Session](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/src/core/agent-session.ts)
+- 论文与评测　[SWE-agent](https://arxiv.org/abs/2405.15793)（摘要）代理与计算机交互接口会影响软件任务表现。
+- 国内开发实践　[通义 Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/README.md)
 
 [迅雷 · 牛客 · 帖子](https://www.nowcoder.com/discuss/932392798559432704?sourceSSR=post)
 
@@ -897,7 +947,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 先用独立于生成过程的测试验证需求，再检查回归、越权和无关改动。用相同仓库快照对比任务通过率与人工返工时间，防止改弱测试也被算作成功。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[SWE-bench · 评测环境与结果分类](https://www.swebench.com/SWE-bench/guides/evaluation/)
+- 开源实现　[SWE-bench · 修复与原有测试结果判定](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py)
+- 论文与评测　[SWE-bench · 真实仓库问题解决](https://arxiv.org/html/2310.06770v1)（正文选读）SWE-bench 同时检查缺陷是否修好以及原来通过的测试是否回退。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/938541088820695040?sourceSSR=post)
 
@@ -907,7 +962,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 比较实际输入文件、系统指令、检索范围、工具权限和重试预算。用同一仓库快照与验收测试复跑，才能区分工具差异和随机波动。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[SWE-bench · 评测环境与结果分类](https://www.swebench.com/SWE-bench/guides/evaluation/)
+- 开源实现　[SWE-bench · 修复与原有测试结果判定](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py)
+- 论文与评测　[AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1)（正文选读）研究指出只比准确率会遗漏成本、重复尝试与评测配置的影响。
+- 国内开发实践　[魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)
 
 [广州多家企业 · LINUX DO · 帖子](https://linux.do/t/topic/2365650)
 
@@ -921,7 +981,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 先核验身份和保单，再抽取材料并检查完整性。责任认定后交给规则引擎计算，审批通过才能发起支付。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 中断、节点重入与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- 开源实现　[LangGraph · interrupt 和恢复值](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/940357369693810688?sourceSSR=post)
 
@@ -931,7 +996,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 对照险种要求生成缺失清单，解释每份材料的用途和要求。保存已通过项，补交后只重查受影响部分。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Pydantic · 字段与模型级校验](https://docs.pydantic.dev/latest/concepts/validators/)
+- 开源实现　[Pydantic · model_validator](https://github.com/pydantic/pydantic/blob/main/pydantic/functional_validators.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/940357369693810688?sourceSSR=post)
 
@@ -941,7 +1011,12 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 保留前后版本和证据，标记依赖旧事实的结论失效。从受影响的节点重算，重大矛盾交人工核实。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[LangGraph · 中断、节点重入与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- 开源实现　[LangGraph · interrupt 和恢复值](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py)
+- 论文与评测　[τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1)（正文选读）基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/940357369693810688?sourceSSR=post)
 
@@ -949,8 +1024,13 @@ DAG 表达某版计划的依赖与可并行步骤，状态机管理运行、等�
 
 ### 88 · 理赔金额算错了，怎么校验和兜底？
 
-模型提取字段，规则引擎按保单版本计算。独立复核免赔额、上限和单位，金额不一致时冻结支付并交人工。
+模型只提取金额、币种和单据位置。计算服务按保单版本处理免赔额、比例、限额及舍入。用零赔付、刚过免赔额和触及上限三类样例复核。差额解释不清时暂停支付并转人工。
 
-*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*
+**回答依据 · 2026-12-27**
+
+- 官方文档与工程博客　[Python Decimal](https://docs.python.org/3/library/decimal.html)
+- 开源实现　[CPython Decimal](https://github.com/python/cpython/blob/main/Lib/_pydecimal.py)
+- 论文与评测　[Decimal 测试](https://github.com/python/cpython/blob/main/Lib/test/test_decimal.py)（测试选读）检查精度、舍入与异常。
+- 国内开发实践　[字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)
 
 [小米 · 牛客 · 帖子](https://www.nowcoder.com/discuss/940357369693810688?sourceSSR=post)

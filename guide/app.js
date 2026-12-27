@@ -2,21 +2,21 @@ const $ = id=>document.getElementById(id);
 const {rows,cats,sources,tracks,quick}=bank;
 const {references,layers}=bank;
 const review=$('review');
-let researched=new URLSearchParams(location.search).get('review')==='1';
-const reviewed=rows.filter(r=>r.evidence);
+let examplesOnly=new URLSearchParams(location.search).get('examples')==='1';
+const hasExample=r=>r.evidence.some(k=>references[k].scope==='本地运行');
+const examples=rows.filter(hasExample);
 function reviewMode(on){
- researched=on;
+ examplesOnly=on;
  const url=new URL(location.href);
- if(on)url.searchParams.set('review','1');else url.searchParams.delete('review');
+ if(on)url.searchParams.set('examples','1');else url.searchParams.delete('examples');
  try{history.replaceState(null,'',url)}catch{}
 }
-review.onclick=()=>{reviewMode(!researched);render()};
+review.onclick=()=>{reviewMode(!examplesOnly);render()};
 function citations(r){
- if(!r.evidence)return '<div class="legacy">待复核 · 这条简答尚未完成四层资料对照。</div>';
  return '<details class="citations"><summary>查看四层依据 · '+r.reviewed+'</summary>'+r.evidence.map(k=>{
   const x=references[k];
   return '<a target="_blank" rel="noopener" href="'+x.url+'"><span>'+layers[x.layer]+'</span><span>'+x.name+(x.scope?'（'+x.scope+'）':'')+' ↗</span></a>'+(x.finding?'<div class="finding">'+x.finding+'</div>':'');
- }).join('')+'<small>资料说明相关机制与案例。工程建议需按场景验证，未独立复现实验。</small></details>';
+ }).join('')+'<small>各层资料用于核对机制或对照案例。测试选读仅指阅读测试代码，工程建议需按场景验证。</small></details>';
 }
 const picks=tracks.flatMap(t=>t[2]);
 const byId=new Map(rows.map(r=>[r.id,r]));
@@ -95,7 +95,7 @@ function sidebar(available){
  $('stats').textContent='已掌握 '+total+' / '+rows.length;
  $('pct').textContent=pct+'%';
  document.querySelector('.ring').style.setProperty('--pct',pct+'%');
- $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(!researched&&!route&&view===i&&!post&&cat===-1&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
+ $('views').innerHTML=views.map((s,i)=>'<button data-view="'+i+'" class="'+(!examplesOnly&&!route&&view===i&&!post&&cat===-1&&$('feed').hidden?'selected':'')+'">'+icon(i)+s+'<em>'+count(i)+'</em></button>').join('');
  $('topics').innerHTML=groups.map(([name,ids],j)=>
  '<button class="area '+(cat===-2-j?'selected':'')+'" data-cat="'+(-2-j)+'">'+name+'<em>'+sum(ids)+'</em></button>'+
  ids.map(i=>'<button data-cat="'+i+'" class="'+(cat===i?'selected':'')+'">'+icon(4+i%10)+cats[i]+'<em>'+counts[i]+'</em></button>').join('')).join('');
@@ -106,16 +106,16 @@ function answer(r){
 }
 function render(){
  const term=query.value.trim().toLowerCase();
- review.setAttribute('aria-pressed',String(researched));
- review.textContent=(researched?'✓ 已筛选 · 四层调研':'只看四层调研')+' '+reviewed.length+' 题';
- const available=routeRows().filter(r=>(!researched||r.evidence)&&match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
+ review.setAttribute('aria-pressed',String(examplesOnly));
+ review.textContent=(examplesOnly?'✓ 已筛选 · 可运行样例':'只看可运行样例')+' '+examples.length+' 题';
+ const available=routeRows().filter(r=>(!examplesOnly||hasExample(r))&&match(r,view)&&(!scope.value||sources[r.s].kind===scope.value)&&(!post||post===r.s)&&(!company.value||company.value===sources[r.s].name)&&[r.id,r.q,r.a,cats[r.c],sources[r.s].name].join(' ').toLowerCase().includes(term));
  filtered=available.filter(fits);
- const signature=JSON.stringify([researched,route,track.value,view,cat,post,term,scope.value,company.value]);
+ const signature=JSON.stringify([examplesOnly,route,track.value,view,cat,post,term,scope.value,company.value]);
  if(previous!==signature){limit=route==='pick'?65:50;previous=signature}
  $('more').hidden=filtered.length<=limit;
  $('more').textContent='再看 '+Math.min(50,filtered.length-limit)+' 题 · 余 '+(filtered.length-limit)+' 题';
  sidebar(available);
- $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':chosen()?chosen()[0]:cat>=0?cats[cat]:route==='new'?'本期新增':researched?'四层调研题集':route==='pick'?'精选面试题':route==='quick'?'考前速刷':views[view])+'<span>'+filtered.length+' 题</span>';
+ $('heading').innerHTML=(post?sources[post].name+' · 单篇练习':chosen()?chosen()[0]:cat>=0?cats[cat]:route==='new'?'本期新增':examplesOnly?'可运行样例':route==='pick'?'精选面试题':route==='quick'?'考前速刷':views[view])+'<span>'+filtered.length+' 题</span>';
  $('expand').hidden=!filtered.length;
  $('expand').textContent=filtered.every(r=>opened.has(r.id))?'收起全部答案':'展开全部答案';
  $('practice').disabled=!filtered.length;
@@ -124,7 +124,7 @@ function render(){
   const show=opened.has(r.id),d=data[r.id]||{};
   const group=route==='pick'&&tracks.find(t=>t[2].includes(r.id));
   const banner=group&&(!i||!group[2].includes(filtered[i-1].id))?'<div class="group"><strong>'+String(tracks.indexOf(group)+1).padStart(2,'0')+'　'+group[0]+'</strong><div>'+group[1]+'</div></div>':'';
-  return banner+'<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(r.evidence?'<span class="research-tag">四层调研</span>':'<span>待复核</span>')+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
+  return banner+'<article id="cn'+r.id+'"><div class="row"><span class="num">'+String(r.id).padStart(3,'0')+'</span><button class="ask" data-open="'+r.id+'" aria-expanded="'+show+'">'+r.q+'<span class="meta"><span class="tag t'+r.c+'">'+cats[r.c]+'</span>'+sources[r.s].name+' · '+sources[r.s].kind+(hasExample(r)?'<span class="research-tag">可运行样例</span>':'')+(d.state?'<span class="'+(d.state===3?'done':'later')+'">· '+views[d.state]+'</span>':'')+'</span></button><button class="icon '+(d.star?'saved':'')+'" aria-label="收藏" aria-pressed="'+!!d.star+'" data-star="'+r.id+'">'+icon(1)+'</button><button class="icon" aria-label="显示或收起答案" data-open="'+r.id+'">'+icon(show?16:15)+'</button></div>'+(show?answer(r):'')+'</article>';
  }).join('')||'<div class="empty">这里暂时没有题目。<button data-view="0">返回全部题目</button></div>';
 }
 function page(feed){

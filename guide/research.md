@@ -2,269 +2,786 @@
 
 [专题目录](README.md) · [面经出处](sources.md)
 
-每题按四类资料分别核对技术机制、具体实现、研究边界和国内项目的应用方式。论文摘要只支持摘要明确给出的结论。开源实现记录 Git blob ID，可比对同一路径的文件是否已变更。各层资料可能来自同一团队，不能视为四次独立验证。
+每题按四类资料分别核对技术机制、具体实现、研究边界和国内项目的应用方式。论文摘要只支持摘要明确给出的结论。测试选读表示阅读上游测试文件，本地运行表示实际执行本库样例。中文资料也包含社区教程与框架中文文档。开源实现记录 Git blob ID，可比对同一路径的文件是否已变更。各层资料可能来自同一团队，不能视为四次独立验证。
 
 ## 官方文档与工程博客
 
-- [Elastic · RRF 公式与 rank_constant](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)  · #12、#290、#345
+- [Elastic · RRF 公式与 rank_constant](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)  · #12、#290、#345、#611
 - [Lucene 9.12 · BM25 的 k1 与 b](https://lucene.apache.org/core/9_12_0/core/org/apache/lucene/search/similarities/BM25Similarity.html)  · #151、#212
 - [Elastic · match_phrase 与 slop](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase)  · #150、#760
-- [Milvus · 向量距离和相似度](https://milvus.io/docs/metric.md)  · #116、#117、#700
-- [Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)  · #13、#14、#549
+- [Milvus · 向量距离和相似度](https://milvus.io/docs/metric.md)  · #116、#117、#544、#700、#831
+- [Sentence Transformers · 先召回再交叉编码](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)  · #13、#14、#549、#887
 - [BGE-M3 · 三种检索表示](https://bge-model.com/bge/bge_m3.html)  · #147、#542、#606、#749
 - [Anthropic · 分块补充上下文及重排实验](https://www.anthropic.com/engineering/contextual-retrieval)  · #11、#209、#230、#231、#291、#610
-- [LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)  · #110、#199、#210、#289、#364、#445、#475、#521、#528、#541、#548、#567、#574、#730、#733、#746、#857、#948、#979
+- [LangChain · 两步、智能体与混合检索](https://docs.langchain.com/oss/python/langchain/retrieval)  · #97、#110、#199、#210、#289、#364、#445、#475、#521、#528、#541、#548、#567、#574、#730、#733、#746、#850、#857、#948、#979
 - [LangChain · 递归切分与中文标点](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)  · #16、#943
-- [Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)  · #169、#576、#736、#737、#738、#980
-- [Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)  · #18、#149、#159、#249、#531、#669、#731
+- [Microsoft GraphRAG · 图索引流程](https://microsoft.github.io/graphrag/index/overview/)  · #169、#576、#736、#737、#738、#756、#824、#980
+- [Ragas · 参考答案的证据覆盖](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/)  · #18、#149、#159、#249、#286、#513、#531、#669、#731、#950
 - [Elastic · 近似搜索和精确检索](https://www.elastic.co/docs/solutions/search/vector/knn)  · #118、#119、#120、#148、#543、#597、#598、#605、#732、#753、#993
-- [Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)  · #2、#7、#129、#184、#204、#241、#360、#533、#575、#602、#662、#977
-- [Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)  · #71、#109、#522、#527、#534、#917
-- [Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)  · #15、#17、#183、#205、#529、#641、#701、#702、#716、#883、#946、#947
-- [PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)  · #188、#211、#747、#748
+- [Anthropic · 工作流、工具与停止条件](https://www.anthropic.com/engineering/building-effective-agents)  · #2、#7、#129、#184、#204、#227、#241、#313、#315、#360、#533、#536、#575、#602、#631、#662、#835、#977
+- [Google SRE · 过载保护与截止时间](https://sre.google/sre-book/handling-overload/)  · #71、#109、#369、#377、#463、#522、#527、#534、#561、#917
+- [Docling · 分层切块和表头复用](https://docling-project.github.io/docling/concepts/chunking/)  · #15、#17、#175、#183、#205、#258、#365、#529、#641、#701、#702、#716、#883、#899、#946、#947
+- [PyMuPDF · 文本定位与高亮](https://pymupdf.readthedocs.io/en/latest/recipes-text.html)  · #188、#211、#503、#747、#748、#834
 - [Python · CSV 方言和 DictReader](https://docs.python.org/3/library/csv.html)  · #773
 - [Elastic · 多动作别名切换](https://www.elastic.co/docs/manage-data/data-store/aliases)  · #115
-- [Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)  · #19、#217、#222、#321、#337、#532、#661、#707、#820
-- [Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)  · #232、#573、#821、#884
-- [LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)  · #20、#108、#111、#112、#113、#114、#530、#568、#745、#932
+- [Ragas · 断言支持度](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)  · #19、#217、#222、#321、#337、#532、#630、#661、#707、#820
+- [Elastic · 布尔查询与过滤条件](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query)  · #232、#552、#573、#821、#884
+- [LlamaIndex · 入库管线和文档管理](https://docs.llamaindex.ai/en/stable/module_guides/loading/ingestion_pipeline/)  · #20、#108、#111、#112、#113、#114、#128、#530、#551、#568、#649、#728、#745、#811、#855、#886、#932
 - [LangChain · 动态工具选择](https://docs.langchain.com/oss/python/langchain/agents)  · #3、#215、#510、#742
 - [Redis · 向量索引、更新与过滤](https://redis.io/docs/latest/develop/ai/search-and-query/vectors/)  · #250
 - [Microsoft GraphRAG · 全局和局部查询](https://microsoft.github.io/graphrag/query/overview/)  · #170、#272、#739
 - [KeyBERT · 关键词候选与嵌入](https://maartengr.github.io/KeyBERT/)  · #553
-- [LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)  · #25、#26、#124、#126、#141、#216、#265、#267、#268、#269、#281、#340、#362、#464、#582、#637、#735、#757、#781、#819
+- [LangGraph · 记忆类型、写入时机与存储](https://docs.langchain.com/oss/python/langgraph/memory)  · #25、#26、#124、#126、#141、#216、#265、#267、#268、#269、#281、#340、#362、#464、#582、#637、#718、#722、#723、#735、#757、#781、#819
 - [LangChain · 按命名空间和键保存长期记忆](https://docs.langchain.com/oss/python/langchain/long-term-memory)  · #139、#257、#270、#581、#638、#734、#771、#798、#869
-- [LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)  · #6、#22、#123、#243、#280、#330、#717、#945
-- [Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)  · #24、#49、#121、#122、#140、#244、#248、#251、#266、#311、#331、#334、#583、#724、#752、#830
-- [Anthropic · 多智能体研究系统工程复盘](https://www.anthropic.com/engineering/multi-agent-research-system)  · #1、#59、#130、#358、#460
-- [LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)  · #27、#28、#47、#74、#127、#245、#284、#285、#333、#354、#359、#439、#501、#505、#555、#608、#657、#672、#925、#976
-- [LangGraph · 路由、并行与评估循环](https://docs.langchain.com/oss/python/langgraph/workflows-agents)  · #4、#5、#131、#132、#138、#200、#203、#288、#332、#351、#356、#361、#601、#741、#927
-- [LangChain · 多智能体路由](https://docs.langchain.com/oss/python/langchain/multi-agent/router)  · #133、#264、#271、#453、#459、#509、#978
-- [LangGraph · 超步、状态与合并规则](https://docs.langchain.com/oss/python/langgraph/graph-api)  · #8、#48、#72、#262、#357、#436、#902
-- [LangChain · 模型和工具中间件](https://docs.langchain.com/oss/python/langchain/middleware/overview)  · #10、#261、#454、#772
-- [PostgreSQL · 并发事务与隔离](https://www.postgresql.org/docs/current/transaction-iso.html)  · #526、#725
-- [Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)  · #51、#53、#58、#136、#142、#174、#197、#240、#299、#329、#438、#474、#508、#523、#538、#600、#625、#860、#934
+- [LangChain · 消息裁剪与摘要](https://docs.langchain.com/oss/python/langchain/short-term-memory)  · #6、#22、#23、#123、#125、#243、#280、#330、#587、#717、#945
+- [Anthropic · 上下文压缩、即时检索与笔记](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)  · #24、#49、#121、#122、#140、#244、#248、#251、#266、#311、#331、#334、#583、#615、#724、#752、#830
+- [Anthropic · 多智能体研究系统工程复盘](https://www.anthropic.com/engineering/multi-agent-research-system)  · #1、#59、#130、#350、#358、#460
+- [LangGraph · 线程、检查点与恢复](https://docs.langchain.com/oss/python/langgraph/persistence)  · #27、#28、#47、#64、#74、#127、#168、#245、#284、#285、#296、#333、#354、#359、#439、#501、#505、#535、#555、#608、#657、#672、#925、#976
+- [LangGraph · 路由、并行与评估循环](https://docs.langchain.com/oss/python/langgraph/workflows-agents)  · #4、#5、#131、#132、#138、#200、#203、#214、#288、#332、#351、#356、#361、#519、#601、#741、#894、#927
+- [LangChain · 多智能体路由](https://docs.langchain.com/oss/python/langchain/multi-agent/router)  · #93、#100、#133、#177、#264、#271、#453、#459、#509、#978
+- [LangGraph · 超步、状态与合并规则](https://docs.langchain.com/oss/python/langgraph/graph-api)  · #8、#9、#48、#72、#182、#242、#262、#357、#436、#750、#761、#902、#953、#975
+- [LangChain · 模型和工具中间件](https://docs.langchain.com/oss/python/langchain/middleware/overview)  · #10、#261、#454、#772、#895
+- [PostgreSQL · 并发事务与隔离](https://www.postgresql.org/docs/current/transaction-iso.html)  · #372、#375、#384、#386、#526、#645、#711、#712、#725
+- [Anthropic · 智能体评测、轨迹和判分器](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)  · #51、#53、#58、#99、#136、#142、#174、#197、#240、#299、#329、#438、#474、#508、#523、#538、#600、#625、#699、#726、#744、#860、#934
 - [OpenAI · 评测集与人工校准](https://platform.openai.com/docs/guides/evaluation-best-practices)  · #52、#55、#195、#298、#458、#595、#624、#825
 - [scikit-learn · 分类与聚合指标](https://scikit-learn.org/stable/modules/model_evaluation.html)  · #60、#273、#440、#441、#653、#826
-- [LangSmith · 离线和在线评测](https://docs.langchain.com/langsmith/evaluation-concepts)  · #54、#144、#194、#233、#252、#253、#442、#504、#626、#654、#704、#931
+- [LangSmith · 离线和在线评测](https://docs.langchain.com/langsmith/evaluation-concepts)  · #54、#144、#194、#233、#252、#253、#287、#312、#442、#504、#599、#626、#654、#704、#800、#931
 - [LangSmith · 智能体分步评估](https://docs.langchain.com/langsmith/evaluate-complex-agent)  · #57、#198、#336、#524、#674、#995
-- [LangSmith · 会话、轨迹与运行记录](https://docs.langchain.com/langsmith/observability-concepts)  · #193、#247、#274、#294、#592、#933
-- [Google SRE · 在线监控](https://sre.google/sre-book/monitoring-distributed-systems/)  · #206、#805、#906
-- [Prometheus · 直方图与分位数](https://prometheus.io/docs/practices/histograms/)  · #670
+- [LangSmith · 会话、轨迹与运行记录](https://docs.langchain.com/langsmith/observability-concepts)  · #193、#228、#247、#274、#294、#314、#452、#466、#592、#933、#951
+- [Google SRE · 在线监控](https://sre.google/sre-book/monitoring-distributed-systems/)  · #179、#181、#206、#344、#805、#841、#906
+- [Prometheus · 直方图与分位数](https://prometheus.io/docs/practices/histograms/)  · #670、#705
 - [Ragas · evaluate 的异常处理](https://docs.ragas.io/en/stable/references/evaluate/)  · #56
-- [Google SRE · 灰度发布与回滚](https://sre.google/workbook/canarying-releases/)  · #295、#623、#655
-- [OpenTelemetry · 轨迹与子跨度](https://opentelemetry.io/docs/concepts/signals/traces/)  · #192、#196、#207、#353、#566、#622
-- [SWE-bench · 评测环境与结果分类](https://www.swebench.com/SWE-bench/guides/evaluation/)  · #143、#297、#300、#823
+- [Google SRE · 灰度发布与回滚](https://sre.google/workbook/canarying-releases/)  · #283、#295、#540、#623、#655、#795
+- [OpenTelemetry · 轨迹与子跨度](https://opentelemetry.io/docs/concepts/signals/traces/)  · #192、#196、#207、#309、#353、#566、#622
+- [SWE-bench · 评测环境与结果分类](https://www.swebench.com/SWE-bench/guides/evaluation/)  · #62、#66、#70、#143、#239、#297、#300、#346、#347、#514、#763、#823、#832、#874、#984
 - [MCP 2025-11-25 · HTTP 与 SSE 传输兼容](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)  · #31
 - [MCP 2026-07-28 · 握手与请求元数据变更](https://modelcontextprotocol.io/specification/2026-07-28/changelog)  · #33
 - [MCP 2026-07-28 · 版本发现与兼容](https://modelcontextprotocol.io/specification/2026-07-28/basic/lifecycle)  · #32
 - [MCP 2026-07-28 · 工具列表与调用](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)  · #35、#776、#777、#778
-- [MCP 2026-07-28 · 消息与传输绑定](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)  · #201、#818
+- [MCP 2026-07-28 · 消息与传输绑定](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)  · #201、#462、#818
 - [MCP · 宿主、客户端和服务端](https://modelcontextprotocol.io/docs/learn/architecture)  · #36、#237、#276、#293、#539、#603、#632
 - [MCP 2025-11-25 · 授权与安全注意事项](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices)  · #185、#580
-- [OpenAI · 函数调用流程](https://platform.openai.com/docs/guides/function-calling)  · #39、#101、#238、#572、#780
+- [OpenAI · 函数调用流程](https://platform.openai.com/docs/guides/function-calling)  · #39、#101、#238、#254、#255、#572、#780、#892
 - [OpenAI · Chat Completions 消息结构](https://platform.openai.com/docs/api-reference/chat/create)  · #173、#779、#918
-- [Pydantic · 字段与模型级校验](https://docs.pydantic.dev/latest/concepts/validators/)  · #102、#673、#740
-- [Agent Skills · 文件规范](https://agentskills.io/specification)  · #105、#106、#236、#263
-- [Agent Skills · 宿主集成](https://agentskills.io/integrate-skills)  · #38、#107、#301
+- [Pydantic · 字段与模型级校验](https://docs.pydantic.dev/latest/concepts/validators/)  · #86、#102、#259、#673、#740、#788
+- [Agent Skills · 文件规范](https://agentskills.io/specification)  · #105、#106、#236、#260、#263、#317、#890、#891、#914、#935
+- [Agent Skills · 宿主集成](https://agentskills.io/integrate-skills)  · #38、#107、#301、#569、#754、#766、#871
 - [Anthropic · 技能与渐进式加载](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)  · #37、#104、#135、#506
-- [Anthropic · 工具接口设计与评测](https://www.anthropic.com/engineering/writing-tools-for-agents)  · #134、#137、#218、#302、#303
+- [Anthropic · 工具接口设计与评测](https://www.anthropic.com/engineering/writing-tools-for-agents)  · #84、#96、#134、#137、#218、#302、#303、#310、#796、#858
 - [Anthropic · 按需发现工具](https://www.anthropic.com/engineering/advanced-tool-use)  · #34、#335
-- [AWS Builders’ Library · 超时、重试和退避](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)  · #40、#219
-- [RFC 9111 · HTTP 缓存键和新鲜度](https://www.rfc-editor.org/rfc/rfc9111.html)  · #833
-- [etcd · 租约与原子比较事务](https://etcd.io/docs/v3.6/learning/api/)  · #43、#437
+- [AWS Builders’ Library · 超时、重试和退避](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)  · #40、#95、#219、#656
+- [RFC 9111 · HTTP 缓存键和新鲜度](https://www.rfc-editor.org/rfc/rfc9111.html)  · #476、#833
+- [etcd · 租约与原子比较事务](https://etcd.io/docs/v3.6/learning/api/)  · #43、#160、#307、#391、#437、#449
 - [Kubernetes · Lease 与选主](https://kubernetes.io/docs/concepts/architecture/leases/)  · #46、#355
 - [Kubernetes · 期望状态和控制器循环](https://kubernetes.io/docs/concepts/architecture/controller/)  · #42
 - [Hazelcast · 失效持锁者与 fencing 令牌](https://hazelcast.com/blog/long-live-distributed-locks/)  · #44、#45、#50
-- [LangGraph · 中断、节点重入与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)  · #172、#282、#363、#473
-- [AWS · 请求令牌、迟到请求与安全重试](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)  · #41、#502
-- [AWS · 事务发件箱和重复投递](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)  · #554、#658
+- [LangGraph · 中断、节点重入与恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)  · #85、#87、#172、#186、#187、#282、#323、#363、#451、#473、#759、#867
+- [AWS · 请求令牌、迟到请求与安全重试](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)  · #41、#163、#383、#502、#520、#875
+- [AWS · 事务发件箱和重复投递](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)  · #374、#385、#477、#554、#658、#668、#768
 - [Python asyncio · 任务取消与清理](https://docs.python.org/3/library/asyncio-task.html)  · #171、#607、#621
 - [Git · 多工作树和分支](https://git-scm.com/docs/git-worktree)  · #73
 - [OpenAI Agents SDK · 转交与输入过滤](https://openai.github.io/openai-agents-python/handoffs/)  · #21、#292、#352、#885
 - [Temporal · Activity 执行超时与重试](https://docs.temporal.io/activity-execution)  · #75、#246、#636
 - [Python asyncio · 队列与等待](https://docs.python.org/3/library/asyncio-queue.html)  · #916、#924
-- [LangGraph · 父子图的状态映射](https://docs.langchain.com/oss/python/langgraph/use-subgraphs)  · #999
+- [LangGraph · 父子图的状态映射](https://docs.langchain.com/oss/python/langgraph/use-subgraphs)  · #443、#444、#999
+- [OpenAI 提示](https://developers.openai.com/api/docs/guides/prompt-engineering/)  · #29、#30、#221、#942
+- [Anthropic 长任务](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)  · #61、#338、#339、#348、#537、#915
+- [LangChain 流式事件](https://docs.langchain.com/oss/python/langchain/streaming)  · #63、#639、#640、#944、#949
+- [Codex 项目指令](https://developers.openai.com/codex/guides/agents-md/)  · #65、#983、#986
+- [Git 历史](https://git-scm.com/docs/git-log)  · #67、#103、#507、#913
+- [GitHub 规格驱动](https://github.com/github/spec-kit/blob/main/spec-driven.md)  · #68、#69、#145、#675
+- [Kubernetes 资源](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)  · #76、#619
+- [PostgreSQL 行级安全](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)  · #77、#208、#774
+- [K8s 租户](https://kubernetes.io/docs/concepts/security/multi-tenancy/)  · #78、#213、#720
+- [OpenAI 安全](https://developers.openai.com/api/docs/guides/agent-builder-safety/)  · #79、#80、#275、#341、#342、#571、#721
+- [Google Maps 路线](https://developers.google.com/maps/documentation/routes/compute_route_directions)  · #81、#82、#83、#802、#803、#804、#845
+- [Python Decimal](https://docs.python.org/3/library/decimal.html)  · #88、#322、#770
+- [LangChain SQL Agent](https://docs.langchain.com/oss/python/langchain/sql-agent)  · #89、#90、#801、#881、#882、#900
+- [RFC6455 WebSocket](https://www.rfc-editor.org/rfc/rfc6455.txt)  · #91、#427
+- [OpenAI 流式事件](https://developers.openai.com/api/docs/guides/streaming-responses/)  · #92、#461、#909
+- [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)  · #94
+- [OpenAI 结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs/)  · #98、#158、#220、#547、#650、#994
+- [GitHub 代码评审](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/about-pull-request-reviews)  · #146、#837、#873
+- [HF CLIP](https://huggingface.co/docs/transformers/en/model_doc/clip)  · #152、#153、#154、#155、#156、#157、#919、#920、#921、#922、#923、#981
+- [RFC6585 限流](https://www.rfc-editor.org/rfc/rfc6585.txt)  · #161
+- [RFC5789 PATCH](https://www.rfc-editor.org/rfc/rfc5789.txt)  · #162
+- [Redis 持久化](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)  · #164、#393、#557、#558、#817
+- [Prometheus 埋点](https://prometheus.io/docs/practices/instrumentation/)  · #165、#308
+- [RFC9110 HTTP](https://www.rfc-editor.org/rfc/rfc9110.txt)  · #166、#180
+- [RFC826 ARP](https://www.rfc-editor.org/rfc/rfc826.txt)  · #167
+- [PaddleOCR](https://www.paddleocr.ai/latest/en/index.html)  · #176、#596、#703
+- [OpenAI 提示优化](https://developers.openai.com/api/docs/guides/prompt-optimizer/)  · #178、#755
+- [PyTorch MHA](https://docs.pytorch.org/docs/2.16/generated/torch.nn.MultiheadAttention.html)  · #189、#318、#469、#681、#682、#958、#959
+- [HF BLIP-2](https://huggingface.co/docs/transformers/en/model_doc/blip-2)  · #190、#785、#786
+- [WHATWG SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html)  · #191、#277、#306、#328、#512、#714
+- [VS Code 符号与引用](https://code.visualstudio.com/api/language-extensions/programmatic-language-features)  · #202、#349、#982
+- [Diffusers Wan](https://huggingface.co/docs/diffusers/en/api/pipelines/wan)  · #223、#224、#556、#696、#697、#698
+- [Unity ML Agents](https://unity-technologies.github.io/ml-agents/ML-Agents-Overview/)  · #225、#226
+- [GitHub 分支保护](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)  · #229、#836
+- [Claude Code 沙箱](https://www.anthropic.com/engineering/claude-code-sandboxing)  · #234、#343、#511、#620、#647、#987
+- [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)  · #235、#515、#648、#758、#910
+- [PostgreSQL 排序与分页](https://www.postgresql.org/docs/current/queries-limit.html)  · #256
+- [AWS 分片上传](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)  · #278、#279
+- [EMQX 消息与会话](https://docs.emqx.com/en/emqx/latest/messaging/mqtt-concepts.html)  · #304、#305、#715
+- [Claude Code](https://code.claude.com/docs/en/how-claude-code-works)  · #316、#614
+- [PEFT LoRA](https://huggingface.co/docs/peft/en/developer_guides/lora)  · #319、#457、#679、#859
+- [TRL GRPO](https://huggingface.co/docs/trl/en/grpo_trainer)  · #320、#525、#690、#693、#694、#695、#799、#939、#961、#989
+- [OR-Tools 装箱](https://developers.google.com/optimization/pack/bin_packing)  · #324、#325
+- [Redis 有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)  · #326、#782、#868
+- [Kubernetes CronJob](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)  · #327
+- [Python JSON](https://docs.python.org/3/library/json.html)  · #366、#494
+- [InnoDB 索引页](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)  · #367、#447、#816
+- [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html)  · #368、#380、#762
+- [RocketMQ 普通消息](https://rocketmq.apache.org/docs/featureBehavior/01normalmessage/)  · #370、#382
+- [MySQL 聚簇及二级索引](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)  · #371
+- [Redis Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/)  · #373、#376、#713、#769
+- [InnoDB 隔离](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)  · #378
+- [InnoDB 锁](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)  · #379、#448
+- [MySQL 复制线程](https://dev.mysql.com/doc/refman/8.4/en/replication-threads.html)  · #381
+- [RabbitMQ AMQP](https://www.rabbitmq.com/tutorials/amqp-concepts)  · #387
+- [Kafka 设计](https://kafka.apache.org/41/design/design/)  · #388、#392、#646
+- [ClickHouse MergeTree](https://clickhouse.com/docs/engines/table-engines/mergetree-family/mergetree)  · #389
+- [MySQL 复制](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html)  · #390
+- [MySQL 组合索引](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)  · #394、#396、#643
+- [MySQL 索引优化](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html)  · #395
+- [JDK 线程](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html)  · #397
+- [JVM 内存](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html)  · #398、#666
+- [JDK 读写锁](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantReadWriteLock.html)  · #399、#400、#401
+- [JDK ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)  · #402
+- [JDK HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html)  · #403、#404、#642
+- [JLS 17 线程与锁](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html)  · #405、#665
+- [JDK AQS](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/AbstractQueuedSynchronizer.html)  · #406
+- [JDK 线程池参数与拒绝策略](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)  · #407、#408、#411、#517、#593、#664、#926
+- [JDK21 并发包](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html)  · #409
+- [JDK 原子更新](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html)  · #410
+- [JDK ThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html)  · #412
+- [Spring 事务代理](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html)  · #413
+- [Spring 代理](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)  · #414
+- [Spring 生命周期](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html)  · #415、#877、#897
+- [Linux clone](https://man7.org/linux/man-pages/man2/clone.2.html)  · #416、#426
+- [Linux 调度](https://man7.org/linux/man-pages/man7/sched.7.html)  · #417
+- [Linux 系统调用](https://man7.org/linux/man-pages/man2/syscalls.2.html)  · #418
+- [RFC9293 TCP](https://www.rfc-editor.org/rfc/rfc9293.txt)  · #419、#424、#425
+- [TCP 拥塞控制](https://www.rfc-editor.org/rfc/rfc5681.txt)  · #420
+- [RFC9000 QUIC](https://www.rfc-editor.org/rfc/rfc9000.txt)  · #421
+- [Linux epoll](https://man7.org/linux/man-pages/man7/epoll.7.html)  · #422
+- [Linux sendfile](https://man7.org/linux/man-pages/man2/sendfile.2.html)  · #423
+- [RFC6749 OAuth](https://www.rfc-editor.org/rfc/rfc6749.txt)  · #428
+- [Linux pipe](https://man7.org/linux/man-pages/man7/pipe.7.html)  · #429、#430
+- [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.txt)  · #431
+- [gRPC 调用](https://grpc.io/docs/what-is-grpc/core-concepts/)  · #432、#794、#893
+- [Google Calendar 空闲](https://developers.google.com/calendar/api/v3/reference/freebusy/query)  · #433
+- [Google Calendar](https://developers.google.com/calendar/api/v3/reference/events/update)  · #434
+- [Google Calendar 版本](https://developers.google.com/calendar/api/guides/version-resources)  · #435
+- [HF KV Cache](https://huggingface.co/docs/transformers/en/kv_cache)  · #446、#604、#677
+- [AWS Saga 编排](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)  · #450
+- [OpenTelemetry 传播](https://opentelemetry.io/docs/concepts/context-propagation/)  · #455
+- [HF Mixtral](https://huggingface.co/docs/transformers/en/model_doc/mixtral)  · #456、#685
+- [InnoDB redo](https://dev.mysql.com/doc/refman/8.4/en/innodb-redo-log.html)  · #465
+- [TRL SFT](https://huggingface.co/docs/trl/en/sft_trainer)  · #467、#686、#687、#689、#691、#692、#727、#729、#791、#806、#810
+- [TRL DPO](https://huggingface.co/docs/trl/en/dpo_trainer)  · #468、#688、#991
+- [PyTorch 缩放点积](https://docs.pytorch.org/docs/2.16/generated/torch.nn.functional.scaled_dot_product_attention.html)  · #470
+- [FastAPI async](https://fastapi.tiangolo.com/async/)  · #471
+- [Python 数据模型](https://docs.python.org/3/reference/datamodel.html)  · #472、#629、#790
+- [JDK 访问顺序映射](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedHashMap.html)  · #478、#880
+- [Python 字符串](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)  · #479、#570、#659
+- [Python deque](https://docs.python.org/3/library/collections.html#collections.deque)  · #480、#481、#484、#499、#578、#652、#663、#765
+- [Python 排序](https://docs.python.org/3/howto/sorting.html)  · #482、#487、#488、#613、#843、#866
+- [JDK 数组](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html)  · #483、#633
+- [Python Counter](https://docs.python.org/3/library/collections.html#collections.Counter)  · #485、#793
+- [JDK TreeMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html)  · #486
+- [JDK 链表](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html)  · #489、#492、#585、#838、#839、#840
+- [Python 组合](https://docs.python.org/3/library/itertools.html#itertools.combinations)  · #490、#491、#516
+- [Python 迭代](https://docs.python.org/3/library/itertools.html)  · #493
+- [Python 二分](https://docs.python.org/3/library/bisect.html)  · #495、#496
+- [asyncio 并发](https://docs.python.org/3/library/asyncio-sync.html)  · #497、#787
+- [Python IO](https://docs.python.org/3/library/io.html)  · #498
+- [Python 拓扑排序](https://docs.python.org/3/library/graphlib.html)  · #500
+- [HF BERT](https://huggingface.co/docs/transformers/en/model_doc/bert)  · #518、#683
+- [ShardingSphere 分片](https://shardingsphere.apache.org/document/current/en/features/sharding/concept/)  · #545、#930
+- [Redis Cluster](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)  · #546、#562、#591
+- [Git diff](https://git-scm.com/docs/git-diff)  · #550、#872
+- [Redis CLI](https://redis.io/docs/latest/develop/tools/cli/)  · #559、#560
+- [Redis Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/)  · #563
+- [OpenAI 实时交互](https://developers.openai.com/api/docs/guides/realtime-conversations/)  · #564、#671、#904
+- [llama.cpp 基准](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/README.md)  · #565
+- [Redisson 锁](https://redisson.pro/docs/data-and-services/locks-and-synchronizers/)  · #577、#644
+- [S3 预签名](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)  · #579
+- [Eino 文档](https://www.cloudwego.io/docs/eino/overview/)  · #584、#708、#709
+- [Git 补丁](https://git-scm.com/docs/git-apply)  · #586、#616、#618、#822、#912、#985
+- [Flink 状态](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/)  · #588、#589
+- [Elastic 字段](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/field-data-types)  · #590
+- [Claude Agent SDK](https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk)  · #594
+- [HF 生成](https://huggingface.co/docs/transformers/en/main_classes/text_generation)  · #609、#635、#684
+- [RabbitMQ 发布确认](https://www.rabbitmq.com/tutorials/tutorial-seven-java)  · #612
+- [Python 子进程](https://docs.python.org/3/library/subprocess.html)  · #617
+- [Python threading](https://docs.python.org/3/library/threading.html)  · #627、#879
+- [Python functools](https://docs.python.org/3/library/functools.html)  · #628、#813、#814
+- [PostgreSQL 索引](https://www.postgresql.org/docs/current/indexes-types.html)  · #634
+- [OpenAI 提示缓存](https://developers.openai.com/api/docs/guides/prompt-caching/)  · #651、#743、#901
+- [sklearn 近邻](https://scikit-learn.org/stable/modules/neighbors.html)  · #660
+- [Playwright 上下文](https://playwright.dev/docs/browser-contexts)  · #667、#907、#908
+- [vLLM 量化](https://docs.vllm.ai/en/latest/features/quantization/)  · #676、#678、#905
+- [PyTorch LSTM](https://docs.pytorch.org/docs/2.16/generated/torch.nn.LSTM.html)  · #680
+- [Python 笛卡尔积](https://docs.python.org/3/library/itertools.html#itertools.product)  · #706
+- [Elastic translog](https://www.elastic.co/docs/reference/elasticsearch/index-settings/translog)  · #710
+- [Koishi 插件生命周期](https://koishi.chat/zh-CN/guide/plugin/lifecycle.html)  · #719
+- [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview)  · #751、#998
+- [Python 集合](https://docs.python.org/3/library/collections.html)  · #764
+- [HF Qwen3-VL](https://huggingface.co/docs/transformers/en/model_doc/qwen3_vl)  · #767、#797、#861、#903、#940、#941、#954、#955、#956、#988、#1000
+- [Presidio 匿名化](https://data-privacy-stack.github.io/presidio/anonymizer/)  · #775
+- [TensorFlow 双塔](https://www.tensorflow.org/recommenders/examples/basic_retrieval)  · #783、#847、#849、#851、#852、#853、#854、#888、#889
+- [TensorFlow 排序](https://www.tensorflow.org/recommenders/examples/basic_ranking)  · #784、#846、#848
+- [FastAPI 服务](https://fastapi.tiangolo.com/deployment/manually/)  · #789
+- [AgentScope](https://doc.agentscope.io/tutorial/task_tool.html)  · #792
+- [verl Agent Loop](https://verl.readthedocs.io/en/latest/advance/agent_loop.html)  · #807、#969、#992
+- [OpenAI PPO](https://spinningup.openai.com/en/latest/algorithms/ppo.html)  · #808、#970、#971、#972、#973、#974、#990
+- [K8s 配置](https://kubernetes.io/docs/concepts/configuration/configmap/)  · #809
+- [Python math](https://docs.python.org/3/library/math.html)  · #812
+- [InnoDB 各 SQL 加锁](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)  · #815
+- [AWS 设备影子](https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html)  · #827、#828、#829、#844、#896
+- [InnoDB 版本](https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html)  · #842
+- [Git grep](https://git-scm.com/docs/git-grep)  · #856
+- [Keras VAE](https://keras.io/examples/generative/vae/)  · #862
+- [PyTorch BCE](https://docs.pytorch.org/docs/2.16/generated/torch.nn.BCEWithLogitsLoss.html)  · #863
+- [Longformer](https://huggingface.co/docs/transformers/en/model_doc/longformer)  · #864
+- [Python 随机](https://docs.python.org/3/library/random.html)  · #865、#929
+- [K8s 发布](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)  · #870
+- [JDK ForkJoinPool](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ForkJoinPool.html)  · #876
+- [FastAPI 路径](https://fastapi.tiangolo.com/tutorial/path-params/)  · #878
+- [Oracle G1](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html)  · #898
+- [LangGraph4j](https://github.com/langgraph4j/langgraph4j/blob/main/README.md)  · #911
+- [JDK Object](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html)  · #928
+- [React 并发渲染](https://react.dev/blog/2022/03/29/react-v18)  · #936
+- [Vue 渲染](https://vuejs.org/guide/extras/rendering-mechanism.html)  · #937
+- [Spring BeanFactory](https://docs.spring.io/spring-framework/reference/core/beans/beanfactory.html)  · #938
+- [FFmpeg 时间戳](https://www.ffmpeg.org/ffmpeg.html)  · #952
+- [HF SAM2](https://huggingface.co/docs/transformers/en/model_doc/sam2_video)  · #957
+- [PyTorch AdamW](https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html)  · #960
+- [FFmpeg 解复用](https://ffmpeg.org/doxygen/trunk/group__lavf__decoding.html)  · #962、#964、#965
+- [MDN 音频](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs)  · #963
+- [RFC6184 H264](https://www.rfc-editor.org/rfc/rfc6184.txt)  · #966
+- [WebRTC](https://www.rfc-editor.org/rfc/rfc8825.txt)  · #967
+- [WebRTC FEC](https://www.rfc-editor.org/rfc/rfc8854.txt)  · #968
+- [OpenAI 内容审核](https://developers.openai.com/api/docs/guides/moderation/)  · #996、#997
 
 ## 开源实现
 
-- [Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)  · Git blob `98b6e8c5f89d95d3e296f1b2a8b24d5cab5cc28b` · #118、#119、#120、#148、#534、#543、#732、#993
+- [Faiss · IndexIVF 探测列表选择](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexIVF.cpp)  · Git blob `98b6e8c5f89d95d3e296f1b2a8b24d5cab5cc28b` · #118、#119、#120、#148、#534、#543、#544、#732、#993
 - [Faiss · HNSW 贪心下降与 efSearch](https://github.com/facebookresearch/faiss/blob/main/faiss/impl/HNSW.cpp)  · Git blob `98562764ec2ff93db6053c7e14b3b8c4a8b472d1` · #598、#605
-- [Faiss · 向量范数、内积和距离内核](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances.cpp)  · Git blob `6540edaa9efe819db07c0a21a8260aebd785c7e6` · #116、#117
+- [Faiss · 向量范数、内积和距离内核](https://github.com/facebookresearch/faiss/blob/main/faiss/utils/distances.cpp)  · Git blob `6540edaa9efe819db07c0a21a8260aebd785c7e6` · #116、#117、#831
 - [Lucene · BM25Similarity 的 idf 和长度归一](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/search/similarities/BM25Similarity.java)  · Git blob `c54a019f4e26e9a73028c3236073c45f1884642c` · #151、#212
-- [LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)  · Git blob `797c6ddcb3012ab2faf11a84bb1d037fcf74ebd3` · #11、#12、#109、#210、#290、#291、#345
+- [LangChain v0.3 · EnsembleRetriever 并发与加权 RRF](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/ensemble.py)  · Git blob `797c6ddcb3012ab2faf11a84bb1d037fcf74ebd3` · #11、#12、#109、#210、#290、#291、#345、#611
 - [LangChain v0.3 · SelfQueryRetriever 查询翻译](https://github.com/langchain-ai/langchain/blob/v0.3/libs/langchain/langchain/retrievers/self_query/base.py)  · Git blob `c3a268d02bd62667960bcd13be2229029b412ec3` · #232、#289、#574、#746、#821、#884
 - [LangChain · ParentDocumentRetriever 父子 ID 映射](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/parent_document_retriever.py)  · Git blob `635f320f21f7ca5638fce3f769056aec1f15b61d` · #209、#641、#716
-- [LangChain · MultiQueryRetriever 查询并集](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py)  · Git blob `76105cbfd73f542ef61fb11ecc94ea5207a2473a` · #542、#857、#948、#979
+- [LangChain · MultiQueryRetriever 查询并集](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_query.py)  · Git blob `76105cbfd73f542ef61fb11ecc94ea5207a2473a` · #97、#542、#857、#948、#979
 - [Lucene · PhraseQuery 词位置](https://github.com/apache/lucene/blob/main/lucene/core/src/java/org/apache/lucene/search/PhraseQuery.java)  · Git blob `aa295c55686338b954c62bc8ace71a7ff84e7fff` · #150、#760
-- [WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)  · Git blob `50022934046bd1576cb79985711236816dda5b50` · #114、#541、#573、#745
+- [WeKnora · 限定租户与知识库的搜索](https://github.com/Tencent/WeKnora/blob/main/internal/application/service/knowledge.go)  · Git blob `50022934046bd1576cb79985711236816dda5b50` · #77、#114、#208、#541、#552、#573、#745、#774、#950
 - [FlagEmbedding · AbsReranker 句对评分](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/abc/inference/AbsReranker.py)  · Git blob `c7c6fec27f0a4dd0eaf93639bb9d19930dd0739f` · #13、#14、#549
 - [FlagEmbedding · 难负例挖掘脚本](https://github.com/FlagOpen/FlagEmbedding/blob/master/scripts/hn_mine.py)  · Git blob `3092aba8f711564fa1543dfc443ca6287275032a` · #606
 - [LlamaIndex · 分数过滤、相邻节点和长上下文排序](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/postprocessor/node.py)  · Git blob `3011cdfbca5198fb58c041723dd0f4d08834e020` · #231、#445、#610、#753
 - [LangChain · 检索后压缩](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/contextual_compression.py)  · Git blob `8f82c6f5b6dd24a9e07258661f0db03a8e8889a2` · #110
-- [LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)  · Git blob `8256bbc444949b87ec62b7b734eefeea344d98a7` · #2、#4、#7、#8、#204、#215、#360、#475、#522、#533、#548、#575、#902、#977
-- [LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)  · Git blob `bb7a2a3d0ea44bc6988fbf7c0db85aefe5a99546` · #169、#170、#272、#521、#576、#736、#737、#738、#739、#740、#980
-- [Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)  · Git blob `605e3cc82e5c6107d6bf97231b22dc4aec0117e0` · #15、#111、#205、#701、#747
+- [LangGraph 0.6.7 · 剩余步数与继续条件](https://github.com/langchain-ai/langgraph/blob/0.6.7/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py)  · Git blob `8256bbc444949b87ec62b7b734eefeea344d98a7` · #2、#4、#7、#8、#204、#215、#360、#475、#522、#533、#536、#548、#575、#761、#835、#902、#977
+- [LightRAG · 实体关系抽取和关联文本检索](https://github.com/HKUDS/LightRAG/blob/main/lightrag/operate.py)  · Git blob `bb7a2a3d0ea44bc6988fbf7c0db85aefe5a99546` · #169、#170、#272、#521、#576、#736、#737、#738、#739、#740、#756、#824、#980
+- [Docling · 按文件类型选择解析流程](https://github.com/docling-project/docling/blob/main/docling/document_converter.py)  · Git blob `605e3cc82e5c6107d6bf97231b22dc4aec0117e0` · #15、#111、#175、#205、#258、#365、#551、#701、#747、#899
 - [LangChain · Markdown 标题与段落合并](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/markdown.py)  · Git blob `e24c3ebbb9784a67aa2f65665e4dbc795ced8955` · #183、#947
 - [LangChain · 块合并、重叠和原文偏移](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/base.py)  · Git blob `19721ea5304a18f3d10938ae645b297b36b65860` · #17、#211、#230、#702、#946
 - [LangChain · 按分隔符递归拆分](https://github.com/langchain-ai/langchain/blob/master/libs/text-splitters/langchain_text_splitters/character.py)  · Git blob `8d97aef76fea034414a4bef458d494e8f432d01e` · #16、#943
 - [Elasticsearch · applyAliasActions](https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/cluster/metadata/MetadataIndexAliasesService.java)  · Git blob `d22e8a2a5ec13f115ff066c6dce1d676726b6eb8` · #115
 - [Ragas · 逐句判断参考答案的上下文覆盖](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_context_recall.py)  · Git blob `e3456a65cba236d5cfe36b89495da2945ccd8ac5` · #18、#149、#159、#531、#669
-- [Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)  · Git blob `32d474c815869f050a315966adc145dfa23adef2` · #19、#217、#222、#321、#337、#532、#661、#707、#820
+- [Ragas · 拆解断言和逐项判定](https://github.com/explodinggradients/ragas/blob/main/src/ragas/metrics/_faithfulness.py)  · Git blob `32d474c815869f050a315966adc145dfa23adef2` · #19、#217、#222、#321、#337、#532、#630、#661、#707、#820
 - [LangChain v0.3 · 来源 ID、强制更新与过期清理](https://github.com/langchain-ai/langchain/blob/v0.3/libs/core/langchain_core/indexing/api.py)  · Git blob `0dbea38172f367d8e28aefb5e2a782c10b93c5a2` · #20、#113、#568、#932
 - [Docling · 按预算切表并带回表头](https://github.com/docling-project/docling-core/blob/main/docling_core/transforms/chunker/hybrid_chunker.py)  · Git blob `e36eb4a64e4540a9b576b244da8718b964588229` · #529、#883
-- [PyMuPDF · search_for 和高亮标注](https://github.com/pymupdf/PyMuPDF/blob/main/src/__init__.py)  · Git blob `2bf780c103520841aaf436e7fa47ffa969b6ae36` · #188、#748
+- [PyMuPDF · search_for 和高亮标注](https://github.com/pymupdf/PyMuPDF/blob/main/src/__init__.py)  · Git blob `2bf780c103520841aaf436e7fa47ffa969b6ae36` · #188、#503、#748、#834
 - [LlamaIndex · 节点向量化与写入](https://github.com/run-llama/llama_index/blob/main/llama-index-core/llama_index/core/indices/vector_store/base.py)  · Git blob `da75301da8e3699dc27e29e9468382b0a4a81695` · #108、#112、#147、#199、#528、#730、#749
 - [Faiss · IndexFlat 精确搜索接口](https://github.com/facebookresearch/faiss/blob/main/faiss/IndexFlat.h)  · Git blob `52547ef1e8ae016d1cc948dfc90de43e14bf88aa` · #250、#597
 - [KeyBERT · extract_keywords](https://github.com/MaartenGr/KeyBERT/blob/master/keybert/_model.py)  · Git blob `752446f9041f7fe712c3abb92a78ef45c466364a` · #553
 - [CPython · DictReader 多列和缺列处理](https://github.com/python/cpython/blob/main/Lib/csv.py)  · Git blob `08b1d505fcbd25c4284e873036bd9c98f7122fcb` · #773
 - [FlagEmbedding · 查询编码和向量归一化](https://github.com/FlagOpen/FlagEmbedding/blob/master/FlagEmbedding/inference/embedder/encoder_only/base.py)  · Git blob `e3f8ae11b8ec8db17694a3d03c0ea1fa2fafcdb0` · #530、#700
-- [Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)  · Git blob `07326f4546c20bb8dfa6a0762e0bcdd114f6b657` · #25、#26、#124、#126、#267、#268、#269、#281、#464、#581、#582、#637、#638、#735、#757、#819
-- [Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)  · Git blob `5bd5512436cc6f3cbd5ce03d10808d3e6eef067b` · #27、#127、#139、#141、#257、#340、#362、#526、#672、#734、#781、#869
+- [Mem0 · add、search、update 和 history](https://github.com/mem0ai/mem0/blob/main/mem0/memory/main.py)  · Git blob `07326f4546c20bb8dfa6a0762e0bcdd114f6b657` · #25、#26、#124、#126、#267、#268、#269、#281、#464、#581、#582、#637、#638、#722、#723、#735、#757、#819
+- [Mem0 · SQLite 消息及修改历史](https://github.com/mem0ai/mem0/blob/main/mem0/memory/storage.py)  · Git blob `5bd5512436cc6f3cbd5ce03d10808d3e6eef067b` · #27、#127、#139、#141、#257、#340、#362、#526、#672、#718、#734、#781、#869
 - [Mem0 · MilvusDB 适配器和条件检索](https://github.com/mem0ai/mem0/blob/main/mem0/vector_stores/milvus.py)  · Git blob `c415722f4f09bc371932307afcad03c924a924b9` · #270、#771、#798
-- [LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)  · Git blob `8aeeecb128bcc2935eca39d1dc3d56b9bedd7abb` · #22、#24、#123、#173、#243、#244、#248、#251、#265、#266、#311、#330、#331、#717、#945
+- [LangChain · 摘要触发、截断与工具消息配对](https://github.com/langchain-ai/langchain/blob/master/libs/langchain_v1/langchain/agents/middleware/summarization.py)  · Git blob `8aeeecb128bcc2935eca39d1dc3d56b9bedd7abb` · #22、#23、#24、#123、#125、#173、#243、#244、#248、#251、#265、#266、#311、#330、#331、#587、#717、#945
 - [LangChain · trim_messages](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/messages/utils.py)  · Git blob `30f1f3c0df14838e013fe183d2a8521bb4d642f9` · #121、#140、#280、#752
 - [LangGraph · add_messages 按消息 ID 合并](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/message.py)  · Git blob `5f829e59e3bf15fc528ba241dfa486eabbeffb0b` · #6、#28、#364
-- [LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)  · Git blob `9e90b5bc07fc7103bbb697d815b0406466f723f5` · #5、#48、#49、#72、#122、#132、#133、#203、#216、#264、#271、#288、#356、#357、#358、#359、#361、#436、#453、#460、#509、#583、#925、#976
-- [LangGraph · ToolNode 校验与错误处理](https://github.com/langchain-ai/langgraph/blob/main/libs/prebuilt/langgraph/prebuilt/tool_node.py)  · Git blob `171becadd03f0661a11689299956efe1af4eff3b` · #3、#10、#200、#219、#238、#303、#459、#662、#742、#978
-- [Qwen-Agent · Assistant 注入检索内容](https://github.com/QwenLM/Qwen-Agent/blob/main/qwen_agent/agents/assistant.py)  · Git blob `a1ab161eb32b61a6d49caff40bdce9e231e4681d` · #567、#733
-- [DeerFlow · 主智能体工具、中间件和审批](https://github.com/bytedance/deer-flow/blob/main/backend/packages/harness/deerflow/agents/lead_agent/agent.py)  · Git blob `5d6ac5e91bb9c0c33b664831aa6cf3fcf37b16db` · #107、#184、#241、#261、#285、#454、#510、#602
-- [Eino · 图的分支和编译](https://github.com/cloudwego/eino/blob/main/compose/graph.go)  · Git blob `e2e36ab0a3115e419770a886b0f063bb4b284eaa` · #129、#262、#741
-- [τ-bench · calculate_reward 核对环境状态](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/base.py)  · Git blob `2461c3ebaf696757e0ce405bdb20376de88b0143` · #53、#142、#174、#299、#439、#474、#523、#538、#805、#860、#927
+- [LangGraph · StateGraph 的边、节点与 reducer](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/graph/state.py)  · Git blob `9e90b5bc07fc7103bbb697d815b0406466f723f5` · #5、#9、#48、#49、#72、#122、#128、#132、#133、#182、#203、#216、#242、#264、#271、#288、#356、#357、#358、#359、#361、#436、#443、#444、#453、#460、#509、#583、#750、#894、#925、#953、#975、#976
+- [LangGraph · ToolNode 校验与错误处理](https://github.com/langchain-ai/langgraph/blob/main/libs/prebuilt/langgraph/prebuilt/tool_node.py)  · Git blob `171becadd03f0661a11689299956efe1af4eff3b` · #3、#10、#200、#219、#238、#254、#255、#303、#459、#662、#742、#892、#978
+- [Qwen-Agent · Assistant 注入检索内容](https://github.com/QwenLM/Qwen-Agent/blob/main/qwen_agent/agents/assistant.py)  · Git blob `a1ab161eb32b61a6d49caff40bdce9e231e4681d` · #286、#513、#567、#649、#728、#733、#811、#855、#886
+- [DeerFlow · 主智能体工具、中间件和审批](https://github.com/bytedance/deer-flow/blob/main/backend/packages/harness/deerflow/agents/lead_agent/agent.py)  · Git blob `5d6ac5e91bb9c0c33b664831aa6cf3fcf37b16db` · #29、#30、#61、#107、#184、#227、#241、#261、#285、#313、#315、#338、#339、#454、#510、#537、#569、#602、#631、#895、#914、#998
+- [Eino · 图的分支和编译](https://github.com/cloudwego/eino/blob/main/compose/graph.go)  · Git blob `e2e36ab0a3115e419770a886b0f063bb4b284eaa` · #129、#214、#262、#584、#708、#709、#741
+- [τ-bench · calculate_reward 核对环境状态](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/base.py)  · Git blob `2461c3ebaf696757e0ce405bdb20376de88b0143` · #53、#84、#96、#142、#174、#299、#439、#474、#523、#538、#805、#858、#860、#927
 - [τ-bench · 多次试验与 pass^k](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/run.py)  · Git blob `a513a8233698dc55898681862713cd4ad4a74692` · #58、#59、#240、#300、#329、#504、#623、#625、#655、#934
-- [scikit-learn 1.6 · 混淆矩阵、分类指标及一致性](https://github.com/scikit-learn/scikit-learn/blob/1.6.X/sklearn/metrics/_classification.py)  · Git blob `dc9252c2c9fda56cc612ea69b2423daadf049688` · #54、#60、#273、#440、#441、#653、#826
+- [scikit-learn 1.6 · 混淆矩阵、分类指标及一致性](https://github.com/scikit-learn/scikit-learn/blob/1.6.X/sklearn/metrics/_classification.py)  · Git blob `dc9252c2c9fda56cc612ea69b2423daadf049688` · #54、#60、#273、#440、#441、#653、#826、#942
 - [Ragas · evaluate 的 raise_exceptions](https://github.com/explodinggradients/ragas/blob/main/src/ragas/evaluation.py)  · Git blob `958355678f0804199bd9b4ebd2fe24411144e11a` · #56
-- [FastChat · 单答评分与成对比较](https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/common.py)  · Git blob `d2640d6013b08c05a3ae3a1b887f13d3a4b1f39c` · #55、#458、#624、#825
-- [Prometheus Python · Histogram](https://github.com/prometheus/client_python/blob/master/prometheus_client/metrics.py)  · Git blob `06d7584716596fda3411af3f971ef8fc7d6cd066` · #670
-- [LangSmith · 运行与聚合评估器](https://github.com/langchain-ai/langsmith-sdk/blob/main/python/langsmith/evaluation/_runner.py)  · Git blob `c418fd793d7635634c69c07fcd634c914ee2bd2a` · #51、#52、#194、#195、#197、#233、#253、#295、#298、#336、#442、#595、#626、#931
-- [OpenAI Agents SDK · 工具和模型调用跨度](https://github.com/openai/openai-agents-python/blob/main/src/agents/tracing/span_data.py)  · Git blob `6cf38937c8fc1ced2f1a886223be381effd95c7e` · #57、#144、#192、#193、#206、#207、#247、#274、#294、#353、#524、#566、#592、#600、#622、#724、#906、#933、#995
-- [SWE-bench · 修复与原有测试结果判定](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py)  · Git blob `39174d64aef5c3cc211b27124af5966349d1aa8c` · #143、#297、#823
-- [DeepEval · 工具序列、顺序与参数比对](https://github.com/confident-ai/deepeval/blob/main/deepeval/metrics/tool_correctness/tool_correctness.py)  · Git blob `bde7684cfb96e1d0599fdf27ede827b20b310bfd` · #136、#138、#196、#198、#438、#508、#674
-- [Sentence Transformers · 排名指标计算](https://github.com/huggingface/sentence-transformers/blob/main/sentence_transformers/sentence_transformer/evaluation/information_retrieval.py)  · Git blob `6873c48526656ead1f285d0229b9d7d14e87e8b5` · #249、#252、#654、#704、#731
+- [FastChat · 单答评分与成对比较](https://github.com/lm-sys/FastChat/blob/main/fastchat/llm_judge/common.py)  · Git blob `d2640d6013b08c05a3ae3a1b887f13d3a4b1f39c` · #55、#458、#624、#699、#825
+- [Prometheus Python · Histogram](https://github.com/prometheus/client_python/blob/master/prometheus_client/metrics.py)  · Git blob `06d7584716596fda3411af3f971ef8fc7d6cd066` · #179、#181、#308、#344、#670、#705、#841
+- [LangSmith · 运行与聚合评估器](https://github.com/langchain-ai/langsmith-sdk/blob/main/python/langsmith/evaluation/_runner.py)  · Git blob `c418fd793d7635634c69c07fcd634c914ee2bd2a` · #51、#52、#100、#194、#195、#197、#221、#233、#253、#287、#295、#298、#312、#336、#442、#595、#599、#626、#744、#795、#800、#870、#931
+- [OpenAI Agents SDK · 工具和模型调用跨度](https://github.com/openai/openai-agents-python/blob/main/src/agents/tracing/span_data.py)  · Git blob `6cf38937c8fc1ced2f1a886223be381effd95c7e` · #57、#99、#144、#192、#193、#206、#207、#228、#247、#274、#294、#309、#314、#353、#452、#466、#524、#566、#592、#600、#622、#724、#906、#933、#951、#995
+- [SWE-bench · 修复与原有测试结果判定](https://github.com/SWE-bench/SWE-bench/blob/main/swebench/harness/grading.py)  · Git blob `39174d64aef5c3cc211b27124af5966349d1aa8c` · #62、#66、#70、#143、#229、#239、#283、#297、#346、#347、#514、#763、#823、#832、#836、#874、#915、#984
+- [DeepEval · 工具序列、顺序与参数比对](https://github.com/confident-ai/deepeval/blob/main/deepeval/metrics/tool_correctness/tool_correctness.py)  · Git blob `bde7684cfb96e1d0599fdf27ede827b20b310bfd` · #136、#138、#196、#198、#310、#438、#508、#674、#796
+- [Sentence Transformers · 排名指标计算](https://github.com/huggingface/sentence-transformers/blob/main/sentence_transformers/sentence_transformer/evaluation/information_retrieval.py)  · Git blob `6873c48526656ead1f285d0229b9d7d14e87e8b5` · #249、#252、#654、#704、#731、#850、#887
 - [MCP Python SDK · discover、initialize 和工具调用](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/client/session.py)  · Git blob `dc3abf1ea28cf7adb5282edb5d9ab4f76d3c218e` · #32、#33、#776、#778、#818
-- [MCP Python SDK · Streamable HTTP 客户端](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/client/streamable_http.py)  · Git blob `1b8c68f71216427500bc99ecc4dfe8e03d2d5bd7` · #31、#201、#334
+- [MCP Python SDK · Streamable HTTP 客户端](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/client/streamable_http.py)  · Git blob `1b8c68f71216427500bc99ecc4dfe8e03d2d5bd7` · #31、#201、#334、#462
 - [MCP Python SDK · Server 请求处理注册](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/server/lowlevel/server.py)  · Git blob `a73c52628e2e6998c759fe0824cc4aea386c3d7b` · #35
 - [OpenAI Python · ChatCompletionMessage.tool_calls](https://github.com/openai/openai-python/blob/main/src/openai/types/chat/chat_completion_message.py)  · Git blob `a3064da854e1cddc0ddc25e16fc2a2d0ae7d1dcc` · #572、#779、#918
-- [Pydantic · model_validator](https://github.com/pydantic/pydantic/blob/main/pydantic/functional_validators.py)  · Git blob `662cf65332a4f00e29347fe99977ce97617db197` · #102、#302、#673
-- [Deep Agents · 技能元数据解析与按需加载](https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/deepagents/middleware/skills.py)  · Git blob `fcbbcdec1f70896207d5e125edce9abb0b9c2510` · #37、#38、#104、#106、#135、#506
-- [Agent Skills · 参考校验器](https://github.com/agentskills/agentskills/blob/main/skills-ref/src/skills_ref/validator.py)  · Git blob `22cf6f8ae5f905d780cb097c0938711cc37016a9` · #105、#263
-- [OpenAI Agents SDK · 函数工具校验、审批和超时](https://github.com/openai/openai-agents-python/blob/main/src/agents/tool.py)  · Git blob `57263ee595aafa3bff17c6c134590d6111a2d452` · #39、#40、#101、#134、#236、#301、#632、#772、#833
+- [Pydantic · model_validator](https://github.com/pydantic/pydantic/blob/main/pydantic/functional_validators.py)  · Git blob `662cf65332a4f00e29347fe99977ce97617db197` · #86、#102、#259、#302、#547、#673、#788
+- [Deep Agents · 技能元数据解析与按需加载](https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/deepagents/middleware/skills.py)  · Git blob `fcbbcdec1f70896207d5e125edce9abb0b9c2510` · #37、#38、#104、#106、#135、#260、#317、#506、#890、#891
+- [Agent Skills · 参考校验器](https://github.com/agentskills/agentskills/blob/main/skills-ref/src/skills_ref/validator.py)  · Git blob `22cf6f8ae5f905d780cb097c0938711cc37016a9` · #105、#263、#754、#766、#871、#935
+- [OpenAI Agents SDK · 函数工具校验、审批和超时](https://github.com/openai/openai-agents-python/blob/main/src/agents/tool.py)  · Git blob `57263ee595aafa3bff17c6c134590d6111a2d452` · #39、#40、#79、#80、#101、#134、#236、#275、#301、#341、#342、#540、#571、#632、#721、#772、#833
 - [OpenAI Agents SDK · MCP 工具转换和策略过滤](https://github.com/openai/openai-agents-python/blob/main/src/agents/mcp/util.py)  · Git blob `43b299f83246a190f32bf720890d16d0216709d3` · #34、#137、#185、#218、#237、#335、#580、#603、#777、#780
 - [Qwen-Agent · MCPManager 服务连接与工具包装](https://github.com/QwenLM/Qwen-Agent/blob/main/qwen_agent/tools/mcp_manager.py)  · Git blob `9920978f46510a35df6873344ee9d986df8906ab` · #36、#276、#293、#539
-- [etcd · Mutex.IsOwner 比较创建修订号](https://github.com/etcd-io/etcd/blob/main/client/v3/concurrency/mutex.go)  · Git blob `6898bbcec4144383b6370a229f266c6385ac4d22` · #43、#44、#437、#725
+- [etcd · Mutex.IsOwner 比较创建修订号](https://github.com/etcd-io/etcd/blob/main/client/v3/concurrency/mutex.go)  · Git blob `6898bbcec4144383b6370a229f266c6385ac4d22` · #43、#44、#160、#307、#391、#437、#449、#725
 - [Kubernetes client-go · 选主实现的保证边界](https://github.com/kubernetes/client-go/blob/master/tools/leaderelection/leaderelection.go)  · Git blob `83181a77f4ac8154b3d99a804a9c42a06d02d435` · #45、#46、#50、#355
 - [Kubernetes client-go · workqueue.Get 和 Done](https://github.com/kubernetes/client-go/blob/master/util/workqueue/queue.go)  · Git blob `95f36861426e3ea3f47da6eed1ab05ca975e64dd` · #42、#71、#332、#916、#924
-- [LangGraph PostgreSQL · 检查点表与任务写入](https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint-postgres/langgraph/checkpoint/postgres/base.py)  · Git blob `1f048d47ea86325194a8e3e687242c8b452cc6fe` · #47、#284、#333、#354、#501、#505
-- [LangGraph · interrupt 和恢复值](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py)  · Git blob `17cb5dcf8cb3b23235d9cd05bffccc3a112e02a0` · #172、#282、#363、#473
-- [LangGraph · run_with_retry](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/pregel/_retry.py)  · Git blob `f121c0ee61be8038b82a16c5140ca4ee832b413a` · #246、#527
-- [LangGraph · PregelLoop 的 pending writes](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/pregel/_loop.py)  · Git blob `426258c00519c85ecd60a2837492b3f113ba56f0` · #74、#245、#555、#657
-- [AWS Powertools · 幂等记录和已保存的响应](https://github.com/aws-powertools/powertools-lambda-python/blob/develop/aws_lambda_powertools/utilities/idempotency/base.py)  · Git blob `ddb9b8580452f9c654c18f930ef435bd04fde533` · #41、#502、#608、#658
+- [LangGraph PostgreSQL · 检查点表与任务写入](https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint-postgres/langgraph/checkpoint/postgres/base.py)  · Git blob `1f048d47ea86325194a8e3e687242c8b452cc6fe` · #47、#168、#284、#333、#354、#501、#505、#535、#711
+- [LangGraph · interrupt 和恢复值](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py)  · Git blob `17cb5dcf8cb3b23235d9cd05bffccc3a112e02a0` · #85、#87、#172、#186、#187、#235、#282、#323、#363、#451、#473、#759、#867
+- [LangGraph · run_with_retry](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/pregel/_retry.py)  · Git blob `f121c0ee61be8038b82a16c5140ca4ee832b413a` · #95、#246、#527、#656
+- [LangGraph · PregelLoop 的 pending writes](https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/pregel/_loop.py)  · Git blob `426258c00519c85ecd60a2837492b3f113ba56f0` · #64、#74、#245、#296、#520、#555、#657
+- [AWS Powertools · 幂等记录和已保存的响应](https://github.com/aws-powertools/powertools-lambda-python/blob/develop/aws_lambda_powertools/utilities/idempotency/base.py)  · Git blob `ddb9b8580452f9c654c18f930ef435bd04fde533` · #41、#163、#383、#386、#450、#502、#608、#658、#875
 - [CPython · Task.cancel 及其取消请求](https://github.com/python/cpython/blob/main/Lib/asyncio/tasks.py)  · Git blob `c978686c2b6827ea8811ddad475ca9f73664f14c` · #171、#607、#917
 - [Git · add_worktree](https://github.com/git/git/blob/master/builtin/worktree.c)  · Git blob `04fe9b962808cd59f59d2c2a0271d1dfc3387dc8` · #73
 - [OpenAI Agents SDK · HandoffInputData 和 input_filter](https://github.com/openai/openai-agents-python/blob/main/src/agents/handoffs/__init__.py)  · Git blob `0d819a7c3c83552bc92cd78844fa831d66931706` · #21、#292、#885、#999
-- [LangGraph Supervisor · 子任务调度和输出模式](https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/langgraph_supervisor/supervisor.py)  · Git blob `3abeb6197c355e4b048c710220008e64903fb8ff` · #1、#130、#131、#351、#830
+- [LangGraph Supervisor · 子任务调度和输出模式](https://github.com/langchain-ai/langgraph-supervisor-py/blob/main/langgraph_supervisor/supervisor.py)  · Git blob `3abeb6197c355e4b048c710220008e64903fb8ff` · #1、#130、#131、#350、#351、#519、#830
 - [OpenAI Swarm · 任务转交与最大轮数](https://github.com/openai/swarm/blob/main/swarm/core.py)  · Git blob `65dedf1a021f8f23152b5a0c67d9b82509175e50` · #352、#601
-- [RocketMQ · 事务消息生产者](https://github.com/apache/rocketmq/blob/develop/client/src/main/java/org/apache/rocketmq/client/producer/TransactionMQProducer.java)  · Git blob `5c7b437809a1d2fc42ad03c56ea0c0aed85b0715` · #554
+- [RocketMQ · 事务消息生产者](https://github.com/apache/rocketmq/blob/develop/client/src/main/java/org/apache/rocketmq/client/producer/TransactionMQProducer.java)  · Git blob `5c7b437809a1d2fc42ad03c56ea0c0aed85b0715` · #385、#477、#554、#668
 - [Temporal Python · 活动取消和心跳](https://github.com/temporalio/sdk-python/blob/main/temporalio/worker/_activity.py)  · Git blob `fea58a9751c959965ddf0bba3b3955d10aa35a38` · #75、#621、#636
+- [OpenAI 流式拼接](https://github.com/openai/openai-python/blob/main/src/openai/lib/streaming/chat/_completions.py)  · Git blob `f5b36a3a43cdce9ee19a78835d6a766147b94167` · #63、#92、#461、#639、#640、#909、#949
+- [Pi Session](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/src/core/agent-session.ts)  · Git blob `13f66df91abff42b8233e6d822d5aeda24eee02b` · #65、#316、#594、#751、#983、#986
+- [Git grep](https://github.com/git/git/blob/master/builtin/grep.c)  · Git blob `765438f444303d8b1943405dfd33094fc3c9464b` · #67、#550、#856、#872、#913
+- [Spec Kit 模板](https://github.com/github/spec-kit/blob/main/templates/spec-template.md)  · Git blob `ceb28776215a098e977650ac090c785dcbf53651` · #68、#69、#145、#675
+- [K8s 资源调度](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/framework/plugins/noderesources/fit.go)  · Git blob `8b742d4f03818e48d9685a39d9b90e6d0a730a34` · #76、#619
+- [OpenSandbox K8s](https://github.com/alibaba/OpenSandbox/blob/main/server/opensandbox_server/services/k8s/kubernetes_service.py)  · Git blob `9b7c5521d9e855d6d54716c524db064927b6d9d7` · #78、#213、#234、#343、#620、#647、#720
+- [Google Maps 路线参数](https://github.com/googlemaps/google-maps-services-python/blob/master/googlemaps/directions.py)  · Git blob `353145ccd82e10a59eb8ecc35152f3bcb68b9362` · #81、#82、#83、#802、#803、#804、#845
+- [CPython Decimal](https://github.com/python/cpython/blob/main/Lib/_pydecimal.py)  · Git blob `4b7bfd07887bd38013227ba859d35ddcb014bcc3` · #88、#322、#770
+- [LangChain 数据库工具](https://github.com/langchain-ai/langchain-community/blob/main/libs/community/langchain_community/utilities/sql_database.py)  · Git blob `1c6ca4fde89f67dd0d749f60182f42ad09a18678` · #89、#90、#801、#881、#882、#900
+- [ws 连接与消息](https://github.com/websockets/ws/blob/master/lib/websocket.js)  · Git blob `27872db6f39ecef30f0de72793ec6977ae2f4c3c` · #91、#427
+- [RouteLLM 控制器](https://github.com/lm-sys/RouteLLM/blob/main/routellm/controller.py)  · Git blob `8a02a05de8bf61d666758335b397d694bf4aa86e` · #93、#177
+- [Alertmanager 分发](https://github.com/prometheus/alertmanager/blob/main/dispatch/dispatch.go)  · Git blob `f51eb451bfd9aec386ac2e9d01da0511ef44aa42` · #94
+- [OpenAI 解析](https://github.com/openai/openai-python/blob/main/src/openai/lib/_parsing/_completions.py)  · Git blob `33c5be3d9ced57204e63d4c649304b6123e68a4b` · #98、#158、#220、#650、#994
+- [Git 提交](https://github.com/git/git/blob/master/builtin/commit.c)  · Git blob `36e47e18ed2640ced8340395f535e243c85de7dd` · #103、#507
+- [Git 应用补丁](https://github.com/git/git/blob/master/apply.c)  · Git blob `627f2fcebe0520e3c623944ac5400c9f8026f99e` · #146、#586、#837、#873、#912、#985
+- [Moment-DETR 时段排序](https://github.com/jayleicn/moment_detr/blob/main/moment_detr/inference.py)  · Git blob `87617a82183e4445fb12b60ea93d8cbfd7d45126` · #152、#153、#154、#157、#919、#920、#921、#922、#923、#981
+- [MMAction2 时间重叠](https://github.com/open-mmlab/mmaction2/blob/main/mmaction/models/localizers/utils/proposal_utils.py)  · Git blob `7b51921684f442df8c0b28a186bc581b2f4d9e3e` · #155、#156
+- [OpenAI Python 重试](https://github.com/openai/openai-python/blob/main/src/openai/_base_client.py)  · Git blob `a4ce5c27f8173aa8a0760d8791ce33c66fb83552` · #161
+- [Requests HTTP 动词](https://github.com/psf/requests/blob/main/src/requests/api.py)  · Git blob `eeb3b54d7f27e2c843080dfe81dfdb0d460c2b31` · #162
+- [Redis AOF](https://github.com/redis/redis/blob/unstable/src/aof.c)  · Git blob `431ef596d472108c178a18ec8d5ec729ef4870fa` · #164、#393、#557、#817
+- [RocketMQ PushConsumer](https://github.com/apache/rocketmq/blob/develop/client/src/main/java/org/apache/rocketmq/client/consumer/DefaultMQPushConsumer.java)  · Git blob `3db00aa4e76beb785e2c118dd943265dac633fc6` · #165、#370、#382
+- [Linux TCP](https://github.com/torvalds/linux/blob/v6.6/net/ipv4/tcp_input.c)  · Git blob `804821d6bd4d47bdc9e58c6afcd6fc77295b0da6` · #166、#180、#419、#420、#424、#425
+- [Linux ARP](https://github.com/torvalds/linux/blob/master/net/ipv4/arp.c)  · Git blob `3bc8db6ccd68e06848a56903d73511a219cc2f37` · #167
+- [PaddleOCR 检测和识别](https://github.com/PaddlePaddle/PaddleOCR/blob/main/tools/infer/predict_system.py)  · Git blob `bcb0758eb660d0cefd76977377db9ec4eb09d8b9` · #176、#596、#703
+- [DSPy 优化实现](https://github.com/stanfordnlp/dspy/blob/main/dspy/teleprompt/mipro_optimizer_v2.py)  · Git blob `217bc5aa0eeb2a5d9cc971f5075ea47ce4e39767` · #178、#755
+- [PyTorch 激活函数与 MHA](https://github.com/pytorch/pytorch/blob/main/torch/nn/modules/activation.py)  · Git blob `85edae004d1ae5729cb817daac9e3dabd5b28043` · #189、#318、#469、#470、#681、#682
+- [HF BLIP-2](https://github.com/huggingface/transformers/blob/main/src/transformers/models/blip_2/modeling_blip_2.py)  · Git blob `9978fd6e84c9c2960f8531074f6c78b413485391` · #190、#785、#786
+- [fetch-event-source 重连](https://github.com/Azure/fetch-event-source/blob/main/src/fetch.ts)  · Git blob `162ea454e8baa8cef93e12a8c98caf07b3b3dc24` · #191、#277、#306、#512、#714
+- [VS Code 符号查找](https://github.com/microsoft/vscode/blob/main/src/vs/editor/contrib/gotoSymbol/browser/goToSymbol.ts)  · Git blob `c76e80dbda77ac2b2dbc3f8be60db11bdc5c4bcd` · #202、#349、#982
+- [Wan 文生视频](https://github.com/Wan-Video/Wan2.1/blob/main/wan/text2video.py)  · Git blob `c518b616bb327b19d5b201ce9f3e1e5bbae58969` · #223、#224、#556、#696、#697、#698
+- [Unity Agent](https://github.com/Unity-Technologies/ml-agents/blob/develop/com.unity.ml-agents/Runtime/Agent.cs)  · Git blob `88c406351ad960f621667f71cca583a27ffdea38` · #225、#226
+- [PostgreSQL Limit](https://github.com/postgres/postgres/blob/master/src/backend/executor/nodeLimit.c)  · Git blob `8f75cbbead2a9a251a644f6059f5013c07b79bb1` · #256
+- [MinIO 分片](https://github.com/minio/minio/blob/master/cmd/object-multipart-handlers.go)  · Git blob `12a99b312ea5641a7661f933acbc7008145e8dfb` · #278、#279
+- [Paho MQTT](https://github.com/eclipse-paho/paho.mqtt.python/blob/master/src/paho/mqtt/client.py)  · Git blob `697605e5c87f819c14a5a7dd7b45c9164e4a0c80` · #304、#305、#715、#827、#828、#829、#844、#896
+- [PEFT LoRA](https://github.com/huggingface/peft/blob/main/src/peft/tuners/lora/layer.py)  · Git blob `a1b59f1245497be7fb9803bf51f4668da930736c` · #319、#457、#679、#859
+- [TRL GRPO](https://github.com/huggingface/trl/blob/main/trl/trainer/grpo_trainer.py)  · Git blob `5199572d8868118a526fa2aebe5b36d055c85758` · #320、#690、#693、#694、#695、#799、#961
+- [OR-Tools 二维装箱](https://github.com/google/or-tools/blob/stable/examples/python/knapsack_2d_sat.py)  · Git blob `e66457a7ce668a0a9827d2b510ae54fde634ef0d` · #324、#325
+- [Redis zset](https://github.com/redis/redis/blob/unstable/src/t_zset.c)  · Git blob `5d0bde328005031731f1bfc4ef9c0e51ecbad3f1` · #326、#782、#868
+- [Kubernetes CronJob](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/cronjob/cronjob_controllerv2.go)  · Git blob `7de1666307a27e18df4f87565b47b3e81151f7e5` · #327
+- [SSE 分帧](https://github.com/Azure/fetch-event-source/blob/main/src/parse.ts)  · Git blob `c13e3c40dd1d65b260641932003568b831be61b7` · #328
+- [Codex 补丁](https://github.com/openai/codex/blob/main/codex-rs/apply-patch/src/lib.rs)  · Git blob `884ca75703d38ce477053ca70747fc27e2eefa97` · #348、#822
+- [CPython JSON](https://github.com/python/cpython/blob/main/Lib/json/decoder.py)  · Git blob `31f410632d4f87eba93948226144b19c68796b9f` · #366、#494
+- [InnoDB B 树游标](https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/btr/btr0cur.cc)  · Git blob `14468882cbdf94c5a0cd830f57f511cbfba01d48` · #367、#371、#395、#447、#816
+- [MySQL 范围优化](https://github.com/mysql/mysql-server/blob/8.4/sql/range_optimizer/range_analysis.cc)  · Git blob `e2f90c3093609aa63af45aad13c3d085751ac1b3` · #368、#380、#394、#396、#643、#762
+- [Redis 淘汰与 LFU](https://github.com/redis/redis/blob/unstable/src/evict.c)  · Git blob `a913cce1a7e7252f13650772138c5939101340ec` · #369、#476、#561
+- [InnoDB 锁实现](https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/lock/lock0lock.cc)  · Git blob `63a109e285e38c88480588daa1d45f91e63a9668` · #372、#375、#379、#384、#448、#712、#815
+- [Redis Lua](https://github.com/redis/redis/blob/7.2/src/eval.c)  · Git blob `d9b6f8b0ae301a337a152d93be32ce720533de27` · #373、#376、#713、#769
+- [MySQL binlog](https://github.com/mysql/mysql-server/blob/8.0/sql/binlog.cc)  · Git blob `53a2c7a60eb0089387cd41b206f949b6e917a30d` · #374、#381、#390、#465、#768
+- [Sentinel 流控](https://github.com/alibaba/Sentinel/blob/master/sentinel-core/src/main/java/com/alibaba/csp/sentinel/slots/block/flow/FlowRuleChecker.java)  · Git blob `26d34d39b4745cd9b9e6e4e6ec9b5cc7131a4d8d` · #377、#463
+- [InnoDB 读视图](https://github.com/mysql/mysql-server/blob/8.4/storage/innobase/read/read0read.cc)  · Git blob `0aea80feab898cf7064b787d651bc574703484ba` · #378、#645、#842
+- [RabbitMQ channel](https://github.com/rabbitmq/rabbitmq-server/blob/main/deps/rabbit/src/rabbit_channel.erl)  · Git blob `5f1c314a8d4a5d145c4726fee68b8d67cbc60d70` · #387、#612
+- [KafkaProducer](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/clients/producer/KafkaProducer.java)  · Git blob `b56216865c3b741ef7bea8affcf7a7a3838922d2` · #388、#392、#646
+- [ClickHouse MergeTree](https://github.com/ClickHouse/ClickHouse/blob/master/src/Storages/MergeTree/MergeTreeData.cpp)  · Git blob `1391d65a631a918818b5fa0f81dd35ba5698896c` · #389
+- [OpenJDK Thread](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/lang/Thread.java)  · Git blob `089581b2789db2e51c912a8c6017568c7df4212a` · #397、#928
+- [OpenJDK ThreadLocal](https://github.com/openjdk/jdk/blob/jdk-21+35/src/java.base/share/classes/java/lang/ThreadLocal.java)  · Git blob `ceb1d3ff811d676d437711d614afef621b411327` · #398、#412
+- [OpenJDK AQS](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/locks/AbstractQueuedSynchronizer.java)  · Git blob `526b459a87f20371c1ef5caeb4fd037e80c68755` · #399、#400、#401、#405、#406、#409、#410、#665
+- [OpenJDK ConcurrentHashMap](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ConcurrentHashMap.java)  · Git blob `d3e166228403c1eddffb02447213689181becafa` · #402
+- [OpenJDK HashMap](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/HashMap.java)  · Git blob `0cb751079e425573a7a3f41d6ff5d6d5bda9a564` · #403、#404、#642
+- [JDK21 ThreadPoolExecutor](https://github.com/openjdk/jdk/blob/jdk-21+35/src/java.base/share/classes/java/util/concurrent/ThreadPoolExecutor.java)  · Git blob `7e324263e08506c4cb5d7e59ba0fcc17aa7a4263` · #407、#408、#411、#517、#593、#664、#926
+- [Spring 事务拦截](https://github.com/spring-projects/spring-framework/blob/main/spring-tx/src/main/java/org/springframework/transaction/interceptor/TransactionInterceptor.java)  · Git blob `049beb87082bcf99e98629439c51dfb6bac243d5` · #413、#414
+- [Spring BeanFactory](https://github.com/spring-projects/spring-framework/blob/main/spring-beans/src/main/java/org/springframework/beans/factory/support/AbstractAutowireCapableBeanFactory.java)  · Git blob `940a8d697c184f23b2484c672001e99c80f249e0` · #415、#877、#897、#938
+- [Linux fork](https://github.com/torvalds/linux/blob/master/kernel/fork.c)  · Git blob `67270eed6609c828fbfc49e5930819abdd2eeb6b` · #416、#426
+- [Linux 线程切换](https://github.com/torvalds/linux/blob/master/kernel/sched/core.c)  · Git blob `0547007085be7e9ae24082edcaff40f76f7f6fdb` · #417
+- [Linux sendfile](https://github.com/torvalds/linux/blob/master/fs/read_write.c)  · Git blob `d981e6bc6ee4fcb641709ea18ec94eb435fb509f` · #418、#423
+- [quic-go ACK 和丢包](https://github.com/quic-go/quic-go/blob/master/internal/ackhandler/sent_packet_handler.go)  · Git blob `f9da3792b15a43572490bd5a9c6223fe884630eb` · #421
+- [Linux eventpoll](https://github.com/torvalds/linux/blob/master/fs/eventpoll.c)  · Git blob `cdc9defb482e6f21bd144507dbd1b8761e8cd9cd` · #422
+- [Go OAuth](https://github.com/golang/oauth2/blob/master/oauth2.go)  · Git blob `5c527d31fd38a6bdf5f9c7c8c8206a3ec73a0d8a` · #428
+- [Linux pipe](https://github.com/torvalds/linux/blob/master/fs/pipe.c)  · Git blob `12b1e618169aa144c41b3e02900b02465e0ab6c3` · #429、#430
+- [Go TLS 连接](https://github.com/golang/go/blob/master/src/crypto/tls/conn.go)  · Git blob `80a8735e5967873d4918da5e72006c7d5d4e101b` · #431
+- [gRPC Go](https://github.com/grpc/grpc-go/blob/master/stream.go)  · Git blob `e1cb62811c7e012c8970e18044c905aa73d5abb4` · #432、#794、#893
+- [Calendar API 描述](https://github.com/googleapis/google-api-python-client/blob/main/googleapiclient/discovery_cache/documents/calendar.v3.json)  · Git blob `10477f36c4557368cfe2271fa499c5ed72530502` · #433、#434、#435
+- [HF Cache](https://github.com/huggingface/transformers/blob/main/src/transformers/cache_utils.py)  · Git blob `26eed903180744420907f02b8521101172616f4c` · #446、#604、#677
+- [TraceContext](https://github.com/open-telemetry/opentelemetry-python/blob/main/opentelemetry-api/src/opentelemetry/trace/propagation/tracecontext.py)  · Git blob `b17a7748ef7b47fe0c53d8f13977ebf630a98074` · #455
+- [HF Mixtral](https://github.com/huggingface/transformers/blob/main/src/transformers/models/mixtral/modeling_mixtral.py)  · Git blob `fdf98b83b0c87c95993f51a5e2d02de9bcff8d0a` · #456、#685
+- [TRL SFT](https://github.com/huggingface/trl/blob/main/trl/trainer/sft_trainer.py)  · Git blob `c0d62eefaa0757bb998e9bf9cbcfb832112a736d` · #467、#686、#687、#689、#691、#692、#727、#729、#806、#810
+- [TRL DPO](https://github.com/huggingface/trl/blob/main/trl/trainer/dpo_trainer.py)  · Git blob `5665185997bbdfe35cdc222065f0a03100ba5d04` · #468、#688、#991
+- [FastAPI 路由](https://github.com/fastapi/fastapi/blob/master/fastapi/routing.py)  · Git blob `85c9092e01ca6f5aca1885a9964c8d940b38e297` · #471、#789、#878
+- [CPython type](https://github.com/python/cpython/blob/main/Objects/typeobject.c)  · Git blob `8a6af4ac5cb7d20c3cb74cdf78ebd009a5a5fcc2` · #472、#629、#790
+- [JDK LRU](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/LinkedHashMap.java)  · Git blob `244a63f6b69359142400a6004a96b05a2b9ac63e` · #478、#880
+- [回文](https://github.com/TheAlgorithms/Python/blob/master/strings/manacher.py)  · Git blob `af1b10cf81fbbb383689fee7e058fed1b539dfbd` · #479
+- [二叉树遍历](https://github.com/TheAlgorithms/Python/blob/master/data_structures/binary_tree/binary_tree_traversals.py)  · Git blob `5ba149d0cbc62395c6cabbfb5a2eec52ba949426` · #480、#481、#499、#652
+- [JDK 数组算法](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/Arrays.java)  · Git blob `09592930bbbfb9b616ff55ef8b6e977f6b171ee2` · #482、#483、#613、#633、#843
+- [Python deque](https://github.com/python/cpython/blob/main/Modules/_collectionsmodule.c)  · Git blob `a997c01333180883dece87c44e4b089b40194e62` · #484、#485、#578、#663、#764、#765、#793
+- [TreeMap](https://github.com/openjdk/jdk/blob/jdk-21+35/src/java.base/share/classes/java/util/TreeMap.java)  · Git blob `a91a56a5900c8acb8d268eac16744abf7cad1134` · #486
+- [Python 排序](https://github.com/python/cpython/blob/main/Objects/listobject.c)  · Git blob `e9cb21cfab1e78fd36628f1f8089da26022adafd` · #487、#866
+- [快排](https://github.com/TheAlgorithms/Python/blob/master/sorts/quick_sort.py)  · Git blob `e5e2254050a97e528f4bb1f73ee6d12b4d1b9322` · #488
+- [JDK 双链表](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/LinkedList.java)  · Git blob `13e7f5fadd67930f2748334699e4c47f763f6d36` · #489、#492、#585、#838、#840
+- [Python 迭代器](https://github.com/python/cpython/blob/main/Modules/itertoolsmodule.c)  · Git blob `84b340b0b4bd7569afc248aac104b2e5f52f9cfc` · #490、#491、#516、#706
+- [括号生成](https://github.com/TheAlgorithms/Python/blob/master/backtracking/generate_parentheses.py)  · Git blob `5094f4b086196cc1ae20f96ec35610be9a00693c` · #493
+- [Python 二分](https://github.com/python/cpython/blob/main/Lib/bisect.py)  · Git blob `ca6ca7240840bbee58c1bbc79b56998c5ae2dbbd` · #495、#496
+- [CPython asyncio 锁](https://github.com/python/cpython/blob/main/Lib/asyncio/locks.py)  · Git blob `30bf8fe2c9fffd4ebfd614a965ff5ced7d94ac85` · #497、#787
+- [CPython 缓冲](https://github.com/python/cpython/blob/main/Modules/_io/bufferedio.c)  · Git blob `ad2c09367931035a6283410db5240ebe0cc640a4` · #498
+- [Python 拓扑排序](https://github.com/python/cpython/blob/main/Lib/graphlib.py)  · Git blob `af5245ccbcd3a826d0dd49f7541e92bff98c0d0d` · #500
+- [Codex 命令执行](https://github.com/openai/codex/blob/main/codex-rs/core/src/exec.rs)  · Git blob `22a457f826655827cc8fe185c80146e030ea9849` · #511、#987
+- [Playwright 截图](https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/server/screenshotter.ts)  · Git blob `7a6947dbaad7853b950444887ca210397c96f06b` · #515、#648、#758、#910
+- [HF BERT](https://github.com/huggingface/transformers/blob/main/src/transformers/models/bert/modeling_bert.py)  · Git blob `978469c39117218190fc8fe165cee10fd2e054ac` · #518、#683
+- [verl 损失与优势](https://github.com/verl-project/verl/blob/main/verl/trainer/ppo/core_algos.py)  · Git blob `e1fc4fcea3c9bdce888c682ca96c9e08fcc8b2ca` · #525、#808、#939、#970、#971、#972、#973、#974、#989、#990
+- [ShardingSphere 路由](https://github.com/apache/shardingsphere/blob/master/features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/route/engine/type/standard/ShardingStandardRouteEngine.java)  · Git blob `afdc5b02a735b49ac9e3347b1b6a8cb0b62f5989` · #545、#930
+- [Redis Cluster 故障恢复](https://github.com/redis/redis/blob/unstable/src/cluster_legacy.c)  · Git blob `a951dac1f9a3fba724af46f7780fd187d2e043c7` · #546、#562、#591
+- [Redis RDB](https://github.com/redis/redis/blob/unstable/src/rdb.c)  · Git blob `178c3430178ed426b44e7b7975375f422d440c93` · #558
+- [Redis CLI](https://github.com/redis/redis/blob/unstable/src/redis-cli.c)  · Git blob `15a5bc7fe49a737a93c774c943d25cb2c8805b4b` · #559、#560
+- [Redis Sentinel](https://github.com/redis/redis/blob/unstable/src/sentinel.c)  · Git blob `ba59ad6389b0435c0089ec75cebb9af17783f5fd` · #563
+- [OpenAI realtime](https://github.com/openai/openai-python/blob/main/src/openai/resources/realtime/realtime.py)  · Git blob `22485aa7851d3f77f4810c0cd55f074a8c6fb514` · #564、#671、#904
+- [llama-bench](https://github.com/ggml-org/llama.cpp/blob/master/tools/llama-bench/llama-bench.cpp)  · Git blob `006c61062c3aed2ac9421a3fd46647cc65672b4e` · #565
+- [LCS](https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/longest_common_subsequence.py)  · Git blob `4a6c880aff611d5254d0cd93dc041614bf3bfb16` · #570
+- [RedissonLock](https://github.com/redisson/redisson/blob/master/redisson/src/main/java/org/redisson/RedissonLock.java)  · Git blob `23d45918610ed230f8ce223aaaf65903bb3adc21` · #577、#644
+- [MinIO 签名校验](https://github.com/minio/minio/blob/master/cmd/signature-v4.go)  · Git blob `ceb8b4b2f564fa9efa090adf8cda4885ca0025af` · #579
+- [Flink Checkpoint](https://github.com/apache/flink/blob/master/flink-runtime/src/main/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinator.java)  · Git blob `3c030f2a4d9cdb7941c4678f1baf0126c4ee1741` · #588、#589
+- [ES 映射](https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/index/mapper/MapperService.java)  · Git blob `544f3cddca409bc119fef646dd864c52a82b70fa` · #590
+- [HF Llama](https://github.com/huggingface/transformers/blob/main/src/transformers/models/llama/modeling_llama.py)  · Git blob `6f57f4fda61260c65fd6bf843dc658f2d46ecf89` · #609、#684、#959
+- [Qwen Code Shell](https://github.com/QwenLM/qwen-code/blob/main/packages/core/src/tools/shell.ts)  · Git blob `76fb01071d27f75105b05fe9d9f71600e15901e2` · #614、#617
+- [Qwen Code 读取](https://github.com/QwenLM/qwen-code/blob/main/packages/core/src/tools/read-file.ts)  · Git blob `78a26c5f673a779aa0a8e1dc7cad1b2defe81707` · #615
+- [Qwen Code 编辑](https://github.com/QwenLM/qwen-code/blob/main/packages/core/src/tools/edit.ts)  · Git blob `603cfc6b565d6b757b96d9496853a158502f6f59` · #616、#618
+- [CPython GIL](https://github.com/python/cpython/blob/main/Python/ceval_gil.c)  · Git blob `a06eb4f72ece37a530211692d67d094f760462c3` · #627、#879
+- [CPython functools](https://github.com/python/cpython/blob/main/Lib/functools.py)  · Git blob `a6cc155b65a4b063cb111c9d604d737fa6b9ca9e` · #628、#813、#814
+- [PostgreSQL B 树](https://github.com/postgres/postgres/blob/master/src/backend/access/nbtree/nbtsearch.c)  · Git blob `3b34266ae51271f517425d84029bda2cc22c4a07` · #634
+- [HF 采样](https://github.com/huggingface/transformers/blob/main/src/transformers/generation/logits_process.py)  · Git blob `311dad2b4509499fb01b88fa46f12e30b80232df` · #635
+- [vLLM 缓存块](https://github.com/vllm-project/vllm/blob/main/vllm/v1/core/kv_cache_manager.py)  · Git blob `8ef39645969eb605a49f7add0aa4d2f09abea8bb` · #651、#743、#901
+- [编辑距离](https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/edit_distance.py)  · Git blob `fa3a9ffd1390ba55f1efe36adbdccc12d9fc07bc` · #659
+- [sklearn 近邻分类](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/neighbors/_classification.py)  · Git blob `037e2ef8e28201d6ccde364f04ba1bab8c024b3f` · #660
+- [OpenJDK G1Policy](https://github.com/openjdk/jdk/blob/master/src/hotspot/share/gc/g1/g1Policy.cpp)  · Git blob `c7334b8aaf43ef37f83b6454b10da63c3919aa9d` · #666、#898
+- [Playwright BrowserContext](https://github.com/microsoft/playwright/blob/main/packages/playwright-core/src/server/browserContext.ts)  · Git blob `9b5a7b358365091aa77c7d72c41e24f716cd93d3` · #667、#907、#908
+- [HF 四位量化](https://github.com/huggingface/transformers/blob/main/src/transformers/quantizers/quantizer_bnb_4bit.py)  · Git blob `0af8ba4b65ae570516b446e4db404e6771ecec08` · #676、#678、#905
+- [PyTorch LSTM](https://github.com/pytorch/pytorch/blob/main/torch/nn/modules/rnn.py)  · Git blob `977ae60cc7e571d30e7babb80d6b4196dc4c086f` · #680
+- [Elastic Translog](https://github.com/elastic/elasticsearch/blob/main/server/src/main/java/org/elasticsearch/index/translog/Translog.java)  · Git blob `35e4b7f59b44ed8360cf5721a2b5c427f6fe5d6c` · #710
+- [Cordis 事件](https://github.com/cordiverse/cordis/blob/main/packages/core/src/events.ts)  · Git blob `474bdbf84b3174b495a1b56b5a5a625405e1e9f0` · #719
+- [tiktoken 编码](https://github.com/openai/tiktoken/blob/main/tiktoken/core.py)  · Git blob `530f8f59b7688f4ad5c591817e9181145293b36d` · #726
+- [HF Qwen3-VL](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_vl/modeling_qwen3_vl.py)  · Git blob `adef7f20b93a4e82d180436cbf8410d06e78736e` · #767、#797、#861、#903、#940、#941、#954、#955、#956、#988、#1000
+- [Presidio 脱敏](https://github.com/microsoft/presidio/blob/main/presidio-anonymizer/presidio_anonymizer/anonymizer_engine.py)  · Git blob `2582ff1db0308bdb7ca51a9d87ef472c41b3789a` · #775
+- [TFRS Retrieval](https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/tasks/retrieval.py)  · Git blob `cfba04fd203f0c4492fd0f67735ad3e61e370dc1` · #783、#849、#851、#852、#853、#888、#889
+- [TFRS Ranking](https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/tasks/ranking.py)  · Git blob `5247a2f081e6c38f6ba0d3d6d21489d75f32695d` · #784、#846
+- [PyTorch Adam](https://github.com/pytorch/pytorch/blob/main/torch/optim/adam.py)  · Git blob `c02815ca78876771cadc4e74651ff3d87229212e` · #791、#960
+- [AgentScope Toolkit](https://github.com/agentscope-ai/agentscope/blob/main/src/agentscope/tool/_toolkit.py)  · Git blob `6304d3dafd01b440dcdb62f32334f62b98f53f37` · #792
+- [verl 轨迹采集](https://github.com/verl-project/verl/blob/main/verl/experimental/agent_loop/agent_loop.py)  · Git blob `a871b728d3ee1a859273bb489cac988d2054d647` · #807、#969、#992
+- [Nacos 本地快照](https://github.com/alibaba/nacos/blob/develop/client/src/main/java/com/alibaba/nacos/client/config/impl/LocalConfigInfoProcessor.java)  · Git blob `50b9336ca2da03d3bad32c541e226b6c3b10b486` · #809
+- [乘积最大子数组](https://github.com/TheAlgorithms/Python/blob/master/dynamic_programming/max_product_subarray.py)  · Git blob `6f4f38e389420db389389d4344e976ff63cb6980` · #812
+- [链表按组反转](https://github.com/TheAlgorithms/Python/blob/master/data_structures/linked_list/reverse_k_group.py)  · Git blob `5fc45491a540bb4689ea9bd99a06a7168527bb5f` · #839
+- [RecBole SASRec](https://github.com/RUCAIBox/RecBole/blob/master/recbole/model/sequential_recommender/sasrec.py)  · Git blob `721ce323b01b493c025a8df9063dcce38e90cfa6` · #847、#854
+- [DeepCTR 监督损失](https://github.com/shenweichen/DeepCTR-Torch/blob/master/deepctr_torch/models/basemodel.py)  · Git blob `4840ba5b078b5a190366e5046a90ccdad06ea67e` · #848
+- [PyTorch VAE](https://github.com/pytorch/examples/blob/main/vae/main.py)  · Git blob `63909658102e8f7e0ab7f2ee12d229841cc45e02` · #862
+- [PyTorch Loss](https://github.com/pytorch/pytorch/blob/main/torch/nn/modules/loss.py)  · Git blob `ef7008506f390c053e7bf1dfbd4ae4458e278a8a` · #863
+- [Longformer](https://github.com/huggingface/transformers/blob/main/src/transformers/models/longformer/modeling_longformer.py)  · Git blob `68313bb530e4422c21f4b50ca87c727ace55fab8` · #864
+- [CPython 随机](https://github.com/python/cpython/blob/main/Lib/random.py)  · Git blob `a6a5784e8b51a40ed84800f9280d127f1394b2e0` · #865、#929
+- [OpenJDK ForkJoinPool](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/concurrent/ForkJoinPool.java)  · Git blob `5c2031f20db2adf1010d54c4b031eef97ac8ecae` · #876
+- [LangGraph4j](https://github.com/langgraph4j/langgraph4j/blob/main/langgraph4j-core/src/main/java/org/bsc/langgraph4j/StateGraph.java)  · Git blob `bb5b9458d36b5673e9d9a2b836d044eecb5a2558` · #911
+- [React 工作循环](https://github.com/facebook/react/blob/main/packages/react-reconciler/src/ReactFiberWorkLoop.js)  · Git blob `2e042f34fcb252ae92771731384cd3943ec74a6e` · #936
+- [Vue 渲染器](https://github.com/vuejs/core/blob/main/packages/runtime-core/src/renderer.ts)  · Git blob `e8ff1c697c204583cdff20dcecaa922926bd5990` · #937
+- [LangChain Runnable](https://github.com/langchain-ai/langchain/blob/master/libs/core/langchain_core/runnables/base.py)  · Git blob `63b2e1b223d719a977f9602c9a4b50d2c0c49674` · #944
+- [FFmpeg MOV/MP4](https://github.com/FFmpeg/FFmpeg/blob/master/libavformat/mov.c)  · Git blob `846968e297482ad468d766d8b73599b46f68423d` · #952、#962、#964、#965
+- [SAM2 视频](https://github.com/facebookresearch/sam2/blob/main/sam2/sam2_video_predictor.py)  · Git blob `5a7e1a01c4d6e89db0453ce982ea8a31b16651c8` · #957
+- [Bloom ALiBi](https://github.com/huggingface/transformers/blob/main/src/transformers/models/bloom/modeling_bloom.py)  · Git blob `742a375736eaa7a931da9dd3f00ca24c55a7c83a` · #958
+- [FFmpeg Opus](https://github.com/FFmpeg/FFmpeg/blob/master/libavcodec/opus/dec.c)  · Git blob `218abd092c1215cae5e6f91da03f3e8408dedaac` · #963
+- [FFmpeg H264](https://github.com/FFmpeg/FFmpeg/blob/master/libavcodec/h264_slice.c)  · Git blob `08b6839044c14f4150b0df260b316775ec44d8ff` · #966
+- [Pion WebRTC](https://github.com/pion/webrtc/blob/master/peerconnection.go)  · Git blob `92b35dbd9937936700bc17edf43237ac34e6e5bc` · #967、#968
+- [OpenAI Moderations](https://github.com/openai/openai-python/blob/main/src/openai/resources/moderations.py)  · Git blob `72c17797aaca08b04739635ffc457a1970096826` · #996、#997
 
 ## 论文与评测
 
-- [HNSW · 多层邻近图](https://arxiv.org/abs/1603.09320) 摘要 · #598、#605
-- [Faiss · 大规模相似搜索](https://arxiv.org/html/1702.08734v1) 正文选读 · #119
-- [BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1) 正文选读 · #13、#14、#147、#150、#151、#249、#549、#731、#760
-- [BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/html/2402.03216v1) 正文选读 · #530、#542、#749
-- [Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1) 正文选读 · #21、#121、#140、#230、#243、#291、#610、#641、#661、#716、#724、#830、#999
-- [混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1) 正文选读 · #11、#12、#212、#290、#345、#979
-- [GraphRAG · 全局问题与社区摘要](https://arxiv.org/html/2404.16130v1) 正文选读 · #170、#272、#576、#980
-- [IRCoT · 交替推理与检索](https://arxiv.org/html/2212.10509v1) 正文选读 · #521、#857
-- [Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1) 正文选读 · #204、#475、#533、#548、#575、#733
-- [RAGAS · 检索与生成分开评估](https://arxiv.org/html/2309.15217v1) 正文选读 · #18、#56、#159、#531、#669、#704、#931
-- [长上下文与 RAG 的成本和质量比较](https://arxiv.org/html/2407.16833v1) 正文选读 · #110、#445
-- [DPR · 稠密段落召回](https://arxiv.org/html/2004.04906v1) 正文选读 · #209、#541
-- [The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/) 摘要 · #40、#109、#207、#210、#522、#534、#670、#833
-- [Chain-of-Table · 表格操作与推理](https://arxiv.org/html/2401.04398v1) 正文选读 · #289、#746、#773、#883
-- [Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1) 正文选读 · #108、#116、#117、#118、#120、#148、#250、#543、#597、#700、#732、#993
-- [ANCE · 近邻难负样本](https://arxiv.org/html/2007.00808v1) 正文选读 · #606
-- [CRAG · 评估和修正检索](https://arxiv.org/html/2401.15884v1) 正文选读 · #231、#321、#753
-- [ALCE · 引用质量评估](https://arxiv.org/html/2305.14627v1) 正文选读 · #188、#222、#337、#532、#748
-- [RAG 与无监督微调的知识更新对照](https://arxiv.org/html/2312.05934v1) 正文选读 · #528、#730
-- [OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1) 正文选读 · #15、#111、#205、#211、#529、#701、#702、#747、#947
-- [RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1) 正文选读 · #16、#17、#112、#149、#183、#199、#252、#654、#745、#943、#946
-- [Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/html/2305.14283v1) 正文选读 · #574、#884、#948
-- [知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1) 正文选读 · #19、#217、#573、#820
-- [FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1) 正文选读 · #20、#113、#114、#115、#232、#568、#821、#932
-- [LightRAG · 两级图检索](https://arxiv.org/html/2410.05779v1) 正文选读 · #169
-- [KAG · 领域知识与逻辑推理](https://arxiv.org/html/2409.13731v1) 正文选读 · #736、#737、#738、#739、#740
-- [EmbedRank · 单文档无监督关键短语抽取](https://arxiv.org/html/1801.04470v1) 正文选读 · #553
-- [Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1) 正文选读 · #124、#270、#464、#581、#582、#637、#771、#798
-- [LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1) 正文选读 · #25、#28、#122、#126、#139、#267、#268、#269、#281、#340、#362、#501、#526、#638、#734、#735、#781、#869、#925
-- [LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1) 正文选读 · #27、#123、#141、#266、#280、#364、#717
-- [MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1) 正文选读 · #22、#24、#216、#244、#251、#257、#265、#311、#330、#331、#334、#583、#672、#752
-- [Generative Agents · 记忆、反思与规划](https://arxiv.org/html/2304.03442v1) 正文选读 · #26、#757、#819
-- [ReAct · 推理与行动交替](https://arxiv.org/html/2210.03629v1) 正文选读 · #2、#3、#6、#10、#101、#129、#173、#215、#262、#572、#662、#742、#918
-- [Tree of Thoughts · 分支搜索和回溯](https://arxiv.org/html/2305.10601v1) 正文选读 · #288
-- [Plan-and-Solve · 先规划后求解](https://arxiv.org/html/2305.04091v1) 正文选读 · #4、#184、#361
-- [τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1) 正文选读 · #7、#49、#51、#53、#127、#133、#136、#142、#174、#196、#219、#240、#261、#282、#285、#299、#302、#303、#329、#360、#363、#438、#439、#454、#459、#473、#508、#538、#602、#621、#653、#655、#673、#674、#805、#885、#906、#977
-- [Reflexion · 利用反馈改进后续尝试](https://arxiv.org/html/2303.11366v1) 正文选读 · #5、#8、#48、#203、#294、#295、#359、#927、#976
-- [RouteLLM · 质量与费用之间的路由选择](https://arxiv.org/html/2406.18665v1) 正文选读 · #453、#945、#978
-- [AgentBench · 交互环境中的智能体评估](https://arxiv.org/html/2308.03688v1) 正文选读 · #241
-- [Adaptive-RAG · 随问题复杂度选择检索策略](https://arxiv.org/html/2403.14403v1) 正文选读 · #264、#271、#509、#510、#567
-- [LLMCompiler · 并行函数调用](https://arxiv.org/html/2312.04511v1) 正文选读 · #132、#138、#200、#332、#356、#357、#358、#436、#460、#741、#818
-- [SWE-bench · 真实仓库问题解决](https://arxiv.org/html/2310.06770v1) 正文选读 · #73、#143、#297、#823、#933
-- [AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1) 正文选读 · #58、#206、#247、#248、#274、#300、#440、#441、#442、#504、#566、#600、#623、#625、#626、#934
-- [MAST · 多智能体失败轨迹分类](https://arxiv.org/html/2503.13657v1) 正文选读 · #57、#59、#130、#144、#193、#198、#238、#336、#524、#592、#601、#725、#995
-- [MT-Bench · 模型裁判与位置、冗长、自我偏好](https://arxiv.org/html/2306.05685v1) 正文选读 · #55、#195、#197、#458、#474、#624、#707、#825、#826
-- [迎合行为研究 · 人类偏好与事实性](https://arxiv.org/html/2310.13548v1) 正文选读 · #233、#523
-- [FinBen · 金融任务评测](https://arxiv.org/html/2402.12659v1) 正文选读 · #595
-- [CheckList · 行为测试矩阵](https://arxiv.org/html/2005.04118v1) 正文选读 · #52、#54、#60、#194、#253、#273、#298、#860
-- [MCP-Bench · 多工具规划与参数控制](https://arxiv.org/html/2508.20453v1) 正文选读 · #33、#34、#35、#39、#102、#137、#293、#335、#772、#776、#777
-- [MCPBench · 接口及任务效果评估](https://arxiv.org/html/2504.11094v1) 正文选读 · #31、#32、#201、#237、#276、#603、#632、#778
-- [MCP 安全风险研究](https://arxiv.org/html/2504.03767v2) 正文选读 · #185、#292、#580
-- [SkillsBench · 配对任务与确定性验证](https://arxiv.org/html/2602.12670v1) 正文选读 · #36、#37、#38、#104、#105、#106、#107、#135、#236、#263、#301、#506、#539、#780
-- [ToolBench · API 选择与任务执行](https://arxiv.org/html/2307.16789v1) 正文选读 · #134、#218、#779
-- [Chubby · 粗粒度锁与协调](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/) 摘要 · #43、#44、#45、#46、#50、#355、#437
-- [MillWheel · 持久状态与容错数据流](https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/) 摘要 · #42、#47、#74、#75、#172、#245、#284、#333、#354、#505、#555、#636、#657
-- [RIFL · 线性一致的远程操作](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf) 正文选读 · #41、#171、#246、#502、#554、#607、#608、#658
-- [Dapper · 分布式调用追踪](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) 摘要 · #192、#353、#622
-- [Borg · 集群调度与资源利用](https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/) 摘要 · #71、#527、#917、#924
-- [AutoGen · 基于对话的协作](https://arxiv.org/html/2308.08155v2) 正文选读 · #72、#131、#352、#902、#916
-- [Multi-Agent Design · 提示与协作拓扑](https://arxiv.org/html/2502.02533v1) 正文选读 · #1、#351
+- [HNSW · 多层邻近图](https://arxiv.org/abs/1603.09320) 摘要 · 分层邻近图提供搜索思路，具体搜索宽度取决于实现和数据。 · #598、#605
+- [Faiss · 大规模相似搜索](https://arxiv.org/html/1702.08734v1) 正文选读 · 论文讨论倒排列表与粗量化，扫描量还受分组是否均衡影响。 · #119
+- [BEIR · 跨领域检索与计算代价](https://arxiv.org/html/2104.08663v1) 正文选读 · 跨领域测试中，重排方法在多个数据集表现强，但并未在每个数据集都获胜。 · #13、#14、#147、#150、#151、#249、#549、#731、#760、#887
+- [BGE-M3 · 多语、多表示与多粒度](https://arxiv.org/html/2402.03216v1) 正文选读 · 同一模型提供多种表示，比较时应固定语料并单测各路的增量。 · #530、#542、#749
+- [Lost in the Middle · 证据位置实验](https://arxiv.org/html/2307.03172v1) 正文选读 · 论文在多文档问答中观察到位置效应，换模型和窗口后需要复测。 · #21、#23、#121、#125、#140、#230、#243、#291、#587、#610、#615、#641、#661、#716、#724、#830、#999
+- [混合检索实验 · 加权分数与 RRF](https://arxiv.org/html/2210.11934v1) 正文选读 · 对照实验发现 RRF 对参数敏感，归一化分数的凸组合在该实验中更优。 · #11、#12、#212、#290、#345、#979
+- [GraphRAG · 全局问题与社区摘要](https://arxiv.org/html/2404.16130v1) 正文选读 · 研究比较了不同层级的社区摘要，主要面向全库归纳问题。 · #170、#272、#576、#756、#980
+- [IRCoT · 交替推理与检索](https://arxiv.org/html/2212.10509v1) 正文选读 · 实验交替执行检索与推理，用中间信息影响下一轮检索。 · #521、#857
+- [Self-RAG · 按需检索与自评](https://arxiv.org/html/2310.11511v1) 正文选读 · 研究使用训练得到的反思标记，普通提示循环不能直接套用其效果。 · #204、#475、#533、#548、#575、#733
+- [RAGAS · 检索与生成分开评估](https://arxiv.org/html/2309.15217v1) 正文选读 · 评测框架将证据相关性、回答相关性和忠实度分别处理。 · #18、#56、#159、#531、#669、#704、#931、#950
+- [长上下文与 RAG 的成本和质量比较](https://arxiv.org/html/2407.16833v1) 正文选读 · 在论文的模型与数据集上，长上下文有质量优势，检索通常降低输入开销。 · #110、#445
+- [DPR · 稠密段落召回](https://arxiv.org/html/2004.04906v1) 正文选读 · 论文分别编码问题和段落，通过向量点积衡量相关性。 · #209、#541、#851、#852
+- [The Tail at Scale · 扇出与尾延迟](https://research.google/pubs/the-tail-at-scale/) 摘要 · 研究说明分布式扇出会放大长尾请求的影响。 · #40、#95、#109、#161、#179、#181、#207、#210、#308、#344、#522、#534、#639、#640、#670、#705、#833、#841、#949
+- [Chain-of-Table · 表格操作与推理](https://arxiv.org/html/2401.04398v1) 正文选读 · 论文将表格操作显式纳入推理过程，没有验证所有业务表格场景。 · #289、#746、#773、#883
+- [Faiss 论文 · 向量检索取舍](https://arxiv.org/html/2401.08281v1) 正文选读 · 研究比较向量搜索的速度、内存与准确性，不能据此直接选定线上数据库。 · #108、#116、#117、#118、#120、#148、#250、#543、#544、#597、#700、#732、#993
+- [ANCE · 近邻难负样本](https://arxiv.org/html/2007.00808v1) 正文选读 · ANCE 从近邻索引中挖掘负样本，并排除已知正例。 · #606
+- [CRAG · 评估和修正检索](https://arxiv.org/html/2401.15884v1) 正文选读 · 研究先判断检索质量，再按证据是否可靠调整后续处理。 · #231、#321、#753
+- [ALCE · 引用质量评估](https://arxiv.org/html/2305.14627v1) 正文选读 · ALCE 分开评估回答正确性与引用质量，单有链接并不保证内容被支持。 · #188、#222、#337、#503、#532、#630、#748、#834
+- [RAG 与无监督微调的知识更新对照](https://arxiv.org/html/2312.05934v1) 正文选读 · 研究比较的是无监督微调和 RAG，结论不能直接外推到所有后训练方法。 · #528、#727、#730
+- [OmniDocBench · 多版式解析评测](https://arxiv.org/html/2412.07626v1) 正文选读 · OmniDocBench 分开评估阅读顺序、表格等指标，单一文字识别率不足以代表整页质量。 · #15、#111、#175、#176、#205、#211、#258、#365、#529、#551、#596、#701、#702、#703、#747、#824、#899、#947
+- [RAG 实验 · 多阶段组合、质量与效率](https://arxiv.org/html/2407.01219v1) 正文选读 · 论文实测了多种 RAG 组件组合，块大小和重叠量属于实验设置。 · #16、#17、#112、#149、#183、#199、#252、#654、#745、#943、#946
+- [Rewrite-Retrieve-Read · 查询改写](https://arxiv.org/html/2305.14283v1) 正文选读 · 研究把改写作为可单独优化的组件，需要结合下游问答验证。 · #97、#547、#574、#850、#884、#948
+- [知识冲突实验 · 外部证据与参数记忆](https://arxiv.org/html/2305.13300v1) 正文选读 · 实验中，外部材料与模型已有知识冲突时，模型并不总能遵循给定材料。 · #19、#217、#573、#820
+- [FreshQA · 时效性与错误前提](https://arxiv.org/html/2310.03214v1) 正文选读 · FreshQA 使用随时间变化的事实和错误前提，提示评测需要考虑知识时效。 · #20、#113、#114、#115、#232、#568、#728、#811、#821、#855、#886、#932
+- [LightRAG · 两级图检索](https://arxiv.org/html/2410.05779v1) 正文选读 · LightRAG 对具体实体和高层主题采用不同层次的检索。 · #169
+- [KAG · 领域知识与逻辑推理](https://arxiv.org/html/2409.13731v1) 正文选读 · KAG 维护文本块与知识结构的双向索引，用于回查证据和关系推理。 · #736、#737、#738、#739、#740
+- [EmbedRank · 单文档无监督关键短语抽取](https://arxiv.org/html/1801.04470v1) 正文选读 · EmbedRank 探索关键短语的语义相关性与候选多样性。 · #553
+- [Mem0 · 记忆抽取、整合与检索](https://arxiv.org/html/2504.19413v1) 正文选读 · 论文讨论从对话抽取事实，再结合已有记录决定如何更新。 · #124、#270、#464、#581、#582、#637、#771、#798
+- [LongMemEval · 更新、时序与拒答测试](https://arxiv.org/html/2410.10813v1) 正文选读 · 基准覆盖跨会话、时间推理、事实更新和信息不足时的拒答等能力。 · #25、#28、#122、#126、#139、#267、#268、#269、#281、#340、#362、#501、#526、#638、#718、#722、#723、#734、#735、#781、#869、#925
+- [LoCoMo · 多会话对话评测](https://arxiv.org/html/2402.17753v1) 正文选读 · LoCoMo 使用长时间跨度的多轮对话，包含事件和时间关系评测。 · #27、#123、#141、#266、#280、#364、#717
+- [MemGPT · 分层记忆管理](https://arxiv.org/html/2310.08560v1) 正文选读 · MemGPT 区分有限工作上下文与外部记忆，并在容量受限时迁移信息。 · #22、#24、#216、#244、#251、#257、#265、#311、#330、#331、#334、#583、#672、#752
+- [Generative Agents · 记忆、反思与规划](https://arxiv.org/html/2304.03442v1) 正文选读 · 论文用相关性、时近性与重要性组织记忆，具体权重需要按任务验证。 · #26、#552、#757、#819
+- [ReAct · 推理与行动交替](https://arxiv.org/html/2210.03629v1) 正文选读 · 研究交替使用行动和环境观察，论文轨迹格式不等于产品必须保存的日志字段。 · #2、#3、#6、#10、#101、#129、#173、#215、#262、#572、#662、#742、#918
+- [Tree of Thoughts · 分支搜索和回溯](https://arxiv.org/html/2305.10601v1) 正文选读 · 研究展示保留分支与回溯的搜索过程，适合可以比较候选的任务。 · #288
+- [Plan-and-Solve · 先规划后求解](https://arxiv.org/html/2305.04091v1) 正文选读 · 实验分析先规划对漏步和计算错误的影响，研究对象主要是推理题。 · #4、#184、#361
+- [τ-bench · 业务状态验收与多次运行可靠性](https://arxiv.org/html/2406.12045v1) 正文选读 · 基准检查任务结束时的数据库状态，并用多次试验衡量稳定性。 · #7、#49、#51、#53、#84、#85、#86、#87、#96、#127、#133、#136、#142、#174、#186、#187、#196、#219、#235、#240、#259、#261、#282、#285、#287、#299、#302、#303、#323、#329、#360、#363、#433、#434、#435、#438、#439、#451、#454、#459、#473、#508、#538、#602、#621、#653、#655、#673、#674、#759、#805、#858、#867、#885、#906、#977
+- [Reflexion · 利用反馈改进后续尝试](https://arxiv.org/html/2303.11366v1) 正文选读 · 研究将失败反馈用于后续尝试，不能保证额外反思总有收益。 · #5、#8、#48、#203、#294、#295、#359、#536、#835、#927、#976
+- [RouteLLM · 质量与费用之间的路由选择](https://arxiv.org/html/2406.18665v1) 正文选读 · 论文按质量与费用选择强弱模型，业务意图分类仍需自己的标注集。 · #93、#100、#177、#453、#656、#945、#978
+- [AgentBench · 交互环境中的智能体评估](https://arxiv.org/html/2308.03688v1) 正文选读 · AgentBench 将交互失败与任务成功分开统计，重复输出是失败情形之一。 · #241、#895
+- [Adaptive-RAG · 随问题复杂度选择检索策略](https://arxiv.org/html/2403.14403v1) 正文选读 · 研究按问题复杂度选择不同检索路径，线上路由仍需独立验证。 · #128、#264、#271、#509、#510、#567
+- [LLMCompiler · 并行函数调用](https://arxiv.org/html/2312.04511v1) 正文选读 · LLMCompiler 将有依赖的函数调用组织起来，并行执行可独立完成的步骤。 · #132、#138、#200、#332、#356、#357、#358、#436、#443、#444、#460、#584、#708、#741、#818、#894、#911、#944
+- [SWE-bench · 真实仓库问题解决](https://arxiv.org/html/2310.06770v1) 正文选读 · SWE-bench 同时检查缺陷是否修好以及原来通过的测试是否回退。 · #62、#66、#68、#69、#73、#103、#143、#145、#146、#229、#239、#283、#297、#346、#507、#514、#675、#823、#836、#837、#873、#874、#933、#984
+- [AI Agents That Matter · 费用、效果与评测设计](https://arxiv.org/html/2407.01502v1) 正文选读 · 研究指出只比准确率会遗漏成本、重复尝试与评测配置的影响。 · #58、#70、#99、#206、#227、#247、#248、#274、#300、#312、#313、#315、#347、#440、#441、#442、#504、#565、#566、#599、#600、#623、#625、#626、#631、#726、#763、#795、#800、#832、#934
+- [MAST · 多智能体失败轨迹分类](https://arxiv.org/html/2503.13657v1) 正文选读 · MAST 从轨迹归纳失败类型，包括协作偏差、任务规范和验证问题。 · #57、#59、#130、#144、#193、#198、#228、#238、#314、#336、#519、#524、#592、#601、#725、#761、#995
+- [MT-Bench · 模型裁判与位置、冗长、自我偏好](https://arxiv.org/html/2306.05685v1) 正文选读 · 论文实测位置偏好、冗长偏好及自我偏好，建议用人工样本校准。 · #55、#195、#197、#458、#474、#624、#699、#707、#825、#826
+- [迎合行为研究 · 人类偏好与事实性](https://arxiv.org/html/2310.13548v1) 正文选读 · 研究分析用户偏好对迎合行为的影响，用户认可不总等于事实正确。 · #233、#523
+- [FinBen · 金融任务评测](https://arxiv.org/html/2402.12659v1) 正文选读 · FinBen 覆盖多类金融任务，领域测评仍需补充具体业务规则。 · #286、#513、#595
+- [CheckList · 行为测试矩阵](https://arxiv.org/html/2005.04118v1) 正文选读 · CheckList 包含最低功能、不变性和定向变化测试。 · #52、#54、#60、#98、#194、#221、#253、#273、#298、#650、#744、#788、#860、#870、#994、#996、#997
+- [MCP-Bench · 多工具规划与参数控制](https://arxiv.org/html/2508.20453v1) 正文选读 · 基准检查任务结果、工具选择和规划等维度，协议行为以版本规范为准。 · #33、#34、#35、#39、#102、#137、#293、#335、#772、#776、#777
+- [MCPBench · 接口及任务效果评估](https://arxiv.org/html/2504.11094v1) 正文选读 · 研究对比多个服务的任务表现、时间和消耗，未规定协议兼容策略。 · #31、#32、#201、#237、#276、#603、#632、#778
+- [MCP 安全风险研究](https://arxiv.org/html/2504.03767v2) 正文选读 · 研究揭示跨服务工具接入的信任风险，具体授权机制需按部署验证。 · #185、#292、#580
+- [SkillsBench · 配对任务与确定性验证](https://arxiv.org/html/2602.12670v1) 正文选读 · SkillsBench 在匹配的任务上比较有无技能的结果，收益随配置而变。 · #36、#37、#38、#104、#105、#106、#107、#135、#236、#263、#301、#317、#506、#539、#569、#754、#766、#780、#871、#890、#891、#914、#935
+- [ToolBench · API 选择与任务执行](https://arxiv.org/html/2307.16789v1) 正文选读 · ToolLLM 研究 API 检索与多步调用，接口字段名应以实际 SDK 为准。 · #134、#218、#254、#255、#310、#779、#792、#796、#892
+- [Chubby · 粗粒度锁与协调](https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/) 摘要 · 论文介绍分布式协调服务的设计，业务写入端仍需规定过期持有者如何失效。 · #43、#44、#45、#46、#50、#160、#307、#355、#391、#437、#449、#577、#644
+- [MillWheel · 持久状态与容错数据流](https://research.google/pubs/millwheel-fault-tolerant-stream-processing-at-internet-scale/) 摘要 · 研究把计算图、持久状态和记录流结合，具体恢复粒度要看当前运行时。 · #9、#42、#47、#64、#74、#75、#94、#168、#172、#182、#242、#245、#256、#284、#296、#333、#354、#465、#505、#535、#555、#636、#657、#710、#711、#750、#953、#975
+- [RIFL · 线性一致的远程操作](https://www.sigops.org/s/conferences/sosp/2015/current/2015-Monterey/126-lee-online.pdf) 正文选读 · 论文讨论请求标识、结果记录与业务变更的原子性。独立外部服务未必具备相同保证。 · #41、#163、#171、#246、#278、#279、#374、#375、#381、#383、#384、#385、#386、#390、#450、#477、#502、#520、#554、#607、#608、#612、#658、#668、#768、#875
+- [Dapper · 分布式调用追踪](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) 摘要 · 跨服务追踪可以关联同一次请求的不同执行环节。 · #192、#309、#353、#432、#452、#455、#466、#622、#794、#893、#951
+- [Borg · 集群调度与资源利用](https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/) 摘要 · 研究讨论准入控制和资源调度，智能体服务还需按实际负载设预算。 · #71、#76、#527、#619、#917、#924
+- [AutoGen · 基于对话的协作](https://arxiv.org/html/2308.08155v2) 正文选读 · 智能体之间通过消息和控制逻辑协作，需要规定接收者和终止条件。 · #63、#72、#131、#214、#352、#564、#709、#902、#916、#998
+- [Multi-Agent Design · 提示与协作拓扑](https://arxiv.org/html/2502.02533v1) 正文选读 · 研究同时考察提示与拓扑，比较分工方式时应控制其他配置。 · #1、#350、#351
+- [GPT-3](https://arxiv.org/abs/2005.14165) 摘要 · 对照零样本与少样本提示。 · #29、#30、#220、#942
+- [SWE-agent](https://arxiv.org/abs/2405.15793) 摘要 · 代理与计算机交互接口会影响软件任务表现。 · #61、#65、#316、#338、#339、#348、#537、#594、#614、#617、#620、#751、#915、#983、#986
+- [RepoCoder](https://arxiv.org/abs/2303.12570) 摘要 · 结合迭代检索与跨文件代码生成。 · #67、#202、#349、#550、#649、#856、#872、#913、#982
+- [AgentDojo](https://arxiv.org/abs/2406.13352) 摘要 · 评测不可信输入对工具代理安全性及任务效用的影响。 · #77、#78、#79、#80、#208、#213、#234、#275、#341、#342、#343、#511、#540、#571、#579、#647、#720、#721、#774、#775、#822、#987
+- [TravelPlanner](https://arxiv.org/abs/2402.01622) 摘要 · 复杂旅行规划要同时满足多种约束。 · #81、#82、#83、#260、#802、#803、#804、#845
+- [Decimal 测试](https://github.com/python/cpython/blob/main/Lib/test/test_decimal.py) 测试选读 · 检查精度、舍入与异常。 · #88、#322、#770
+- [BIRD](https://arxiv.org/abs/2305.03111) 摘要 · 真实数据库上的文本转 SQL 需考虑值与业务知识。 · #89、#90、#801、#881、#882、#900
+- [ws 测试](https://github.com/websockets/ws/blob/master/test/websocket.test.js) 测试选读 · 涵盖建立连接、消息与断开。 · #91、#427
+- [OpenAI 流式测试](https://github.com/openai/openai-python/blob/main/tests/lib/chat/test_completions_streaming.py) 测试选读 · 核对增量和完成时的内容。 · #92、#461、#909
+- [CLIP](https://arxiv.org/abs/2103.00020) 摘要 · 自然语言监督可用于跨模态匹配。 · #152、#153、#920
+- [QVHighlights](https://arxiv.org/abs/2107.09609) 摘要 · 联合评估查询相关片段定位与高光检测。 · #154、#155、#156、#157、#158、#919、#921、#922、#923、#981
+- [Requests 请求测试](https://github.com/psf/requests/blob/main/tests/test_requests.py) 测试选读 · 检验 HTTP 请求构造和发送，应用幂等另行验收。 · #162
+- [Redis AOF 测试](https://github.com/redis/redis/blob/unstable/tests/integration/aof.tcl) 测试选读 · 覆盖追加文件加载、损坏及恢复。 · #164、#393、#557、#817
+- [RocketMQ 消费测试](https://github.com/apache/rocketmq/blob/develop/client/src/test/java/org/apache/rocketmq/client/consumer/DefaultMQPushConsumerTest.java) 测试选读 · 检查消费参数与订阅，积压原因需要线上指标。 · #165、#370、#382
+- [Linux TCP 传输基准](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/tcp_mmap.c) 测试选读 · 区分发送、接收与复制开销，用于对照字节流传输效果。 · #166、#180、#419、#420、#424、#425
+- [Linux ARP 测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/net/arp_ndisc_evict_nocarrier.sh) 测试选读 · 检查链路变化后的邻居表。 · #167
+- [DSPy](https://arxiv.org/abs/2310.03714) 摘要 · 基于指标优化语言模型管线。 · #178、#755
+- [Transformer](https://arxiv.org/abs/1706.03762) 摘要 · 以注意力构建序列模型，训练并行度与自回归解码要分开看。 · #189、#318、#469、#470、#609、#681、#682
+- [BLIP-2](https://arxiv.org/abs/2301.12597) 摘要 · 用轻量查询模块桥接视觉与语言模型。 · #190、#785、#786
+- [WPT SSE ID](https://github.com/web-platform-tests/wpt/blob/master/eventsource/format-field-id.any.js) 测试选读 · 检查事件 ID 字段。 · #191、#306、#714
+- [Wan](https://arxiv.org/abs/2503.20314) 摘要 · 视频生成模型仍需针对具体任务验收。 · #223、#224、#556、#696、#697、#698
+- [Unity ML Agents](https://arxiv.org/abs/1809.02627) 摘要 · 通过模拟环境与策略交互训练智能体。 · #225、#226
+- [SSE WPT](https://github.com/web-platform-tests/wpt/blob/master/eventsource/eventsource-onmessage.any.js) 测试选读 · 检查消息派发。 · #277
+- [Paho 客户端测试](https://github.com/eclipse-paho/paho.mqtt.python/blob/master/tests/test_client.py) 测试选读 · 检查客户端状态和重连路径。 · #304、#305、#715、#827、#828、#829、#844、#896
+- [LoRA](https://arxiv.org/abs/2106.09685) 摘要 · 冻结原权重，训练低秩增量。 · #319、#457、#679、#859
+- [DeepSeekMath](https://arxiv.org/abs/2402.03300) 摘要 · 提出组相对策略优化。 · #320、#690、#807、#961、#969
+- [OR-Tools 二维装箱测试](https://github.com/google/or-tools/blob/stable/ortools/sat/2d_packing_brute_force_test.cc) 测试选读 · 用小规模案例检查几何可行性，不能替代三维实物验收。 · #324、#325
+- [Redis 有序集合测试](https://github.com/redis/redis/blob/unstable/tests/unit/type/zset.tcl) 测试选读 · 检查按分数筛选和排名。 · #326、#782、#868
+- [K8s CronJob 测试](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/cronjob/cronjob_controllerv2_test.go) 测试选读 · 检查调度、并发与错过执行时机的处理。 · #327
+- [SSE 解析测试](https://github.com/Azure/fetch-event-source/blob/main/src/parse.spec.ts) 测试选读 · 按块输入检查事件拆分和拼接。 · #328
+- [本库算法样例与枚举对照](https://github.com/EmberRavager/agent-interview/blob/main/check_examples.py) 本地运行 · 可搜索题号定位样例。部分题只校验期望结果或边界条件，不证明复杂度、并发安全或完整实现正确。 · #366、#478、#479、#480、#481、#482、#483、#484、#485、#486、#487、#488、#489、#490、#491、#492、#493、#494、#495、#496、#497、#498、#499、#500、#516、#570、#578、#585、#611、#613、#633、#642、#652、#659、#663、#706、#764、#765、#787、#793、#812、#831、#838、#839、#840、#843、#865、#866、#880、#929
+- [InnoDB 索引测试](https://github.com/mysql/mysql-server/blob/8.4/mysql-test/suite/innodb/t/innodb-index.test) 测试选读 · 对照索引增删和数据访问。 · #367、#371、#395、#447、#816
+- [MySQL 范围优化器测试](https://github.com/mysql/mysql-server/blob/8.4/unittest/gunit/opt_range-t.cc) 测试选读 · 检查条件的范围构建及组合行为。 · #368、#380、#394、#396、#643、#762
+- [Redis 内存测试](https://github.com/redis/redis/blob/unstable/tests/unit/maxmemory.tcl) 测试选读 · 可以对照容量限制和淘汰策略，热点仍需测访问分布。 · #369、#476、#559、#560、#561
+- [InnoDB 锁测试](https://github.com/mysql/mysql-server/blob/8.4/mysql-test/suite/innodb/t/innodb-lock.test) 测试选读 · 用并发会话区分锁等待和成功写入。 · #372、#378、#379、#448、#645、#712、#815、#842
+- [Redis 脚本测试](https://github.com/redis/redis/blob/unstable/tests/unit/scripting.tcl) 测试选读 · 覆盖脚本调用、报错和键访问。 · #373、#376、#713、#769
+- [Sentinel 限流测试](https://github.com/alibaba/Sentinel/blob/master/sentinel-core/src/test/java/com/alibaba/csp/sentinel/slots/block/flow/FlowRuleCheckerTest.java) 测试选读 · 核对流量策略与流量统计。 · #377、#463
+- [RabbitMQ Routing 测试](https://github.com/rabbitmq/rabbitmq-server/blob/main/deps/rabbit/test/routing_SUITE.erl) 测试选读 · 检查绑定与路由。 · #387
+- [KafkaProducer 测试](https://github.com/apache/kafka/blob/trunk/clients/src/test/java/org/apache/kafka/clients/producer/KafkaProducerTest.java) 测试选读 · 检查批量投递与发送异常。 · #388、#392、#646
+- [ClickBench](https://github.com/ClickHouse/ClickBench/blob/main/clickhouse/queries.sql) 测试选读 · 查询覆盖聚合、过滤和排序，图遍历仍需另行对照。 · #389
+- [JDK 休眠测试](https://github.com/openjdk/jdk/blob/master/test/jdk/java/lang/Thread/SleepSanity.java) 测试选读 · 检查暂停时长及线程中断。 · #397
+- [JDK ThreadLocal](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/tck/ThreadLocalTest.java) 测试选读 · 检查线程隔离与清除。 · #398、#412
+- [OpenJDK AQS 测试](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/tck/AbstractQueuedSynchronizerTest.java) 测试选读 · 检查互斥、等待及唤醒场景。 · #399、#400、#401、#405、#406、#409、#410、#665
+- [OpenJDK 并发映射测试](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/tck/ConcurrentHashMapTest.java) 测试选读 · 核对插入与覆盖语义，树化条件需结合实现。 · #402
+- [OpenJDK 哈希冲突](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/Map/Collisions.java) 测试选读 · 覆盖冲突键的插入和删除。 · #403、#404
+- [OpenJDK 线程池测试](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/tck/ThreadPoolExecutorTest.java) 测试选读 · 覆盖拒绝策略、提交与关闭语义，容量需另做压测。 · #407、#408、#411、#517、#593、#664、#926
+- [Spring 事务测试](https://github.com/spring-projects/spring-framework/blob/main/spring-tx/src/test/java/org/springframework/transaction/annotation/AnnotationTransactionInterceptorTests.java) 测试选读 · 可核对异常路径的回滚行为。 · #413、#414
+- [Spring 上下文测试](https://github.com/spring-projects/spring-framework/blob/main/spring-context/src/test/java/org/springframework/context/support/GenericApplicationContextTests.java) 测试选读 · 检查组件注册和容器生命周期。 · #415、#877、#897、#938
+- [Linux 写时复制自测](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/mm/cow.c) 测试选读 · 检查映射共享与私有写入的隔离行为。 · #416、#426、#558
+- [Linux 管道调度基准](https://github.com/torvalds/linux/blob/master/tools/perf/bench/sched-pipe.c) 测试选读 · 通过管道往返对比线程和进程调度场景。 · #417、#418、#429、#430
+- [quic-go 重传测试](https://github.com/quic-go/quic-go/blob/master/internal/ackhandler/sent_packet_handler_test.go) 测试选读 · 检查丢包检测和确认处理。 · #421
+- [Linux epoll 唤醒测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/filesystems/epoll/epoll_wakeup_test.c) 测试选读 · 对照不同等待者与就绪通知。 · #422
+- [Linux splice 测试](https://github.com/torvalds/linux/blob/master/tools/testing/selftests/splice/short_splice_read.sh) 测试选读 · 跨文件和管道传输要检查实际读取量。 · #423
+- [OAuth2 测试](https://github.com/golang/oauth2/blob/master/oauth2_test.go) 测试选读 · 校验令牌刷新与授权处理。 · #428
+- [Go TLS 连接测试](https://github.com/golang/go/blob/master/src/crypto/tls/conn_test.go) 测试选读 · 测试安全连接读写行为。 · #431
+- [PagedAttention](https://arxiv.org/abs/2309.06180) 摘要 · 动态管理 KV 内存以改善推理吞吐。 · #446、#604、#651、#677、#743、#901、#992
+- [DeepSeek V3](https://arxiv.org/abs/2412.19437) 摘要 · 报告区分总参数与激活参数并引入多词元预测。 · #456、#684、#685、#689
+- [MCP 流式传输](https://github.com/modelcontextprotocol/python-sdk/blob/main/tests/client/test_streamable_http.py) 测试选读 · 检查流式客户端交互与异常。 · #462
+- [InstructGPT](https://arxiv.org/abs/2203.02155) 摘要 · 示范数据与偏好信号对应不同训练阶段。 · #467、#686、#687、#691、#806、#810
+- [DPO](https://arxiv.org/abs/2305.18290) 摘要 · 以偏好对构造分类式优化目标。 · #468、#688、#991
+- [Python asyncio 测试](https://github.com/python/cpython/blob/main/Lib/test/test_asyncio/test_tasks.py) 测试选读 · 检查任务并发、等待与取消。 · #471
+- [CPython 对象测试](https://github.com/python/cpython/blob/main/Lib/test/test_descr.py) 测试选读 · 检查特殊方法、容器与继承语义。 · #472、#629、#790
+- [SSE 重试](https://github.com/web-platform-tests/wpt/blob/master/eventsource/format-field-retry.any.js) 测试选读 · 检查重试间隔字段。 · #512
+- [Design2Code](https://arxiv.org/abs/2403.03163) 摘要 · 网页生成可从渲染与视觉维度评估。 · #515、#648、#758、#907、#908、#910
+- [BERT](https://arxiv.org/abs/1810.04805) 摘要 · 双向预训练表示可迁移到下游任务。 · #518、#683
+- [过程监督](https://arxiv.org/abs/2305.20050) 摘要 · 对照逐步监督与只给最终反馈。 · #525、#989
+- [PostgreSQL 索引测试](https://github.com/postgres/postgres/blob/master/src/test/regress/sql/btree_index.sql) 测试选读 · 对照范围检索与有序扫描，具体优化器选择依数据库而异。 · #545、#930
+- [Redis 集群测试](https://github.com/redis/redis/blob/unstable/tests/unit/cluster/cli.tcl) 测试选读 · 检查集群管理命令与槽位。 · #546、#562、#591
+- [Sentinel 故障测试](https://github.com/redis/redis/blob/unstable/tests/sentinel/tests/01-conf-update.tcl) 测试选读 · 观察主从切换后的地址变化。 · #563
+- [Git 补丁测试](https://github.com/git/git/blob/master/t/t4100-apply-stat.sh) 测试选读 · 核对补丁影响文件，实际写入还要验证基线和结果。 · #586、#616、#618、#912、#985
+- [Flink 检查点测试](https://github.com/apache/flink/blob/master/flink-runtime/src/test/java/org/apache/flink/runtime/checkpoint/CheckpointCoordinatorTest.java) 测试选读 · 检查快照确认与中断。 · #588、#589
+- [ES 映射测试](https://github.com/elastic/elasticsearch/blob/main/server/src/test/java/org/elasticsearch/index/mapper/MapperServiceTests.java) 测试选读 · 检查映射更新和类型冲突。 · #590
+- [CPython 线程测试](https://github.com/python/cpython/blob/main/Lib/test/test_threading.py) 测试选读 · 并发正确性仍需与性能分开测量。 · #627、#879
+- [Python 装饰器测试](https://github.com/python/cpython/blob/main/Lib/test/test_decorators.py) 测试选读 · 验证参数与装饰顺序。 · #628、#813、#814
+- [PostgreSQL 索引回归](https://github.com/postgres/postgres/blob/master/src/test/regress/sql/create_index.sql) 测试选读 · 比较不同索引与查询场景。 · #634
+- [HF 解码测试](https://github.com/huggingface/transformers/blob/main/tests/generation/test_logits_process.py) 测试选读 · 检查采样前候选分数变化。 · #635
+- [sklearn 近邻测试](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/neighbors/tests/test_neighbors.py) 测试选读 · 对照距离、权重和邻居个数。 · #660
+- [G1 大对象分配测试](https://github.com/openjdk/jdk/blob/master/test/hotspot/jtreg/gc/g1/TestHumongousAllocConcurrentStart.java) 测试选读 · 单独检查大对象分配和并发标记的触发。 · #666、#898
+- [Playwright 存储](https://github.com/microsoft/playwright/blob/main/tests/library/browsercontext-storage-state.spec.ts) 测试选读 · 检查上下文间的存储状态，防止用户数据串用。 · #667
+- [Whisper](https://arxiv.org/abs/2212.04356) 摘要 · 语音识别要覆盖不同环境。 · #671、#904
+- [QLoRA](https://arxiv.org/abs/2305.14314) 摘要 · 在量化基座上训练适配器，内存收益需按精度核算。 · #676、#678、#905
+- [PyTorch NN 测试](https://github.com/pytorch/pytorch/blob/main/test/test_nn.py) 测试选读 · 按层对照输入形状和数值输出。 · #680、#863
+- [领域自适应预训练](https://arxiv.org/abs/2004.10964) 摘要 · 继续预训练的收益需要分域评估。 · #692、#729
+- [DAPO](https://arxiv.org/abs/2503.14476) 摘要 · 长推理训练中要同时检查采样、奖励与策略更新。 · #693、#694、#695
+- [Python 资源清理](https://github.com/python/cpython/blob/main/Lib/test/test_contextlib.py) 测试选读 · 检查资源退出时的清理行为，框架生命周期需要另行验证。 · #719
+- [Qwen3-VL](https://arxiv.org/abs/2511.21631) 摘要 · 技术报告介绍交错位置编码与视频时间对齐。 · #767、#797、#903、#940、#941、#954、#955、#956
+- [CPC](https://arxiv.org/abs/1807.03748) 摘要 · 通过对比预测学习表征。 · #783、#889
+- [SASRec](https://arxiv.org/abs/1808.09781) 摘要 · 用自注意力建模行为序列。 · #784、#846、#847、#848、#854
+- [FastAPI 路径测试](https://github.com/fastapi/fastapi/blob/master/tests/test_path.py) 测试选读 · 检查路径参数的匹配和校验。 · #789、#878
+- [AdamW](https://arxiv.org/abs/1711.05101) 摘要 · 自适应优化器里 L2 惩罚与权重衰减并不等价。 · #791、#960
+- [POPE](https://arxiv.org/abs/2305.10355) 摘要 · 用对象存在性问题探测视觉幻觉。 · #799、#861、#988、#1000
+- [IMPALA](https://arxiv.org/abs/1802.01561) 摘要 · 用 V-trace 处理采样和学习策略偏离。 · #808、#973、#974、#990
+- [Nacos 快照测试](https://github.com/alibaba/nacos/blob/develop/client/src/test/java/com/alibaba/nacos/client/config/impl/LocalConfigInfoProcessorTest.java) 测试选读 · 验证快照的保存和加载。 · #809
+- [TIGER](https://arxiv.org/abs/2305.05065) 摘要 · 将商品编码成离散标识并生成候选。 · #849、#853、#888
+- [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114) 摘要 · 用可重参数化的变分下界训练生成模型。 · #862
+- [Longformer](https://arxiv.org/abs/2004.05150) 摘要 · 局部窗口结合少量全局注意力。 · #864
+- [JDK ForkJoinPool 测试](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/tck/ForkJoinPoolTest.java) 测试选读 · 检验分叉任务提交与完成。 · #876
+- [OpenJDK 队列测试](https://github.com/openjdk/jdk/blob/master/test/jdk/java/util/concurrent/tck/ArrayBlockingQueueTest.java) 测试选读 · 检查生产消费并发及中断行为。 · #928
+- [React 增量测试](https://github.com/facebook/react/blob/main/packages/react-reconciler/src/__tests__/ReactIncremental-test.js) 测试选读 · 分段渲染需要观察中断和提交时机。 · #936
+- [Vue 渲染测试](https://github.com/vuejs/core/blob/main/packages/runtime-core/__tests__/rendererComponent.spec.ts) 测试选读 · 核对组件状态变化与更新。 · #937
+- [GSPO](https://arxiv.org/abs/2507.18071) 摘要 · 按序列构造重要性比和裁剪。 · #939
+- [FFmpeg FATE](https://github.com/FFmpeg/FFmpeg/blob/master/tests/fate/mov.mak) 测试选读 · 回归覆盖 MOV 解复用与时间戳。 · #952、#962、#964、#965
+- [SAM 2](https://arxiv.org/abs/2408.00714) 摘要 · 流式记忆支持视频分割。 · #957
+- [RoFormer](https://arxiv.org/abs/2104.09864) 摘要 · 旋转表示将相对位置纳入注意力。 · #958
+- [GLU Variants](https://arxiv.org/abs/2002.05202) 摘要 · 比较门控前馈层与常见激活。 · #959
+- [FFmpeg Opus](https://github.com/FFmpeg/FFmpeg/blob/master/tests/fate/opus.mak) 测试选读 · 核对音频解码输出，不能代替端到端听测。 · #963
+- [FFmpeg H264](https://github.com/FFmpeg/FFmpeg/blob/master/tests/fate/h264.mak) 测试选读 · 标准样例可用于解码回归。 · #966
+- [Pion 连接测试](https://github.com/pion/webrtc/blob/master/peerconnection_test.go) 测试选读 · 检查媒体轨道、连接协商和状态。 · #967、#968
+- [PPO](https://arxiv.org/abs/1707.06347) 摘要 · 用替代目标进行多轮小批量更新。 · #970、#971
+- [GAE](https://arxiv.org/abs/1506.02438) 摘要 · 优势估计需平衡偏差和方差。 · #972
 
 ## 国内开发实践
 
 - [网易有道 QAnything · 两阶段排序和元数据](https://github.com/netease-youdao/QAnything/blob/master/README_zh.md)  · #11、#13、#17、#18、#114、#149、#199、#209、#230、#252、#291、#445、#531、#574、#597、#610、#641、#654、#669、#731、#753、#931、#946、#948
-- [Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)  · #108、#249、#250、#732
+- [Zilliz VectorDBBench · 负载、召回与延迟口径](https://github.com/zilliztech/VectorDBBench/blob/main/README.md)  · #108、#249、#250、#544、#660、#705、#732
 - [腾讯 WeKnora · 解析、重建、知识引用和 Wiki](https://github.com/Tencent/WeKnora/blob/main/README_CN.md)  · #20、#110、#112、#113、#115、#159、#183、#204、#475、#528、#530、#533、#541、#548、#553、#568、#575、#576、#704、#716、#730、#745、#773、#932、#947
-- [OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)  · #19、#169、#272、#289、#521、#543、#736、#737、#738、#739、#740、#746、#820、#857、#979、#980
-- [MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)  · #205、#211、#529、#701、#747、#748、#883
-- [RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)  · #15、#16、#111、#188、#217、#321、#337、#532、#702、#943
+- [OpenSPG KAG · 图文互索引与逻辑求解](https://github.com/OpenSPG/KAG/blob/master/README_cn.md)  · #19、#169、#272、#289、#521、#543、#736、#737、#738、#739、#740、#746、#756、#820、#857、#979、#980
+- [MinerU · 中文文档、跨页表格与原文定位](https://github.com/opendatalab/MinerU/blob/master/README_zh-CN.md)  · #175、#205、#211、#258、#365、#503、#529、#701、#747、#748、#824、#834、#883、#899
+- [RAGFlow · 异构文档、切片审阅和引用快照](https://github.com/infiniflow/ragflow/blob/main/README_zh.md)  · #15、#16、#97、#111、#188、#217、#286、#321、#337、#513、#532、#547、#551、#590、#702、#710、#728、#943、#950
 - [智源 BGE-M3 · 混合检索与重排示例](https://github.com/FlagOpen/FlagEmbedding/blob/master/research/BGE_M3/README.md)  · #147、#542、#549、#700、#749
 - [智源 FlagEmbedding · 训练样本与负例挖掘](https://github.com/FlagOpen/FlagEmbedding/blob/master/examples/finetune/embedder/README.md)  · #606
-- [Milvus 工程示例 · 多向量检索与 RRFRanker](https://milvus.io/docs/zh/multi-vector-search.md)  · #12、#210、#345
+- [Milvus 工程示例 · 多向量检索与 RRFRanker](https://milvus.io/docs/zh/multi-vector-search.md)  · #12、#210、#345、#611
 - [Milvus 工程示例 · 标量过滤与迭代过滤](https://milvus.io/docs/zh/filtered-search.md)  · #232、#573、#821、#884
 - [Milvus 工程示例 · 全文分析与 BM25](https://milvus.io/docs/zh/full-text-search.md)  · #150、#151、#212、#760
 - [Milvus 2.2 历史压测 · 副本、并发与延迟](https://milvus.io/docs/zh/benchmark.md)  · #109、#522、#534、#670
-- [Milvus 中文示例 · 归一化与内积](https://milvus.io/docs/zh/metric.md)  · #116、#117
+- [Milvus 中文示例 · 归一化与内积](https://milvus.io/docs/zh/metric.md)  · #116、#117、#831
 - [Milvus IVF_FLAT 实例 · nlist 与 nprobe](https://milvus.io/docs/zh/ivf-flat.md)  · #119、#120
-- [字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)  · #25、#27、#28、#124、#126、#139、#267、#268、#269、#281、#340、#526、#582、#637、#638、#734、#757、#771、#781、#819、#869
-- [字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)  · #26、#49、#121、#122、#127、#173、#184、#216、#222、#243、#244、#248、#251、#265、#266、#280、#294、#311、#329、#330、#331、#362、#460、#501、#583、#661、#672、#717、#724、#830、#925、#945、#976
-- [字节 Eino · 图工具、流式处理与中断恢复](https://github.com/cloudwego/eino/blob/main/README.zh_CN.md)  · #288、#356、#509
-- [Qwen-Agent · 多轮、并行与工具接口](https://github.com/QwenLM/Qwen-Agent/blob/main/README_CN.md)  · #33、#35、#39、#101、#102、#134、#137、#138、#200、#218、#276、#293、#303、#572、#603、#673、#776、#779、#818、#918
-- [扣子 Coze Studio · 工作流和资源编排](https://github.com/coze-dev/coze-studio/blob/main/README.zh_CN.md)  · #271、#459
-- [字节 DeerFlow · 主控、子任务、沙箱与记忆](https://github.com/bytedance/deer-flow/blob/main/README_zh.md)  · #36、#37、#38、#73、#104、#105、#106、#107、#135、#236、#263、#301、#506、#510、#632、#778、#780、#917
+- [字节 DeerFlow · 记忆更新防抖、隔离与异常处理](https://github.com/bytedance/deer-flow/blob/main/docs/guide/memory.md)  · #25、#27、#28、#124、#126、#139、#267、#268、#269、#281、#340、#526、#582、#637、#638、#718、#722、#723、#734、#757、#771、#781、#819、#869
+- [字节 DeerFlow · 会话目标、压缩、任务笔记与决策依据](https://github.com/bytedance/deer-flow/blob/main/docs/guide/context.md)  · #23、#26、#29、#30、#49、#121、#122、#125、#127、#173、#184、#216、#222、#243、#244、#248、#251、#265、#266、#280、#294、#311、#329、#330、#331、#348、#362、#460、#501、#583、#587、#630、#661、#672、#717、#724、#830、#925、#945、#976
+- [字节 Eino · 图工具、流式处理与中断恢复](https://github.com/cloudwego/eino/blob/main/README.zh_CN.md)  · #9、#63、#182、#242、#288、#356、#443、#444、#509、#584、#708、#750、#894、#944、#953、#975
+- [Qwen-Agent · 多轮、并行与工具接口](https://github.com/QwenLM/Qwen-Agent/blob/main/README_CN.md)  · #33、#35、#39、#98、#101、#102、#134、#137、#138、#200、#218、#220、#254、#255、#276、#293、#303、#572、#603、#650、#673、#776、#779、#788、#818、#892、#918、#994
+- [扣子 Coze Studio · 工作流和资源编排](https://github.com/coze-dev/coze-studio/blob/main/README.zh_CN.md)  · #214、#271、#459、#895
+- [字节 DeerFlow · 主控、子任务、沙箱与记忆](https://github.com/bytedance/deer-flow/blob/main/README_zh.md)  · #36、#37、#38、#61、#73、#104、#105、#106、#107、#135、#227、#236、#260、#263、#301、#313、#315、#317、#338、#339、#506、#510、#537、#631、#632、#754、#766、#778、#780、#871、#890、#891、#917、#935、#998
 - [Milvus 工程实测 · HNSW 召回、延迟与内存](https://milvus.io/zh/blog/choosing-the-right-hnsw-index-in-milvus.md)  · #118、#148、#598、#605、#993
 - [Milvus 技术实践 · 向量图 RAG 两阶段重排](https://milvus.io/zh/blog/improving-vector-graph-rag-with-two-stage-jev-reranking.md)  · #14、#170、#231、#290
 - [Milvus 技术实践 · 原始记忆与主题页分层检索](https://milvus.io/zh/blog/agent-memory-dreaming-retrieval.md)  · #22、#24、#123、#140、#141、#257、#270、#364、#464、#581、#735、#752、#798
 - [字节 Eino 实践 · 组件选型与图编排](https://www.cloudwego.io/zh/docs/eino/overview/bytedance_eino_practice/)  · #241、#261、#361、#741
-- [字节 Eino ADK · 多智能体与循环示例](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk0_1/)  · #1、#5、#7、#8、#48、#131、#132、#203、#262、#351、#352、#358、#360、#601、#902、#977
-- [字节 Eino · Excel Agent 工具执行与纠错](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk_excel_agent/)  · #3、#6、#10、#133、#215、#219、#302、#359、#662、#742、#927
-- [字节 Eino · 固定流程与动态决策组合](https://www.cloudwego.io/zh/docs/eino/overview/graph_or_agent/)  · #2、#4、#129、#264、#453、#454、#567、#602、#733
-- [魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)  · #52、#54、#58、#59、#136、#195、#197、#240、#273、#297、#298、#300、#440、#441、#458、#595、#600、#623、#625、#655、#707、#823、#825、#860、#906、#934、#978
+- [字节 Eino ADK · 多智能体与循环示例](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk0_1/)  · #1、#5、#7、#8、#48、#131、#132、#203、#262、#351、#352、#358、#360、#519、#564、#601、#709、#902、#977
+- [字节 Eino · Excel Agent 工具执行与纠错](https://www.cloudwego.io/zh/docs/eino/overview/eino_adk_excel_agent/)  · #3、#6、#10、#81、#82、#83、#84、#96、#133、#215、#219、#302、#310、#359、#433、#536、#662、#742、#802、#803、#804、#835、#845、#858、#927
+- [字节 Eino · 固定流程与动态决策组合](https://www.cloudwego.io/zh/docs/eino/overview/graph_or_agent/)  · #2、#4、#128、#129、#264、#453、#454、#567、#602、#733
+- [魔搭 EvalScope · 自定义评测、沙箱和性能测试](https://github.com/modelscope/evalscope/blob/main/README_zh.md)  · #52、#54、#58、#59、#62、#66、#70、#93、#100、#136、#177、#195、#197、#221、#239、#240、#273、#283、#297、#298、#300、#346、#440、#441、#458、#514、#565、#595、#600、#623、#625、#655、#656、#707、#744、#763、#823、#825、#832、#860、#870、#874、#906、#934、#942、#978、#984、#996、#997
 - [魔搭 EvalScope · 失败样本处理](https://evalscope.readthedocs.io/zh-cn/latest/get_started/basic_usage.html)  · #56、#142
-- [扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)  · #40、#51、#53、#55、#57、#60、#143、#144、#192、#193、#194、#196、#198、#206、#207、#233、#247、#253、#274、#295、#299、#336、#353、#438、#439、#442、#474、#504、#508、#523、#524、#527、#538、#566、#592、#622、#624、#626、#653、#674、#805、#826、#924、#933、#995
-- [字节 DeerFlow · MCP 连接、授权与产物引用](https://github.com/bytedance/deer-flow/blob/main/docs/guide/mcp.md)  · #31、#32、#34、#185、#201、#237、#238、#334、#335、#539、#580、#772、#777、#833
-- [Apache Seata · Saga 状态机、异常与补偿](https://seata.apache.org/zh-cn/docs/user/mode/saga/)  · #42、#47、#436
-- [TiDB · 乐观事务冲突与重试](https://docs.pingcap.com/zh/tidb/stable/optimistic-transaction/)  · #44、#45、#50、#355、#437、#725
-- [Apache RocketMQ · 事务消息与回查](https://rocketmq.apache.org/zh/docs/featureBehavior/04transactionmessage/)  · #554、#658、#916
-- [字节 DeerFlow · 子任务快照、工具限制与历史](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md)  · #21、#71、#72、#130、#284、#292、#657、#885、#999
-- [字节 DeerFlow · 批任务依赖及保守恢复策略](https://github.com/bytedance/deer-flow/blob/main/backend/docs/BATCH_CONTINUATION.md)  · #41、#43、#46、#74、#75、#171、#174、#245、#246、#285、#332、#333、#354、#357、#502、#505、#555、#607、#608、#621
-- [字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)  · #172、#282、#363、#473、#636
+- [扣子 Coze Loop · 评测集、实验和可观测性](https://github.com/coze-dev/cozeloop/blob/main/README.md)  · #40、#51、#53、#55、#57、#60、#99、#143、#144、#178、#179、#181、#192、#193、#194、#196、#198、#206、#207、#228、#233、#247、#253、#274、#287、#295、#299、#308、#309、#312、#314、#336、#344、#353、#438、#439、#442、#452、#455、#466、#474、#504、#508、#523、#524、#527、#538、#566、#592、#599、#622、#624、#626、#653、#674、#699、#726、#755、#795、#796、#800、#805、#826、#841、#924、#933、#951、#995
+- [字节 DeerFlow · MCP 连接、授权与产物引用](https://github.com/bytedance/deer-flow/blob/main/docs/guide/mcp.md)  · #31、#32、#34、#185、#201、#237、#238、#278、#279、#334、#335、#462、#539、#579、#580、#772、#777、#833
+- [Apache Seata · Saga 状态机、异常与补偿](https://seata.apache.org/zh-cn/docs/user/mode/saga/)  · #42、#47、#386、#436、#450
+- [TiDB · 乐观事务冲突与重试](https://docs.pingcap.com/zh/tidb/stable/optimistic-transaction/)  · #44、#45、#50、#256、#355、#372、#375、#384、#391、#437、#449、#711、#712、#725
+- [Apache RocketMQ · 事务消息与回查](https://rocketmq.apache.org/zh/docs/featureBehavior/04transactionmessage/)  · #385、#477、#554、#658、#668、#916
+- [字节 DeerFlow · 子任务快照、工具限制与历史](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md)  · #21、#71、#72、#130、#284、#292、#350、#657、#885、#999
+- [字节 DeerFlow · 批任务依赖及保守恢复策略](https://github.com/bytedance/deer-flow/blob/main/backend/docs/BATCH_CONTINUATION.md)  · #41、#43、#46、#64、#74、#75、#160、#163、#168、#171、#174、#245、#246、#285、#296、#307、#332、#333、#354、#357、#383、#502、#505、#520、#535、#555、#607、#608、#621、#761、#875
+- [字节 Eino · 审批中断与恢复实例](https://www.cloudwego.io/zh/docs/eino/quick_start/chapter_07_interrupt_resume/)  · #79、#80、#85、#86、#87、#88、#172、#186、#187、#259、#275、#282、#322、#323、#341、#342、#363、#434、#435、#451、#473、#540、#569、#571、#636、#721、#759、#770、#867、#914
+- [通义 Qwen Code](https://github.com/QwenLM/qwen-code/blob/main/README.md)  · #65、#67、#68、#69、#103、#145、#146、#202、#229、#316、#347、#349、#507、#550、#586、#594、#614、#615、#616、#617、#618、#649、#675、#751、#822、#836、#837、#856、#872、#873、#912、#913、#915、#982、#983、#985、#986
+- [阿里 OpenSandbox](https://github.com/alibaba/OpenSandbox/blob/main/README.md)  · #76、#78、#213、#234、#343、#511、#619、#620、#647、#667、#720、#987
+- [腾讯 WeKnora](https://github.com/Tencent/WeKnora/blob/main/README.md)  · #77、#208、#552、#774、#775
+- [飞致云 SQLBot](https://github.com/dataease/SQLBot/blob/main/README.md)  · #89、#90、#801、#881、#882、#900
+- [JavaGuide 网络](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/other-network-questions.md)  · #91、#162、#167、#180、#420、#421、#424、#427、#428、#432、#794、#893
+- [蚂蚁 Ant Design X](https://github.com/ant-design/x/blob/main/README-zh_CN.md)  · #92、#461、#639、#640、#909、#949
+- [RocketMQ 实践](https://github.com/apache/rocketmq/blob/develop/docs/cn/best_practice.md)  · #94、#327、#370、#382
+- [阿里 Sentinel](https://github.com/alibaba/Sentinel/blob/master/README.md)  · #95、#161、#463
+- [上海 AI Lab MMAction2](https://github.com/open-mmlab/mmaction2/blob/main/README_zh-CN.md)  · #152、#153、#154、#155、#156、#157、#158、#919、#920、#921、#922、#923、#957、#981
+- [JavaGuide Redis](https://github.com/Snailclimb/JavaGuide/blob/main/docs/database/redis/redis-questions-02.md)  · #164、#326、#369、#373、#393、#476、#546、#557、#558、#559、#560、#561、#562、#563、#577、#591、#644、#713、#769、#782、#817、#868
+- [JavaGuide 消息队列](https://github.com/Snailclimb/JavaGuide/blob/main/docs/high-performance/message-queue/message-queue.md)  · #165、#387、#388、#392、#612、#646
+- [JavaGuide HTTP](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/http-vs-https.md)  · #166、#431
+- [飞桨 OCR 实践](https://github.com/PaddlePaddle/PaddleOCR/blob/main/README.md)  · #176、#596、#703
+- [动手学深度学习 多头注意力](https://github.com/d2l-ai/d2l-zh/blob/master/chapter_attention-mechanisms/multihead-attention.md)  · #189、#318、#469、#470、#681、#682、#864、#958
+- [通义 Qwen3-VL](https://github.com/QwenLM/Qwen3-VL/blob/main/README.md)  · #190、#767、#785、#786、#797、#861、#903、#940、#941、#954、#955、#956、#988、#1000
+- [MDN 中文 SSE 实例](https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events)  · #191、#277、#306、#328、#512、#714
+- [通义万相](https://github.com/Wan-Video/Wan2.1/blob/main/README.md)  · #223、#224、#556、#696、#697、#698
+- [腾讯 Arena](https://github.com/tencent-ailab/Arena/blob/master/README.md)  · #225、#226
+- [蚂蚁 Ant Design](https://github.com/ant-design/ant-design/blob/master/README-zh_CN.md)  · #235、#515、#648、#758、#907、#908、#910
+- [EMQX 消息](https://docs.emqx.com/zh/emqx/latest/messaging/mqtt-concepts.html)  · #304、#305、#715、#827、#828、#829、#844、#896
+- [LLaMA Factory 训练实践](https://github.com/hiyouga/LlamaFactory/blob/main/README_zh.md)  · #319、#457、#467、#468、#518、#635、#676、#678、#679、#683、#686、#687、#688、#691、#692、#727、#729、#791、#806、#810、#859、#905、#959、#991
+- [字节与社区 verl](https://github.com/verl-project/verl/blob/main/README.md)  · #320、#525、#690、#693、#694、#695、#799、#807、#808、#939、#961、#969、#970、#971、#972、#973、#974、#989、#990、#992
+- [Hello 算法 回溯](https://www.hello-algo.com/chapter_backtracking/backtracking_algorithm/)  · #324、#325、#493、#706
+- [Python 100 天](https://github.com/jackfrued/Python-100-Days/blob/master/README.md)  · #366、#472、#494、#497、#627、#628、#629、#787、#790、#813、#814、#879
+- [JavaGuide MySQL 索引](https://github.com/Snailclimb/JavaGuide/blob/main/docs/database/mysql/mysql-index.md)  · #367、#368、#371、#380、#394、#395、#396、#447、#634、#643、#762、#816
+- [阿里 Canal](https://github.com/alibaba/canal/blob/master/README.md)  · #374、#390、#768
+- [Sentinel 流量控制](https://sentinelguard.io/zh-cn/docs/flow-control.html)  · #376、#377
+- [JavaGuide MVCC](https://github.com/Snailclimb/JavaGuide/blob/main/docs/database/mysql/innodb-implementation-of-mvcc.md)  · #378、#379、#448、#645、#815、#842
+- [JavaGuide 日志](https://github.com/Snailclimb/JavaGuide/blob/main/docs/database/mysql/mysql-logs.md)  · #381、#465
+- [ClickHouse 中文实践](https://clickhouse.com/docs/zh/engines/table-engines/mergetree-family/mergetree)  · #389
+- [JavaGuide 并发实践](https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/concurrent/java-concurrent-questions-02.md)  · #397、#398、#399、#400、#401、#405、#406、#409、#410、#412、#665、#928
+- [JavaGuide 集合](https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/collection/java-collection-questions-01.md)  · #402、#403、#404
+- [JavaGuide 线程池](https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/concurrent/java-concurrent-questions-03.md)  · #407、#408、#411、#517、#593、#664、#876、#926
+- [JavaGuide Spring](https://github.com/Snailclimb/JavaGuide/blob/main/docs/system-design/framework/spring/spring-knowledge-and-questions-summary.md)  · #413、#414、#415、#877、#897、#938
+- [JavaGuide 进程](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-02.md)  · #416、#417、#429
+- [JavaGuide 操作系统](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/operating-system/operating-system-basic-questions-01.md)  · #418、#422、#423、#426、#430
+- [JavaGuide TCP 握手](https://github.com/Snailclimb/JavaGuide/blob/main/docs/cs-basics/network/tcp-connection-and-disconnection.md)  · #419、#425
+- [DeepSeek V3](https://github.com/deepseek-ai/DeepSeek-V3/blob/main/README.md)  · #446、#456、#604、#609、#651、#677、#684、#685、#689、#743、#901
+- [FastAPI 中文异步实践](https://github.com/fastapi/fastapi/blob/master/docs/zh/docs/async.md)  · #471、#789
+- [Hello 算法 链表](https://www.hello-algo.com/chapter_array_and_linkedlist/linked_list/)  · #478、#489、#492、#585、#838、#839、#840、#880
+- [OI Wiki 回文](https://oi-wiki.org/string/manacher/)  · #479
+- [Hello 算法 树遍历](https://www.hello-algo.com/chapter_tree/binary_tree_traversal/)  · #480、#481、#499、#500、#652
+- [Hello 算法 快排](https://www.hello-algo.com/chapter_sorting/quick_sort/)  · #482、#487、#488、#613、#843、#866
+- [Hello 算法 数组](https://www.hello-algo.com/chapter_array_and_linkedlist/array/)  · #483、#633
+- [Hello 算法 双端队列](https://www.hello-algo.com/chapter_stack_and_queue/deque/)  · #484、#578
+- [OI Wiki 前缀和](https://oi-wiki.org/basic/prefix-sum/)  · #485
+- [Hello 算法 哈希](https://www.hello-algo.com/chapter_hashing/hash_map/)  · #486、#642、#793
+- [Hello 算法 动态规划](https://www.hello-algo.com/chapter_dynamic_programming/intro_to_dynamic_programming/)  · #490、#491、#516、#659、#812
+- [OI Wiki 经典 DP](https://oi-wiki.org/dp/basic/)  · #495、#496、#570
+- [OI Wiki KMP](https://oi-wiki.org/string/kmp/)  · #498
+- [ShardingSphere](https://github.com/Apache/Shardingsphere/blob/master/README_ZH.md)  · #545、#930
+- [Flink 中文实践](https://github.com/apache/flink/blob/master/docs/content.zh/docs/ops/state/checkpoints.md)  · #588、#589
+- [Hello 算法 图遍历](https://www.hello-algo.com/chapter_graph/graph_traversal/)  · #663、#765
+- [JavaGuide 垃圾回收](https://github.com/Snailclimb/JavaGuide/blob/main/docs/java/jvm/jvm-garbage-collection.md)  · #666、#898
+- [SRS 实时媒体](https://github.com/ossrs/srs/blob/develop/trunk/src/app/srs_app_rtc_conn.cpp)  · #671、#904、#967、#968
+- [动手学深度学习 LSTM](https://github.com/d2l-ai/d2l-zh/blob/master/chapter_recurrent-modern/lstm.md)  · #680
+- [Koishi 中间件清理](https://github.com/koishijs/koishi/blob/master/packages/core/src/session.ts)  · #719
+- [Hello 算法 栈](https://www.hello-algo.com/chapter_stack_and_queue/stack/)  · #764
+- [DeepCTR-Torch](https://github.com/shenweichen/DeepCTR-Torch/blob/master/README.md)  · #783、#848
+- [人大 RecBole](https://github.com/RUCAIBox/RecBole/blob/master/README.md)  · #784、#811、#846、#847、#849、#850、#851、#852、#853、#854、#855、#886、#887、#888、#889
+- [AgentScope 中文](https://github.com/agentscope-ai/agentscope/blob/main/README_zh.md)  · #792
+- [Nacos](https://github.com/alibaba/nacos/blob/develop/README.md)  · #809
+- [苏剑林 Keras VAE](https://github.com/bojone/vae/blob/master/vae_keras.py)  · #862
+- [动手学深度学习 交叉熵](https://github.com/d2l-ai/d2l-zh/blob/master/chapter_linear-networks/softmax-regression.md)  · #863
+- [Doocs 拒绝采样](https://github.com/doocs/leetcode/blob/main/solution/0400-0499/0470.Implement%20Rand10()%20Using%20Rand7()/README.md)  · #865
+- [FastAPI 中文路径匹配](https://fastapi.tiangolo.com/zh/tutorial/path-params/)  · #878
+- [字节 Eino](https://github.com/cloudwego/eino/blob/main/README.md)  · #911
+- [OI Wiki 随机](https://oi-wiki.org/misc/random/)  · #929
+- [React 中文渲染实践](https://zh-hans.react.dev/learn/render-and-commit)  · #936
+- [Vue 中文渲染实践](https://cn.vuejs.org/guide/extras/rendering-mechanism.html)  · #937
+- [ijkplayer 播放管线](https://github.com/ijkplayer/ijkplayer/blob/master/ijkmedia/ijkplayer/ff_ffplay.c)  · #952、#962、#963、#964、#965、#966
+- [动手学深度学习 Adam](https://github.com/d2l-ai/d2l-zh/blob/master/chapter_optimization/adam.md)  · #960

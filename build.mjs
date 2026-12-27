@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
+
 
 const {rows,cats,sources,groups,references,layers,tracks,quick} = JSON.parse(readFileSync('guide/bank.js','utf8').replace(/^const bank = /,'').replace(/;\s*$/,''));
 const slugs='architecture retrieval context tools runtime evaluation harness coordination scenarios engineering models storage java systems coding projects inference security prompts ranking frameworks multimodal tuning python frontend deployment recommendation'.split(' ');
@@ -15,9 +15,6 @@ rows.forEach((r,i)=>{
   assert(r.a && r.q && sources[r.s] && cats[r.c]);
   assert(!/[<>]/.test(r.q+r.a));
 });
-// Only the unchanged, explicitly listed legacy Q&A may remain pending.
-const pendingBaseline=JSON.parse(readFileSync('legacy-answers.json','utf8'));
-const fingerprint=r=>createHash('sha256').update(JSON.stringify([r.id,r.q,r.a])).digest('hex');
 const reviewed=rows.filter(r=>r.evidence);
 const refs=Object.values(references);
 assert.equal(layers.length,4);
@@ -28,17 +25,12 @@ for (const x of refs) {
   if(x.layer===2)assert(x.scope && x.finding);
 }
 for(const r of rows){
-  assert.equal(Boolean(r.evidence),Boolean(r.reviewed));
-  if(!r.evidence){
-    assert.equal(fingerprint(r),pendingBaseline[r.id],
-      '题号 '+r.id+' 的新增或修改需补充四层 evidence 和 reviewed 日期');
-    continue;
-  }
+  assert(Array.isArray(r.evidence) && r.reviewed,'题号 '+r.id+' 缺少四层资料或复核日期');
+  assert.equal(new Set(r.evidence).size,4);
   assert.deepEqual(r.evidence.map(k=>references[k]?.layer),[0,1,2,3],String(r.id));
   assert.equal(new Date(r.reviewed).toISOString().slice(0,10),r.reviewed);
 }
 function evidence(r){
- if(!r.evidence)return '\n\n*待复核 · 旧版 AI 简答，尚未完成四层资料对照。*';
  return '\n\n**回答依据 · '+r.reviewed+'**\n\n'+r.evidence.map(k=>{
    const x=references[k];
    return '- '+layers[x.layer]+'　['+x.name+']('+x.url+')'+(x.scope?'（'+x.scope+'）'+x.finding:'');
@@ -126,7 +118,9 @@ ${summary}
 | P2 · 论文、技术报告与评测 | 实验设置能否支持这个结论？ |
 | P3 · 国内工程实践 | 真实部署时做了哪些取舍，前提能否迁移？ |
 
-同一团队的多份材料可能共享证据。工程选型包含编辑判断，论文阅读范围和源码文件指纹见资料索引。本库没有逐一复现实验或验证企业生产效果。
+同一团队的多份材料可能共享证据。国内实践包括开源项目和中文开发教程。原答案准确的保留，缺少条件或有错误的修订。测试选读表示查阅上游测试代码。工程选型包含编辑判断，论文阅读范围和源码文件指纹见资料索引。本库没有逐一复现实验或验证企业生产效果。
+
+[查看可运行样例](${site}?examples=1) · 在仓库根目录运行 \`python3 check_examples.py\`，按题号检查算法边界和小规模枚举结果。部分样例只核对预期输出，不验证复杂度或生产可靠性。
 
 ## 按考点复习
 
@@ -157,7 +151,7 @@ intro += `
 1. 在 [bank.js](guide/bank.js) 的题目数组末尾追加条目，保留历史 ID，以免读者的收藏失效。
 2. 新增或修改答案时，分别核对四层资料。在 \`references\` 记录名称、网址与层级，源码补充 Git blob，研究补充阅读范围和发现。按顺序填写四个 \`evidence\` 引用及 \`reviewed\` 日期。
 3. 在仓库根目录运行 \`node build.mjs\`。检查生成的主页、专题、精选和资料索引，并核对在线版的期次与统计。主页由脚本生成，调整结构请修改 \`build.mjs\`。
-4. \`legacy-answers.json\` 仅保留旧版待复核问答的指纹。请勿更新指纹绕过复核。自动校验会检查字段与指纹，引用是否切题仍需人工判断。
+4. 构建会检查每题的四层引用和日期。复核资料是否切题时，请区分直接依据与相关案例。
 
 </details>
 
@@ -172,14 +166,14 @@ intro += `
 
 </details>
 `;
-let log='# 回答的技术资料索引\n\n[专题目录](README.md) · [面经出处](sources.md)\n\n每题按四类资料分别核对技术机制、具体实现、研究边界和国内项目的应用方式。论文摘要只支持摘要明确给出的结论。开源实现记录 Git blob ID，可比对同一路径的文件是否已变更。各层资料可能来自同一团队，不能视为四次独立验证。\n';
+let log='# 回答的技术资料索引\n\n[专题目录](README.md) · [面经出处](sources.md)\n\n每题按四类资料分别核对技术机制、具体实现、研究边界和国内项目的应用方式。论文摘要只支持摘要明确给出的结论。测试选读表示阅读上游测试文件，本地运行表示实际执行本库样例。中文资料也包含社区教程与框架中文文档。开源实现记录 Git blob ID，可比对同一路径的文件是否已变更。各层资料可能来自同一团队，不能视为四次独立验证。\n';
 layers.forEach((name,i)=>{
  log+='\n## '+name+'\n\n';
  for(const [k,x] of Object.entries(references)){
    if(x.layer!==i)continue;
    const linked=reviewed.filter(r=>r.evidence.includes(k));
    assert(linked.length);
-   log+='- ['+x.name+']('+x.url+') '+(x.blob?' · Git blob \u0060'+x.blob+'\u0060':x.scope||'')+' · '+linked.map(r=>'#'+r.id).join('、')+'\n';
+   log+='- ['+x.name+']('+x.url+') '+(x.blob?' · Git blob \u0060'+x.blob+'\u0060':x.scope?x.scope+' · '+x.finding:'')+' · '+linked.map(r=>'#'+r.id).join('、')+'\n';
  }
 });
 writeFileSync('guide/research.md',log);
