@@ -6,11 +6,12 @@
   <title>Agent Atlas · Agent 工程师面试题库</title>
   <meta name="description" content="按专题、难度、公司练习 Agent 面试题，查阅面经和回答依据，收藏与复习易错题。">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>try{if(localStorage.getItem('atlas:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
   <script defer src="bank.js?v=10"></script>
   <script defer src="prints.js?v=11"></script>
-  <script defer src="app.js?v=11"></script>
+  <script defer src="progress-backup.js?v=1"></script>
+  <script defer src="app.js?v=12"></script>
 </head>
 <body>
 <header>
@@ -48,6 +49,7 @@
       <progress id="meter" aria-label="已掌握"></progress>
       <small id="stats"></small>
       <small id="local"><span data-icon="device"></span>进度保存在当前浏览器</small>
+      <button id="backup" class="text backup-link">备份 / 导入进度</button>
     </section>
   </aside>
   <div id="shade" hidden></div>
@@ -104,6 +106,20 @@
   </main>
 </div>
 <dialog id="dialog" aria-label="面试练习"><div id="session"></div></dialog>
+<dialog id="backupDialog" aria-labelledby="backupTitle">
+  <div class="step"><strong id="backupTitle">学习进度备份</strong><button id="backupClose" class="icon" aria-label="关闭备份" data-icon="x"></button></div>
+  <section class="question backup-content">
+    <p>将已掌握、待复习和收藏导出为 JSON 文件，换设备或清理浏览器前留一份。文件不会上传，未完成的练习轮次仍保留在本机，不随文件迁移。</p>
+    <button id="backupExport" class="secondary">导出进度 JSON</button>
+    <div class="backup-import">
+      <label for="backupFile"><strong>导入已有备份</strong></label>
+      <input id="backupFile" type="file" accept=".json,application/json">
+      <p>导入只补充缺失的学习状态和收藏。发生状态冲突时保留本机记录，不替换当前练习。</p>
+      <p id="backupPreview" role="status" aria-live="polite">先选择备份文件，再预览将要合并的记录。</p>
+      <button id="backupApply" class="primary" disabled>确认合并</button>
+    </div>
+  </section>
+</dialog>
 <div id="status" role="status" aria-live="polite"></div>
 <noscript>请启用 JavaScript 加载题库。</noscript>
 </body>
