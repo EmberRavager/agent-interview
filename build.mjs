@@ -34,6 +34,11 @@ for(const r of rows){
   assert.deepEqual(r.evidence.map(k=>references[k]?.layer),[0,1,2,3],String(r.id));
   assert.equal(new Date(r.reviewed).toISOString().slice(0,10),r.reviewed);
 }
+function answerText(r){
+  if(r.difficulty!==1 || !r.a.includes('\n\n')) return r.a;
+  const [lead,...details]=r.a.split('\n\n');
+  return ['**'+lead+'**',...details].join('\n\n');
+}
 function evidence(r){
  return '\n\n**回答依据 · '+r.reviewed+'**\n\n'+r.evidence.map(k=>{
    const x=references[k];
@@ -153,7 +158,7 @@ topics.forEach(i=>{
       content+='\n<a name="'+levelIds[current-1]+'"></a>\n\n## '+levels[current-1]+' · '+counts[current-1]+' 题\n';
     }
     const x=sources[r.s];
-    content+='\n### '+String(r.id).padStart(3,'0')+'　'+r.q+'\n\n**'+levels[r.difficulty-1]+' · AI 参考回答**　'+r.a+evidence(r)+'\n\n['+x.name+' · '+label(x)+']('+x.url+')\n';
+    content+='\n### '+String(r.id).padStart(3,'0')+'　'+r.q+'\n\n**'+levels[r.difficulty-1]+' · AI 参考回答**　'+answerText(r)+evidence(r)+'\n\n['+x.name+' · '+label(x)+']('+x.url+')\n';
   }
   writeFileSync(path,content);
 });
@@ -207,7 +212,7 @@ for(const [name,focus,ids] of tracks){
  for(const id of ids){
   const r=rows[id-1],s=sources[r.s];
   assert.equal(s.kind,'社区帖子');
-  guide+='\n<a name="pick'+id+'"></a>\n\n### '+id+' · '+r.q+'\n\n**'+levels[r.difficulty-1]+'**　'+r.a+evidence(r)+'\n\n['+s.name+' · '+label(s)+']('+s.url+')\n';
+  guide+='\n<a name="pick'+id+'"></a>\n\n### '+id+' · '+r.q+'\n\n**'+levels[r.difficulty-1]+'**　'+answerText(r)+evidence(r)+'\n\n['+s.name+' · '+label(s)+']('+s.url+')\n';
  }
 }
 writeFileSync('guide/selected.md',guide);

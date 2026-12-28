@@ -283,11 +283,16 @@ function citations(r) {
     <small>资料用于核对机制或对照案例。「测试选读」仅指阅读测试代码，工程建议需按场景验证。</small>
   </details>`;
 }
+function answerText(r) {
+  if (r.difficulty !== 1 || !r.a.includes('\n\n')) return `<p>${esc(r.a)}</p>`;
+  const [lead, ...details] = r.a.split('\n\n');
+  return `<p><strong>${esc(lead)}</strong></p>` + details.map(t => `<p>${esc(t)}</p>`).join('');
+}
 function answer(r, inRound = false) {
   return `<div class="answer">
     <div class="answer-heading"><strong>AI 参考回答</strong>
       <a href="${esc(sources[r.s].url)}" target="_blank" rel="noopener">${postKind(r.s)} ${icon('external')}</a></div>
-    <p>${esc(r.a)}</p>${citations(r)}
+    ${answerText(r)}${citations(r)}
     <div class="actions">${[2,3].map(n =>
       `<button data-id="${r.id}" data-state="${n}" ${inRound ? '' : `aria-pressed="${marked(r,n)}"`}>
         ${icon(viewIcons[n])}${views[n]}${inRound ? icon('arrow') : ''}</button>`).join('')}</div>
