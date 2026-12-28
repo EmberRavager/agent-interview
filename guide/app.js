@@ -284,7 +284,7 @@ function citations(r) {
   </details>`;
 }
 function answerText(r) {
-  if (r.difficulty !== 1 || !r.a.includes('\n\n')) return `<p>${esc(r.a)}</p>`;
+  if (!r.a.includes('\n\n')) return `<p>${esc(r.a)}</p>`;
   const [lead, ...details] = r.a.split('\n\n');
   return `<p><strong>${esc(lead)}</strong></p>` + details.map(t => `<p>${esc(t)}</p>`).join('');
 }

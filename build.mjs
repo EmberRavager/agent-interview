@@ -35,7 +35,7 @@ for(const r of rows){
   assert.equal(new Date(r.reviewed).toISOString().slice(0,10),r.reviewed);
 }
 function answerText(r){
-  if(r.difficulty!==1 || !r.a.includes('\n\n')) return r.a;
+  if(!r.a.includes('\n\n')) return r.a;
   const [lead,...details]=r.a.split('\n\n');
   return ['**'+lead+'**',...details].join('\n\n');
 }
