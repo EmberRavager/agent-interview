@@ -496,3 +496,13 @@ dialog::backdrop, #shade {background:#10100f66; backdrop-filter:blur(5px)}
   #print svg {animation:none}
   * {transition:none!important}
 }
+
+/* Local progress backup keeps the existing Atlas dialog/typography. */
+.backup-link {margin-top:10px; font-size:12px}
+.backup-content>p {margin:0 0 18px}
+.backup-content .backup-import {border-top:1px solid var(--line); margin-top:24px; padding-top:20px}
+.backup-import label {display:block; margin-bottom:10px}
+.backup-import input {font:inherit; color:var(--ink); max-width:100%; width:100%}
+.backup-import p {color:var(--sub); line-height:1.6; font-size:13px; margin:13px 0}
+#backupPreview {min-height:2.6em; padding:12px; background:var(--tint); color:var(--ink); overflow-wrap:anywhere}
+#backupApply:disabled {opacity:.5; cursor:not-allowed}

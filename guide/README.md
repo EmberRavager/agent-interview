@@ -40,7 +40,7 @@ Agent Atlas 把国内公开面经里的问题按场景串起来。每一组都�
 | 做过项目，追问两句就卡住 | [10 组场景 · 精选 65 题](selected.md) | 把同一场景下的题连起来，说出新条件改变了哪一步。 |
 | 能说出结论，举不出依据 | [已对照四层资料的题目](https://emberravager.github.io/agent-interview/guide/?review=1) | 找到一条支持判断的原始资料，再说清它的适用范围。 |
 
-精选题取自 20 篇社区帖子，按练习场景重新编排。[在线版](https://emberravager.github.io/agent-interview/guide/)支持按公司、专题、来源和本期新增筛选，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。
+精选题取自 20 篇社区帖子，按练习场景重新编排。[在线版](https://emberravager.github.io/agent-interview/guide/)支持按公司、专题、来源和本期新增筛选，也可以从结果中随机抽取最多 10 题。收藏和进度保存在当前浏览器。可以在「学习进度」区域导出 JSON 备份，并在另一设备上预览后合并；冲突时保留本机学习状态，未完成的练习轮次不随备份迁移。
 
 ## 题目和答案分别从哪里来
 
@@ -140,6 +140,7 @@ Agent Atlas 把国内公开面经里的问题按场景串起来。每一组都�
 2. 新增或修改答案时，分别核对四层资料。在 `references` 记录名称、网址与层级，源码补充 Git blob，研究补充阅读范围和发现。按顺序填写四个 `evidence` 引用及 `reviewed` 日期。
 3. 在仓库根目录运行 `node build.mjs`。检查生成的主页、专题、精选和资料索引，并核对在线版的期次与统计。主页由脚本生成，调整结构请修改 `build.mjs`。
 4. 构建会检查每题的四层引用和日期。复核资料是否切题时，请区分直接依据与相关案例。
+5. 检查进度备份的合并与格式校验可运行 `node --test tests/progress-backup.test.cjs`。安装 Playwright 和 Chromium 后，用 `python3 -m unittest discover -s tests -v` 检查桌面、移动端及存储失败时的真实浏览器交互。
 
 </details>
 

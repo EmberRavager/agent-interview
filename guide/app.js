@@ -91,6 +91,78 @@ let data = read(progressKey) || {};
 let round = read(roundKey);
 if (!Array.isArray(round?.ids) || !round.ids.length || !round.ids.every(n => byId.has(n)) ||
     !Array.isArray(round?.marks) || round.marks.length >= round.ids.length) round = null;
+// Progress backup is intentionally separate from the resumable practice round.
+const backupDialog = $('backupDialog'), backupFile = $('backupFile');
+const questionIds = new Set(byId.keys());
+let pendingBackup = null, backupSelection = 0;
+function clearBackup() {
+  ++backupSelection;
+  pendingBackup = null;
+  backupFile.value = '';
+  $('backupApply').disabled = true;
+  $('backupPreview').textContent = '先选择备份文件，再预览将要合并的记录。';
+}
+$('backup').onclick = () => {clearBackup(); backupDialog.showModal()};
+$('backupClose').onclick = () => backupDialog.close();
+backupDialog.onclose = () => {if (!backupDialog.open) clearBackup()};
+$('backupExport').onclick = () => {
+  try {
+    const payload = atlasProgress.exportProgress(data,questionIds);
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'agent-atlas-progress-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+    if (!pendingBackup) $('backupPreview').textContent = '已生成进度备份。请将 JSON 文件保存到安全的位置。';
+    else notify('已生成进度备份');
+  } catch (error) { $('backupPreview').textContent = '导出失败：'+error.message }
+};
+backupFile.onchange = async () => {
+  const selection = ++backupSelection;
+  const file = backupFile.files[0];
+  pendingBackup = null;
+  $('backupApply').disabled = true;
+  if (!file) return clearBackup();
+  $('backupPreview').textContent = '正在检查备份…';
+  try {
+    if (file.size > 1024 * 1024) throw new Error('备份文件不能超过 1 MB');
+    const text = await file.text();
+    if (selection !== backupSelection || !backupDialog.open) return;
+    const sourceRaw = localStorage.getItem(progressKey);
+    // A second tab or an earlier failed local write may have different marks.
+    // Require the user to refresh or export before importing over stale state.
+    if (JSON.stringify(JSON.parse(sourceRaw || '{}')) !== JSON.stringify(data)) {
+      throw new Error('本机进度已有变化，请先备份当前页面的进度并刷新，再重新导入');
+    }
+    const result = atlasProgress.previewImport(text,data,questionIds);
+    pendingBackup = {...result, sourceRaw};
+    $('backupPreview').textContent = `新增学习状态 ${result.newStates} · 新增收藏 ${result.newStars} · 状态冲突 ${result.conflicts}（保留本机）`;
+    $('backupApply').disabled = false;
+  } catch(error) {
+    if (selection === backupSelection && backupDialog.open) $('backupPreview').textContent = '无法导入：'+error.message;
+  }
+};
+$('backupApply').onclick = () => {
+  if (!pendingBackup) return;
+  // Save before replacing the in-memory state so a failed write cannot look
+  // like a successful merge or disappear when the user reloads.
+  try {
+    if (localStorage.getItem(progressKey) !== pendingBackup.sourceRaw) {
+      pendingBackup = null;
+      backupFile.value = '';
+      $('backupApply').disabled = true;
+      $('backupPreview').textContent = '本机进度已有变化，请刷新页面后重新预览备份；未执行合并。';
+      return;
+    }
+    localStorage.setItem(progressKey, JSON.stringify(pendingBackup.records));
+  }
+  catch { $('backupPreview').textContent = '保存失败：当前浏览器无法写入进度，原有状态未改变。'; return }
+  data = pendingBackup.records;
+  backupDialog.close();
+  render();
+  notify('学习进度已合并');
+};
 const matchesView = (r,v) => !v || (v === 1 ? data[r.id]?.star : data[r.id]?.state === v);
 const marked = (r,state) => data[r.id]?.state === state;
 let timer;
@@ -517,7 +589,7 @@ window.addEventListener('scroll',() => {
   $('backTop').hidden = scrollY < innerHeight * .8;
 },{passive:true});
 document.addEventListener('keydown',e => {
-  if (dialog.open) return;
+  if (dialog.open || backupDialog.open) return;
   if (e.key === 'Escape') {
     if (!$('shade').hidden) drawer(false);
     else search(false);
